@@ -12,6 +12,7 @@ const LOGIN_WINDOW_SECONDS = 15 * 60; // 15 minutes
 
 const DEFAULT_ALLOWED_ORIGINS = [
   'https://omniscripterstorm.github.io',
+  'https://student-hub.tagsci.workers.dev',
   'http://localhost:8000',
   'http://127.0.0.1:8000',
   'http://localhost:5500',
@@ -420,6 +421,10 @@ export default {
       } catch (err) {
         return jsonResponse({ error: err.message, committed }, 502, cors);
       }
+    }
+
+    if (env.ASSETS) {
+      return env.ASSETS.fetch(request);
     }
 
     return jsonResponse({ error: 'Not found.' }, 404, cors);
