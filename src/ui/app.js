@@ -319,7 +319,7 @@ function renderVault() {
               ${isSaved ? 'Saved' : `Save ${typeLabel}`}
             </button>
           </div>
-          <div class="section-kicker">${esc(typeLabel)} • ${esc(rev.subjectName)} ${rev.quarter ? `• ${esc(rev.quarter)}` : ''} • Grade 11</div>
+          <div class="section-kicker">${esc(typeLabel)} • ${esc(rev.subjectName)}${(rev.term || rev.quarter) ? ` • ${esc(rev.term || rev.quarter)}` : ''} • Grade 11</div>
           <h1>${esc(rev.title)}</h1>
           <p class="muted-xs" style="margin-bottom: 12px;">By ${esc(rev.author || 'SSLG Academic Committee')}</p>
           ${attachmentHtml}
@@ -411,7 +411,7 @@ function renderVault() {
                 <div class="article-row" data-open-reviewer="${esc(r.id)}">
                   <div>
                     <h3>${esc(r.title)}</h3>
-                    <p>${esc(r.subjectName)}${r.quarter ? ` • ${esc(r.quarter)}` : ''}${formulaMeta}</p>
+                    <p>${esc(r.subjectName)}${(r.term || r.quarter) ? ` • ${esc(r.term || r.quarter)}` : ''}${formulaMeta}</p>
                   </div>
                   <div class="row-meta">
                     <span class="tag tag-forest">${esc(typeLabel)}</span>
@@ -934,6 +934,19 @@ async function handleSearchInput(query) {
 
 function handleRoute(route) {
   const { view, params } = route;
+
+  if (view === 'admin') {
+    import('./admin.js').then(({ openAdminStudio }) => {
+      openAdminStudio({
+        sslgData,
+        gradeData,
+        onClose: () => router.navigate('#/bulletin'),
+      });
+    });
+    return;
+  }
+
+  document.getElementById('admin-studio-root')?.remove();
 
   if (view === 'home' || view === 'bulletin') {
     activeReviewerId = null;

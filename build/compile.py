@@ -326,7 +326,9 @@ def compile_sslg(search_index: list[dict]) -> dict:
     committees = json.loads((sslg_dir / "committees.json").read_text(encoding="utf-8"))
 
     for item in announcements:
-        item["bodyHtml"] = markdown_to_html(item.pop("body", item.get("summary", "")))
+        raw_body = item.get("body", item.get("summary", ""))
+        item["body"] = raw_body
+        item["bodyHtml"] = markdown_to_html(raw_body)
         search_index.append({
             "id": item["id"],
             "type": "announcement",
@@ -433,10 +435,12 @@ def compile_grades(search_index: list[dict]) -> dict[str, dict]:
                     "title": meta["title"],
                     "type": item_type,
                     "attachment": attachment,
+                    "term": meta.get("term", ""),
                     "quarter": meta.get("quarter", ""),
                     "author": meta.get("author", "SSLG"),
                     "tags": tags,
                     "formulas": formulas,
+                    "body": body,
                     "bodyHtml": body_html,
                     "excerpt": excerpt,
                 }

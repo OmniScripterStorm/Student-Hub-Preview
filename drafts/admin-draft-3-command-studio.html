@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Draft 3 — Full Content Studio | TagSci Student Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #faf8f4;
+      --card: #ffffff;
+      --ink: #17211c;
+      --muted: #5c6660;
+      --rule: #e4dfd5;
+      --forest: #123c27;
+      --forest-ink: #ffffff;
+      --gold: #b45309;
+      --gold-bg: #fef3c7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+    }
+    .dark {
+      --paper: #101512;
+      --card: #171f1a;
+      --ink: #eef2ef;
+      --muted: #9aa69e;
+      --rule: #27332c;
+      --forest: #4ade80;
+      --forest-ink: #072414;
+      --gold: #fbbf24;
+      --gold-bg: #362709;
+      --danger: #f87171;
+      --danger-bg: #3b1212;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.5;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Top Bar */
+    .topbar {
+      background: var(--card);
+      border-bottom: 2px solid var(--ink);
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-title {
+      font-family: 'Newsreader', Georgia, serif; font-size: 1.28rem; font-weight: 700; color: var(--forest);
+    }
+    .pill-badge {
+      font-size: 0.68rem; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+      background: var(--gold-bg); color: var(--gold);
+    }
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      border: 1px solid var(--rule); background: var(--card); color: var(--ink);
+      font: inherit; font-size: 0.76rem; font-weight: 700; padding: 6px 11px; border-radius: 6px;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn:hover { border-color: var(--forest); }
+    .btn-primary { background: var(--forest); color: var(--forest-ink); border-color: var(--forest); }
+    .btn-danger { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 40%, var(--rule)); }
+
+    .seg {
+      display: inline-flex; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden;
+    }
+    .seg button {
+      border: 0; background: var(--paper); color: var(--muted); font: inherit;
+      font-size: 0.74rem; font-weight: 700; padding: 5px 10px; cursor: pointer;
+    }
+    .seg button.active { background: var(--forest); color: var(--forest-ink); }
+
+    /* Workspace Shell */
+    .shell {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      min-height: 0;
+    }
+    @media (max-width: 820px) {
+      body { height: auto; overflow: auto; }
+      .shell { grid-template-columns: 1fr; }
+    }
+
+    /* Left Content Browser */
+    .sidebar {
+      background: var(--card);
+      border-right: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    .sidebar-top {
+      padding: 12px;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .search-box {
+      width: 100%; border: 1px solid var(--rule); background: var(--paper); color: var(--ink);
+      font: inherit; font-size: 0.8rem; padding: 6px 10px; border-radius: 6px;
+    }
+    .cat-tabs {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px;
+    }
+    .cat-btn {
+      border: 1px solid var(--rule); background: var(--paper); color: var(--muted);
+      font: inherit; font-size: 0.72rem; font-weight: 700; padding: 6px 8px; border-radius: 5px;
+      cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+    }
+    .cat-btn.active {
+      background: color-mix(in srgb, var(--forest) 12%, var(--card));
+      border-color: var(--forest); color: var(--forest);
+    }
+
+    .item-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px;
+    }
+    .item-card {
+      padding: 9px 10px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-bottom: 4px;
+    }
+    .item-card:hover { background: var(--paper); }
+    .item-card.active {
+      background: var(--paper);
+      border-color: var(--forest);
+    }
+    .item-card-title { font-size: 0.82rem; font-weight: 700; }
+    .item-card-meta { font-size: 0.7rem; color: var(--muted); margin-top: 2px; display: flex; justify-content: space-between; }
+    .dirty-dot { color: var(--gold); font-weight: 700; }
+
+    /* Main Workspace */
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 0;
+    }
+    .workspace.mode-edit { grid-template-columns: 1fr; }
+    .workspace.mode-edit .preview-pane { display: none; }
+    .workspace.mode-preview { grid-template-columns: 1fr; }
+    .workspace.mode-preview .editor-pane { display: none; }
+    @media (max-width: 1050px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+
+    .editor-pane, .preview-pane {
+      overflow-y: auto;
+      padding: 18px 20px;
+      min-height: 0;
+    }
+    .editor-pane { border-right: 1px solid var(--rule); }
+
+    .section-title {
+      font-family: 'Newsreader', Georgia, serif; font-size: 1.25rem; font-weight: 700;
+      margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block; font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--muted); margin-bottom: 4px;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%; border: 1px solid var(--rule); background: var(--card); color: var(--ink);
+      font: inherit; font-size: 0.84rem; padding: 7px 10px; border-radius: 6px;
+    }
+
+    /* Visual Formula / Card Builders */
+    .sub-box {
+      background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 12px; margin-bottom: 12px;
+    }
+    .sub-box-head {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;
+      font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gold);
+    }
+    .builder-row {
+      display: grid; grid-template-columns: 1fr 1.4fr auto; gap: 6px; margin-bottom: 6px; align-items: center;
+    }
+    .builder-row input {
+      border: 1px solid var(--rule); background: var(--paper); color: var(--ink);
+      font: inherit; font-size: 0.8rem; padding: 6px 8px; border-radius: 5px;
+    }
+
+    /* Markdown Toolbar */
+    .md-toolbar {
+      display: flex; flex-wrap: wrap; gap: 4px; padding: 6px;
+      background: var(--card); border: 1px solid var(--rule); border-bottom: 0;
+      border-radius: 6px 6px 0 0;
+    }
+    .md-toolbar button {
+      border: 1px solid transparent; background: var(--paper); color: var(--ink);
+      font: inherit; font-size: 0.72rem; font-weight: 700; padding: 4px 8px; border-radius: 4px; cursor: pointer;
+    }
+    .md-toolbar button:hover { border-color: var(--forest); color: var(--forest); }
+    .md-editor {
+      width: 100%; min-height: 220px; border: 1px solid var(--rule); border-radius: 0 0 6px 6px;
+      background: var(--card); color: var(--ink); padding: 12px;
+      font-family: ui-monospace, Consolas, monospace; font-size: 0.82rem; line-height: 1.55; resize: vertical;
+    }
+
+    /* Live Preview Card */
+    .reader-preview {
+      background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 20px;
+    }
+    .kicker {
+      font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em; color: var(--gold);
+    }
+    .reader-preview h1 {
+      font-family: 'Newsreader', Georgia, serif; font-size: 1.5rem; margin: 4px 0 6px;
+    }
+    .formula-preview {
+      background: var(--paper); border: 1px solid var(--rule); border-left: 3px solid var(--forest);
+      border-radius: 4px; padding: 10px 12px; margin: 12px 0;
+    }
+    .formula-preview-item {
+      padding: 4px 0; border-bottom: 1px dashed var(--rule); font-size: 0.84rem;
+    }
+    .formula-preview-item:last-child { border-bottom: 0; }
+    .prose-preview h2 { font-family: 'Newsreader', Georgia, serif; font-size: 1.15rem; margin: 14px 0 6px; }
+    .prose-preview p { font-size: 0.9rem; margin-bottom: 8px; }
+    .prose-preview blockquote {
+      border-left: 3px solid var(--gold); background: var(--paper); padding: 8px 12px; margin: 10px 0; color: var(--muted);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(16, 21, 18, 0.55); z-index: 50;
+      display: none; place-items: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal {
+      width: 100%; max-width: 540px; background: var(--card); border: 1px solid var(--rule);
+      border-radius: 8px; padding: 20px;
+    }
+    .modal h2 { font-family: 'Newsreader', Georgia, serif; font-size: 1.25rem; margin-bottom: 10px; }
+    .code-out {
+      background: var(--paper); border: 1px solid var(--rule); border-radius: 6px;
+      padding: 10px; font-family: ui-monospace, Consolas, monospace; font-size: 0.74rem;
+      max-height: 210px; overflow: auto; white-space: pre-wrap; margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-title">TagSci Content Studio</div>
+      <span class="pill-badge">Draft 3 • Visual Admin</span>
+    </div>
+    <div class="top-actions">
+      <div class="seg" aria-label="View Mode">
+        <button onclick="setMode('edit', this)">Edit</button>
+        <button class="active" onclick="setMode('split', this)">Split</button>
+        <button onclick="setMode('preview', this)">Preview</button>
+      </div>
+      <button class="btn" onclick="document.body.classList.toggle('dark')">Theme</button>
+      <button class="btn btn-primary" onclick="openPublishModal()">Publish / Export (<span id="pending-count">1</span>)</button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <!-- Left Content Browser -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <input class="search-box" id="tree-search" type="search" placeholder="Search all materials…" oninput="renderSidebar()" />
+        <div class="cat-tabs">
+          <button class="cat-btn active" onclick="switchCat('vault', this)"><span>Study Vault</span><span id="cnt-vault">2</span></button>
+          <button class="cat-btn" onclick="switchCat('announcements', this)"><span>Bulletins</span><span id="cnt-ann">2</span></button>
+          <button class="cat-btn" onclick="switchCat('flashcards', this)"><span>Flashcards</span><span id="cnt-deck">1</span></button>
+          <button class="cat-btn" onclick="switchCat('calendar', this)"><span>Calendar</span><span id="cnt-cal">2</span></button>
+        </div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="createNewItem()">+ New Item</button>
+      </div>
+      <div class="item-list" id="item-list"></div>
+    </aside>
+
+    <!-- Main Split Studio -->
+    <main class="workspace" id="workspace">
+      <section class="editor-pane" id="editor-pane"></section>
+      <section class="preview-pane">
+        <div class="section-title">
+          <span>Live Student Preview</span>
+          <span class="pill-badge" id="preview-badge">Grade 11</span>
+        </div>
+        <div class="reader-preview" id="preview-card"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Publish / Export Modal -->
+  <div class="modal-backdrop" id="publish-modal" onclick="if(event.target.id==='publish-modal') closePublishModal()">
+    <div class="modal">
+      <h2>Publish &amp; Export</h2>
+      <p style="font-size:0.82rem;color:var(--muted);margin-bottom:10px;">
+        Choose how to save your changes to <code>content/</code>. Direct GitHub commits trigger your Actions workflow to rebuild <code>dist/</code>.
+      </p>
+      <div class="grid-2">
+        <div class="field">
+          <label>GitHub Repo (owner/repo)</label>
+          <input value="tagsci-sslg/student-hub" />
+        </div>
+        <div class="field">
+          <label>Branch</label>
+          <input value="main" />
+        </div>
+      </div>
+      <div class="field">
+        <label>GitHub Personal Access Token (optional)</label>
+        <input type="password" placeholder="ghp_••••••••••••••••••••" />
+      </div>
+      <div class="kicker">Generated File Preview</div>
+      <pre class="code-out" id="export-preview"></pre>
+      <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
+        <button class="btn" onclick="downloadCurrentFile()">Download File</button>
+        <button class="btn" onclick="copyCurrentFile()">Copy</button>
+        <button class="btn btn-primary" onclick="alert('Prototype: would commit via GitHub Contents API')">Commit to GitHub</button>
+        <button class="btn" onclick="closePublishModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DB = {
+      vault: [
+        {
+          id: 'genmath-central-tendency',
+          grade: 'G11',
+          type: 'module',
+          subjectName: 'General Mathematics',
+          term: 'T2',
+          quarter: '',
+          title: 'Measures of Central Tendency & Dispersion',
+          author: 'JV Rejuso',
+          attachment: '',
+          formulas: [
+            { label: 'Ungrouped Mean', expr: '\\bar{x} = \\frac{\\sum x}{n}' },
+            { label: 'Grouped Median', expr: '\\tilde{x} = LL_B + \\left(\\frac{\\frac{n}{2} - cf_b}{f_m}\\right)c' }
+          ],
+          body: '## Learning Objectives\nCompute **mean**, **median**, and **mode** for ungrouped and grouped data.\n\n> Check whether the problem describes a sample ($n - 1$) or population ($N$).',
+          dirty: true
+        },
+        {
+          id: 'finite-math-bayes',
+          grade: 'G11',
+          type: 'reviewer',
+          subjectName: 'Finite Mathematics',
+          term: 'T2',
+          quarter: '',
+          title: "Conditional Probability & Bayes' Theorem",
+          author: 'SSLG Academic Committee',
+          attachment: '',
+          formulas: [
+            { label: "Bayes' Theorem", expr: 'P(A|B) = \\frac{P(B|A)P(A)}{P(B)}' }
+          ],
+          body: '## Core Idea\nConditional probability measures the likelihood of **A** given **B**.',
+          dirty: false
+        }
+      ],
+      announcements: [
+        {
+          id: 'sslg-elections-2026',
+          category: 'Governance',
+          priority: 'featured',
+          publishedAt: '2026-11-25',
+          title: 'SSLG General Elections & Hub Launch',
+          summary: 'Miting de Avance on Nov 28; voting opens Dec 1.',
+          body: 'Join the SSLG Miting de Avance at the Covered Court (1:00 PM).',
+          dirty: false
+        },
+        {
+          id: 'q2-summative-coverage',
+          category: 'Academics',
+          priority: 'normal',
+          publishedAt: '2026-11-24',
+          title: 'Quarter 2 Summative Exam Coverage',
+          summary: 'Updated topic coverage and peer-tutoring schedules.',
+          body: 'Pin Grade 11 offline before exam week.',
+          dirty: false
+        }
+      ],
+      flashcards: [
+        {
+          id: 'chem-imf-deck',
+          subjectName: 'General Chemistry',
+          title: 'Intermolecular Forces & Properties',
+          cards: [
+            { front: 'Strongest IMF among neutral molecules?', back: 'Hydrogen bonding (N, O, F).' },
+            { front: 'IMF present in all molecules?', back: 'London Dispersion Forces (LDF).' }
+          ],
+          dirty: false
+        }
+      ],
+      calendar: [
+        { id: 'evt-miting', title: 'SSLG Miting de Avance', date: '2026-11-28', time: '13:00', location: 'Covered Court', type: 'event', dirty: false },
+        { id: 'evt-q2', title: 'Quarter 2 Summative Exams', date: '2026-12-04', time: '07:30', location: 'All Classrooms', type: 'exam', dirty: false }
+      ]
+    };
+
+    let activeCat = 'vault';
+    let activeId = DB.vault[0].id;
+    let deletedCount = 0;
+
+    function isSHS(grade) {
+      return grade === 'G11' || grade === 'G12';
+    }
+
+    function getPeriodLabel(item) {
+      if (isSHS(item.grade || 'G11')) return item.term || 'T1';
+      return item.quarter || 'Q1';
+    }
+
+    function updatePendingCount() {
+      const totalDirty = Object.values(DB).flat().filter(x => x.dirty).length + deletedCount;
+      document.getElementById('pending-count').textContent = totalDirty;
+    }
+
+    function setMode(mode, btn) {
+      document.querySelectorAll('.seg button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const ws = document.getElementById('workspace');
+      ws.className = 'workspace' + (mode === 'edit' ? ' mode-edit' : mode === 'preview' ? ' mode-preview' : '');
+    }
+
+    function switchCat(cat, btn) {
+      activeCat = cat;
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeId = DB[cat][0]?.id || null;
+      renderAll();
+    }
+
+    function getActiveItem() {
+      return DB[activeCat].find(x => x.id === activeId) || null;
+    }
+
+    function markDirty(item) {
+      item.dirty = true;
+      updatePendingCount();
+      renderSidebar();
+      renderPreview();
+    }
+
+    function deleteActiveItem() {
+      const item = getActiveItem();
+      if (!item) return;
+      if (!confirm(`Delete "${item.title}"?`)) return;
+      DB[activeCat] = DB[activeCat].filter(x => x.id !== item.id);
+      deletedCount += 1;
+      activeId = DB[activeCat][0]?.id || null;
+      updatePendingCount();
+      renderAll();
+    }
+
+    function createNewItem() {
+      const id = `new-${activeCat}-${Date.now().toString().slice(-4)}`;
+      if (activeCat === 'vault') {
+        DB.vault.unshift({ id, grade: 'G11', type: 'reviewer', subjectName: 'General Mathematics', term: 'T2', quarter: '', title: 'Untitled Reviewer', author: 'SSLG', attachment: '', formulas: [], body: '## Summary\nWrite notes here...', dirty: true });
+      } else if (activeCat === 'announcements') {
+        DB.announcements.unshift({ id, category: 'Academics', priority: 'normal', publishedAt: '2026-11-29', title: 'New Announcement', summary: 'Short summary...', body: 'Full details...', dirty: true });
+      } else if (activeCat === 'flashcards') {
+        DB.flashcards.unshift({ id, subjectName: 'General Chemistry', title: 'New Flashcard Deck', cards: [{ front: 'Prompt?', back: 'Answer.' }], dirty: true });
+      } else {
+        DB.calendar.unshift({ id, title: 'New Campus Event', date: '2026-12-10', time: '08:00', location: 'Campus', type: 'event', dirty: true });
+      }
+      activeId = id;
+      updatePendingCount();
+      renderAll();
+    }
+
+    function renderSidebar() {
+      document.getElementById('cnt-vault').textContent = DB.vault.length;
+      document.getElementById('cnt-ann').textContent = DB.announcements.length;
+      document.getElementById('cnt-deck').textContent = DB.flashcards.length;
+      document.getElementById('cnt-cal').textContent = DB.calendar.length;
+
+      const q = document.getElementById('tree-search').value.trim().toLowerCase();
+      const list = DB[activeCat].filter(x => !q || (x.title + ' ' + (x.subjectName || x.category || '')).toLowerCase().includes(q));
+      document.getElementById('item-list').innerHTML = list.map(item => `
+        <div class="item-card ${item.id === activeId ? 'active' : ''}" onclick="activeId='${item.id}'; renderAll();">
+          <div class="item-card-title">${item.title}</div>
+          <div class="item-card-meta">
+            <span>${item.subjectName || item.category || item.date || ''}</span>
+            <span>${item.dirty ? '<span class="dirty-dot">● Edited</span>' : ''}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function insertSnippet(snippet) {
+      const ta = document.getElementById('md-body');
+      if (!ta) return;
+      const start = ta.selectionStart;
+      const end = ta.selectionEnd;
+      ta.value = ta.value.slice(0, start) + snippet + ta.value.slice(end);
+      ta.focus();
+      const item = getActiveItem();
+      if (item) { item.body = ta.value; markDirty(item); }
+    }
+
+    function renderEditor() {
+      const pane = document.getElementById('editor-pane');
+      const item = getActiveItem();
+      if (!item) { pane.innerHTML = '<p style="color:var(--muted);">Select or create an item.</p>'; return; }
+
+      if (activeCat === 'vault') {
+        const shs = isSHS(item.grade || 'G11');
+        const periodSelect = shs
+          ? `<div class="field"><label>Term (SHS: 3 Terms)</label>
+              <select onchange="getActiveItem().term=this.value; getActiveItem().quarter=''; markDirty(getActiveItem())">
+                <option value="T1" ${(item.term||'T1')==='T1'?'selected':''}>Term 1 (T1)</option>
+                <option value="T2" ${item.term==='T2'?'selected':''}>Term 2 (T2)</option>
+                <option value="T3" ${item.term==='T3'?'selected':''}>Term 3 (T3)</option>
+              </select>
+            </div>`
+          : `<div class="field"><label>Quarter (JHS: 4 Quarters)</label>
+              <select onchange="getActiveItem().quarter=this.value; getActiveItem().term=''; markDirty(getActiveItem())">
+                <option value="Q1" ${(item.quarter||'Q1')==='Q1'?'selected':''}>Quarter 1 (Q1)</option>
+                <option value="Q2" ${item.quarter==='Q2'?'selected':''}>Quarter 2 (Q2)</option>
+                <option value="Q3" ${item.quarter==='Q3'?'selected':''}>Quarter 3 (Q3)</option>
+                <option value="Q4" ${item.quarter==='Q4'?'selected':''}>Quarter 4 (Q4)</option>
+              </select>
+            </div>`;
+
+        pane.innerHTML = `
+          <div class="section-title">
+            <span>Edit Study Material</span>
+            <button class="btn btn-danger" onclick="deleteActiveItem()">Delete</button>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>Grade Level</label>
+              <select onchange="getActiveItem().grade=this.value; if(isSHS(this.value)){getActiveItem().term=getActiveItem().term||'T1';getActiveItem().quarter='';}else{getActiveItem().quarter=getActiveItem().quarter||'Q1';getActiveItem().term='';} markDirty(getActiveItem()); renderEditor();">
+                <option value="G7" ${item.grade==='G7'?'selected':''}>Grade 7 (JHS)</option>
+                <option value="G8" ${item.grade==='G8'?'selected':''}>Grade 8 (JHS)</option>
+                <option value="G9" ${item.grade==='G9'?'selected':''}>Grade 9 (JHS)</option>
+                <option value="G10" ${item.grade==='G10'?'selected':''}>Grade 10 (JHS)</option>
+                <option value="G11" ${(item.grade||'G11')==='G11'?'selected':''}>Grade 11 (SHS)</option>
+                <option value="G12" ${item.grade==='G12'?'selected':''}>Grade 12 (SHS)</option>
+              </select>
+            </div>
+            <div class="field"><label>Type</label>
+              <select onchange="getActiveItem().type=this.value; markDirty(getActiveItem())">
+                <option value="reviewer" ${item.type==='reviewer'?'selected':''}>Reviewer</option>
+                <option value="module" ${item.type==='module'?'selected':''}>Module</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid-2">
+            ${periodSelect}
+            <div class="field"><label>Subject</label><input value="${item.subjectName}" oninput="getActiveItem().subjectName=this.value; markDirty(getActiveItem())" /></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>Title</label><input value="${item.title.replace(/"/g,'&quot;')}" oninput="getActiveItem().title=this.value; markDirty(getActiveItem())" /></div>
+            <div class="field"><label>Author</label><input value="${item.author}" oninput="getActiveItem().author=this.value; markDirty(getActiveItem())" /></div>
+          </div>
+
+          <div class="sub-box">
+            <div class="sub-box-head">
+              <span>Formula Sheet (${item.formulas.length})</span>
+              <button class="btn" onclick="getActiveItem().formulas.push({label:'New Formula',expr:''}); markDirty(getActiveItem()); renderEditor();">+ Add Formula</button>
+            </div>
+            ${item.formulas.map((f, i) => `
+              <div class="builder-row">
+                <input placeholder="Label" value="${f.label}" oninput="getActiveItem().formulas[${i}].label=this.value; markDirty(getActiveItem())" />
+                <input placeholder="LaTeX expression" value="${f.expr}" oninput="getActiveItem().formulas[${i}].expr=this.value; markDirty(getActiveItem())" />
+                <button class="btn btn-danger" onclick="getActiveItem().formulas.splice(${i},1); markDirty(getActiveItem()); renderEditor();">×</button>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="field">
+            <label>Content (Markdown + LaTeX)</label>
+            <div class="md-toolbar">
+              <button type="button" onclick="insertSnippet('\n## Heading\n')">H2</button>
+              <button type="button" onclick="insertSnippet('**bold**')">Bold</button>
+              <button type="button" onclick="insertSnippet('$x$')">$Math$</button>
+              <button type="button" onclick="insertSnippet('\n$$\n\\frac{a}{b}\n$$\n')">$$Block$$</button>
+              <button type="button" onclick="insertSnippet('\n| Col 1 | Col 2 |\n| :--- | :--- |\n| A | B |\n')">Table</button>
+              <button type="button" onclick="insertSnippet('\n> Note: ')">Callout</button>
+              <button type="button" onclick="insertSnippet('||answer||')">||Spoiler||</button>
+              <button type="button" onclick="insertSnippet('\n:::spoiler Show Solution\nStep 1...\n:::\n')">Solution Box</button>
+            </div>
+            <textarea id="md-body" class="md-editor" oninput="getActiveItem().body=this.value; markDirty(getActiveItem())">${item.body}</textarea>
+          </div>
+        `;
+      } else if (activeCat === 'flashcards') {
+        pane.innerHTML = `
+          <div class="section-title">
+            <span>Edit Flashcard Deck</span>
+            <button class="btn btn-danger" onclick="deleteActiveItem()">Delete</button>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>Subject</label><input value="${item.subjectName}" oninput="getActiveItem().subjectName=this.value; markDirty(getActiveItem())" /></div>
+            <div class="field"><label>Deck Title</label><input value="${item.title}" oninput="getActiveItem().title=this.value; markDirty(getActiveItem())" /></div>
+          </div>
+          <div class="sub-box">
+            <div class="sub-box-head">
+              <span>Cards (${item.cards.length})</span>
+              <button class="btn" onclick="getActiveItem().cards.push({front:'',back:''}); markDirty(getActiveItem()); renderEditor();">+ Add Card</button>
+            </div>
+            ${item.cards.map((c, i) => `
+              <div class="builder-row">
+                <input placeholder="Front (Prompt)" value="${c.front}" oninput="getActiveItem().cards[${i}].front=this.value; markDirty(getActiveItem())" />
+                <input placeholder="Back (Answer)" value="${c.back}" oninput="getActiveItem().cards[${i}].back=this.value; markDirty(getActiveItem())" />
+                <button class="btn btn-danger" onclick="getActiveItem().cards.splice(${i},1); markDirty(getActiveItem()); renderEditor();">×</button>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (activeCat === 'announcements') {
+        pane.innerHTML = `
+          <div class="section-title">
+            <span>Edit Announcement</span>
+            <button class="btn btn-danger" onclick="deleteActiveItem()">Delete</button>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>Priority</label>
+              <select onchange="getActiveItem().priority=this.value; markDirty(getActiveItem())">
+                <option value="featured" ${item.priority==='featured'?'selected':''}>Featured</option>
+                <option value="normal" ${item.priority==='normal'?'selected':''}>Normal</option>
+              </select>
+            </div>
+            <div class="field"><label>Category</label><input value="${item.category}" oninput="getActiveItem().category=this.value; markDirty(getActiveItem())" /></div>
+          </div>
+          <div class="field"><label>Title</label><input value="${item.title}" oninput="getActiveItem().title=this.value; markDirty(getActiveItem())" /></div>
+          <div class="field"><label>Summary</label><input value="${item.summary}" oninput="getActiveItem().summary=this.value; markDirty(getActiveItem())" /></div>
+          <div class="field"><label>Body</label><textarea class="md-editor" style="border-radius:6px;min-height:140px;" oninput="getActiveItem().body=this.value; markDirty(getActiveItem())">${item.body}</textarea></div>
+        `;
+      } else {
+        pane.innerHTML = `
+          <div class="section-title">
+            <span>Edit Calendar Event</span>
+            <button class="btn btn-danger" onclick="deleteActiveItem()">Delete</button>
+          </div>
+          <div class="field"><label>Event Title</label><input value="${item.title}" oninput="getActiveItem().title=this.value; markDirty(getActiveItem())" /></div>
+          <div class="grid-2">
+            <div class="field"><label>Date</label><input type="date" value="${item.date}" oninput="getActiveItem().date=this.value; markDirty(getActiveItem())" /></div>
+            <div class="field"><label>Time</label><input value="${item.time}" oninput="getActiveItem().time=this.value; markDirty(getActiveItem())" /></div>
+          </div>
+          <div class="field"><label>Location</label><input value="${item.location}" oninput="getActiveItem().location=this.value; markDirty(getActiveItem())" /></div>
+        `;
+      }
+    }
+
+    function renderPreview() {
+      const card = document.getElementById('preview-card');
+      const item = getActiveItem();
+      if (!item) { card.innerHTML = ''; return; }
+
+      if (activeCat === 'vault') {
+        const period = getPeriodLabel(item);
+        document.getElementById('preview-badge').textContent = item.grade || 'G11';
+        card.innerHTML = `
+          <div class="kicker">${item.type} • ${item.subjectName} • ${period} • ${item.grade || 'G11'}</div>
+          <h1>${item.title}</h1>
+          <p style="font-size:0.75rem;color:var(--muted);margin-bottom:10px;">By ${item.author}</p>
+          ${item.formulas.length ? `
+            <div class="formula-preview">
+              <div class="kicker" style="margin-bottom:4px;">Formula Sheet</div>
+              ${item.formulas.map(f => `<div class="formula-preview-item"><strong>${f.label}:</strong> <code>${f.expr}</code></div>`).join('')}
+            </div>` : ''}
+          <div class="prose-preview">${item.body.replace(/\n## (.*)/g, '<h2>$1</h2>').replace(/\n> (.*)/g, '<blockquote>$1</blockquote>').replace(/\n/g, '<br>')}</div>
+        `;
+      } else if (activeCat === 'flashcards') {
+        card.innerHTML = `
+          <div class="kicker">${item.subjectName} • ${item.cards.length} Cards</div>
+          <h1>${item.title}</h1>
+          ${item.cards.map((c, i) => `
+            <div class="formula-preview" style="margin:8px 0;">
+              <div class="kicker">Card ${i+1}</div>
+              <div><strong>Q:</strong> ${c.front}</div>
+              <div style="color:var(--muted);margin-top:4px;"><strong>A:</strong> ${c.back}</div>
+            </div>`).join('')}
+        `;
+      } else if (activeCat === 'announcements') {
+        card.innerHTML = `
+          <div class="kicker">${item.priority} • ${item.category} • ${item.publishedAt}</div>
+          <h1>${item.title}</h1>
+          <p style="color:var(--muted);font-size:0.88rem;margin-bottom:10px;">${item.summary}</p>
+          <div class="prose-preview">${item.body}</div>
+        `;
+      } else {
+        card.innerHTML = `
+          <div class="kicker">${item.date} • ${item.time}</div>
+          <h1>${item.title}</h1>
+          <p style="color:var(--muted);">Location: ${item.location}</p>
+        `;
+      }
+    }
+
+    function buildGeneratedFile() {
+      const item = getActiveItem();
+      if (!item) return '';
+      if (activeCat === 'vault') {
+        const fLines = item.formulas.length
+          ? 'formulas:\n' + item.formulas.map(f => `  - ${f.label} | ${f.expr}`).join('\n') + '\n'
+          : '';
+        const periodLine = isSHS(item.grade || 'G11')
+          ? `term: ${item.term || 'T1'}`
+          : `quarter: ${item.quarter || 'Q1'}`;
+        return `---\nid: ${item.id}\ngrade: ${item.grade || 'G11'}\nsubject: ${item.subjectName.toLowerCase().replace(/[^a-z0-9]+/g,'-')}\nsubjectName: ${item.subjectName}\ntitle: ${item.title}\ntype: ${item.type}\n${periodLine}\nauthor: ${item.author}\n${fLines}---\n\n${item.body}`;
+      }
+      return JSON.stringify(item, null, 2);
+    }
+
+    function openPublishModal() {
+      document.getElementById('export-preview').textContent = buildGeneratedFile();
+      document.getElementById('publish-modal').classList.add('open');
+    }
+    function closePublishModal() {
+      document.getElementById('publish-modal').classList.remove('open');
+    }
+    function copyCurrentFile() {
+      navigator.clipboard?.writeText(buildGeneratedFile());
+    }
+    function downloadCurrentFile() {
+      const item = getActiveItem();
+      const ext = activeCat === 'vault' ? 'md' : 'json';
+      const blob = new Blob([buildGeneratedFile()], { type: 'text/plain' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${item?.id || 'export'}.${ext}`;
+      a.click();
+    }
+
+    function renderAll() {
+      renderSidebar();
+      renderEditor();
+      renderPreview();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>

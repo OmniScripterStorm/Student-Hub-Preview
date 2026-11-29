@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Draft 2 — Inline Admin Mode | TagSci Student Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #faf8f4;
+      --card: #ffffff;
+      --ink: #17211c;
+      --muted: #5c6660;
+      --rule: #e4dfd5;
+      --forest: #123c27;
+      --forest-ink: #ffffff;
+      --gold: #b45309;
+      --gold-bg: #fef3c7;
+    }
+    .dark {
+      --paper: #101512;
+      --card: #171f1a;
+      --ink: #eef2ef;
+      --muted: #9aa69e;
+      --rule: #27332c;
+      --forest: #4ade80;
+      --forest-ink: #072414;
+      --gold: #fbbf24;
+      --gold-bg: #362709;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+
+    /* Admin Mode Banner */
+    .admin-banner {
+      display: none;
+      background: var(--forest);
+      color: var(--forest-ink);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 7px 0;
+    }
+    body.admin-on .admin-banner { display: block; }
+    .admin-banner-inner {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+
+    .masthead-wrap { border-bottom: 1px solid var(--rule); }
+    .masthead {
+      padding: 16px 0 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .masthead-title {
+      font-family: 'Newsreader', Georgia, serif; font-size: 1.65rem; font-weight: 700; color: var(--forest);
+    }
+    .masthead-meta {
+      font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700;
+    }
+    .ctrl-btn {
+      border: 1px solid var(--rule); background: var(--card); color: var(--ink);
+      font: inherit; font-size: 0.76rem; font-weight: 700; border-radius: 6px; padding: 6px 10px; cursor: pointer;
+    }
+    .ctrl-btn.active {
+      background: var(--gold-bg); border-color: var(--gold); color: var(--gold);
+    }
+
+    .tabs-bar {
+      border-bottom: 2px solid var(--ink);
+      padding: 10px 0;
+      display: flex; gap: 18px;
+    }
+    .tab {
+      border: 0; background: none; font: inherit; font-size: 0.84rem; font-weight: 700;
+      color: var(--forest); border-bottom: 2px solid var(--forest); padding-bottom: 2px;
+    }
+
+    .layout {
+      display: grid; grid-template-columns: 1fr; gap: 24px; padding: 24px 0 60px;
+    }
+    @media (min-width: 820px) { .layout { grid-template-columns: 1.65fr 1fr; } }
+
+    .section-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px;
+    }
+    .kicker {
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold);
+    }
+    .admin-only { display: none; }
+    body.admin-on .admin-only { display: inline-flex; }
+
+    .admin-chip {
+      align-items: center; gap: 4px;
+      border: 1px dashed var(--forest); background: color-mix(in srgb, var(--forest) 8%, var(--card));
+      color: var(--forest); font: inherit; font-size: 0.72rem; font-weight: 700;
+      padding: 4px 9px; border-radius: 999px; cursor: pointer;
+    }
+
+    .lead-story, .sidebar-box {
+      background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 18px; margin-bottom: 18px;
+    }
+    .lead-story h1 { font-family: 'Newsreader', Georgia, serif; font-size: 1.5rem; margin-bottom: 6px; }
+    .article-list { border-top: 1px solid var(--rule); }
+    .article-row {
+      padding: 14px 0; border-bottom: 1px solid var(--rule);
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .article-row h3 { font-family: 'Newsreader', Georgia, serif; font-size: 1.05rem; }
+    .article-row p { font-size: 0.82rem; color: var(--muted); }
+
+    /* Slide-over Edit Drawer */
+    .drawer-backdrop {
+      position: fixed; inset: 0; background: rgba(16, 21, 18, 0.5); z-index: 40;
+      display: none; justify-content: flex-end;
+    }
+    .drawer-backdrop.open { display: flex; }
+    .drawer {
+      width: 100%; max-width: 440px; height: 100%; background: var(--card);
+      border-left: 1px solid var(--rule); padding: 20px; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .drawer h2 { font-family: 'Newsreader', Georgia, serif; font-size: 1.25rem; }
+    .drawer label {
+      display: block; font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--muted); margin-bottom: 4px;
+    }
+    .drawer input, .drawer textarea {
+      width: 100%; border: 1px solid var(--rule); background: var(--paper); color: var(--ink);
+      font: inherit; font-size: 0.86rem; padding: 8px 10px; border-radius: 6px;
+    }
+    .drawer textarea { min-height: 140px; }
+  </style>
+</head>
+<body class="admin-on">
+  <div class="admin-banner">
+    <div class="wrap admin-banner-inner">
+      <span>Admin Mode Active — Draft 2 (In-Context Editing)</span>
+      <button class="ctrl-btn" onclick="document.body.classList.remove('admin-on'); document.getElementById('btn-admin').classList.remove('active');">Exit Admin Mode</button>
+    </div>
+  </div>
+
+  <div class="masthead-wrap">
+    <div class="wrap masthead">
+      <div>
+        <div class="masthead-meta">Taguig Science HS • SSLG • Grade 11</div>
+        <div class="masthead-title">The TagSci Student Hub</div>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button id="btn-admin" class="ctrl-btn active" onclick="toggleAdmin(this)">Admin Mode</button>
+        <button class="ctrl-btn" onclick="document.body.classList.toggle('dark')">Theme</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="tabs-bar">
+      <button class="tab">Bulletin</button>
+    </div>
+
+    <div class="layout">
+      <div>
+        <div class="section-head">
+          <span class="kicker">Featured Dispatch</span>
+          <button class="admin-chip admin-only" onclick="openDrawer('Edit Featured Dispatch', 'SSLG General Elections & Hub Launch')">Edit Dispatch</button>
+        </div>
+        <article class="lead-story">
+          <h1>SSLG General Elections &amp; Student Hub Launch</h1>
+          <p style="font-size:0.9rem;color:var(--muted);">Miting de Avance on Nov 28; school-wide voting opens Dec 1.</p>
+        </article>
+
+        <div class="section-head">
+          <span class="kicker">Recently Published Grade 11 Materials</span>
+          <button class="admin-chip admin-only" onclick="openDrawer('New Study Vault Material', '')">+ Add Material</button>
+        </div>
+        <div class="article-list">
+          <div class="article-row">
+            <div>
+              <h3>Measures of Central Tendency &amp; Dispersion</h3>
+              <p>General Mathematics • Module</p>
+            </div>
+            <button class="admin-chip admin-only" onclick="openDrawer('Edit Material', 'Measures of Central Tendency & Dispersion')">Edit</button>
+          </div>
+          <div class="article-row">
+            <div>
+              <h3>Conditional Probability &amp; Bayes' Theorem</h3>
+              <p>Finite Mathematics • Reviewer</p>
+            </div>
+            <button class="admin-chip admin-only" onclick="openDrawer('Edit Material', 'Conditional Probability & Bayes Theorem')">Edit</button>
+          </div>
+        </div>
+      </div>
+
+      <aside>
+        <div class="sidebar-box">
+          <div class="section-head">
+            <h2 style="font-family:'Newsreader',Georgia,serif;font-size:1.12rem;">Campus Calendar</h2>
+            <button class="admin-chip admin-only" onclick="openDrawer('Add Calendar Event', '')">+ Event</button>
+          </div>
+          <p style="font-size:0.84rem;color:var(--muted);">NOV 28 — SSLG Miting de Avance</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Slide-over Drawer -->
+  <div id="drawer-backdrop" class="drawer-backdrop" onclick="if(event.target.id==='drawer-backdrop') closeDrawer()">
+    <div class="drawer">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2 id="drawer-title">Edit Item</h2>
+        <button class="ctrl-btn" onclick="closeDrawer()">Close</button>
+      </div>
+      <div>
+        <label>Title</label>
+        <input id="drawer-input" />
+      </div>
+      <div>
+        <label>Content (Markdown + LaTeX)</label>
+        <textarea placeholder="Write content here..."></textarea>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:auto;">
+        <button class="ctrl-btn" style="flex:1;background:var(--forest);color:var(--forest-ink);border-color:var(--forest);" onclick="closeDrawer()">Save Draft</button>
+        <button class="ctrl-btn" onclick="closeDrawer()">Export File</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleAdmin(btn) {
+      const on = document.body.classList.toggle('admin-on');
+      btn.classList.toggle('active', on);
+    }
+    function openDrawer(heading, val) {
+      document.getElementById('drawer-title').textContent = heading;
+      document.getElementById('drawer-input').value = val;
+      document.getElementById('drawer-backdrop').classList.add('open');
+    }
+    function closeDrawer() {
+      document.getElementById('drawer-backdrop').classList.remove('open');
+    }
+  </script>
+</body>
+</html>

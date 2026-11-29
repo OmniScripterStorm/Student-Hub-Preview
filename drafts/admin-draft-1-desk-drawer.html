@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Draft 1 — Editorial Split Studio | TagSci Student Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #faf8f4;
+      --card: #ffffff;
+      --ink: #17211c;
+      --muted: #5c6660;
+      --rule: #e4dfd5;
+      --forest: #123c27;
+      --forest-ink: #ffffff;
+      --gold: #b45309;
+      --gold-bg: #fef3c7;
+      --danger: #b91c1c;
+    }
+    .dark {
+      --paper: #101512;
+      --card: #171f1a;
+      --ink: #eef2ef;
+      --muted: #9aa69e;
+      --rule: #27332c;
+      --forest: #4ade80;
+      --forest-ink: #072414;
+      --gold: #fbbf24;
+      --gold-bg: #362709;
+      --danger: #f87171;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+    .topbar {
+      background: var(--card);
+      border-bottom: 2px solid var(--ink);
+      position: sticky; top: 0; z-index: 20;
+    }
+    .topbar-inner {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0;
+    }
+    .brand-meta {
+      font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; color: var(--gold);
+    }
+    .brand-title {
+      font-family: 'Newsreader', Georgia, serif; font-size: 1.35rem; font-weight: 700; color: var(--forest);
+    }
+    .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      border: 1px solid var(--rule); background: var(--card); color: var(--ink);
+      font: inherit; font-size: 0.78rem; font-weight: 700; padding: 7px 12px; border-radius: 6px; cursor: pointer;
+    }
+    .btn-primary {
+      border-color: var(--forest); background: var(--forest); color: var(--forest-ink);
+    }
+    .badge-draft {
+      font-size: 0.7rem; font-weight: 700; padding: 3px 8px; border-radius: 4px;
+      background: var(--gold-bg); color: var(--gold);
+    }
+
+    .studio-grid {
+      display: grid; grid-template-columns: 1fr; gap: 20px; padding: 20px 0 48px;
+    }
+    @media (min-width: 900px) {
+      .studio-grid { grid-template-columns: 220px 1fr; gap: 24px; }
+    }
+
+    .nav-rail {
+      display: flex; flex-direction: row; gap: 6px; overflow-x: auto; padding-bottom: 4px;
+    }
+    @media (min-width: 900px) {
+      .nav-rail { flex-direction: column; position: sticky; top: 82px; align-self: start; }
+    }
+    .rail-btn {
+      text-align: left; border: 1px solid transparent; background: transparent; color: var(--muted);
+      font: inherit; font-size: 0.84rem; font-weight: 600; padding: 9px 12px; border-radius: 6px;
+      cursor: pointer; white-space: nowrap;
+    }
+    .rail-btn:hover { background: var(--card); color: var(--ink); }
+    .rail-btn.active {
+      background: var(--card); border-color: var(--rule); color: var(--forest); font-weight: 700;
+      border-left: 3px solid var(--forest);
+    }
+
+    .split-pane {
+      display: grid; grid-template-columns: 1fr; gap: 18px;
+    }
+    @media (min-width: 980px) {
+      .split-pane { grid-template-columns: 1.1fr 0.9fr; }
+    }
+
+    .panel {
+      background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 18px;
+    }
+    .panel h2 {
+      font-family: 'Newsreader', Georgia, serif; font-size: 1.2rem;
+      border-bottom: 1px solid var(--rule); padding-bottom: 8px; margin-bottom: 14px;
+    }
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--muted); margin-bottom: 4px;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%; border: 1px solid var(--rule); background: var(--paper); color: var(--ink);
+      font: inherit; font-size: 0.86rem; padding: 8px 10px; border-radius: 6px;
+    }
+    .field textarea { min-height: 150px; resize: vertical; font-family: ui-monospace, Consolas, monospace; font-size: 0.82rem; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .preview-card {
+      background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 16px;
+    }
+    .preview-card h1 {
+      font-family: 'Newsreader', Georgia, serif; font-size: 1.4rem; margin: 6px 0 8px;
+    }
+    .kicker {
+      font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold);
+    }
+    .code-out {
+      margin-top: 14px; background: var(--paper); border: 1px solid var(--rule); border-radius: 6px;
+      padding: 12px; font-family: ui-monospace, Consolas, monospace; font-size: 0.76rem;
+      white-space: pre-wrap; overflow-x: auto; max-height: 220px;
+    }
+    .status-note { font-size: 0.78rem; color: var(--muted); margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div>
+        <div class="brand-meta">TagSci Student Hub • Experimental</div>
+        <div class="brand-title">Admin Desk — Split Studio</div>
+      </div>
+      <div class="controls">
+        <span class="badge-draft">Draft 1: Embedded Route (#/admin)</span>
+        <button class="btn" onclick="document.body.classList.toggle('dark')">Theme</button>
+        <button class="btn btn-primary" onclick="copyOutput()">Copy Output</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap studio-grid">
+    <nav class="nav-rail" aria-label="Admin Sections">
+      <button class="rail-btn active" onclick="switchSection('announcement', this)">Announcements</button>
+      <button class="rail-btn" onclick="switchSection('material', this)">Study Vault (.md)</button>
+      <button class="rail-btn" onclick="switchSection('flashcards', this)">Flashcard Decks</button>
+      <button class="rail-btn" onclick="switchSection('calendar', this)">Campus Calendar</button>
+      <button class="rail-btn" onclick="switchSection('publish', this)">GitHub / Export</button>
+    </nav>
+
+    <div class="split-pane">
+      <!-- Left: Editor -->
+      <section class="panel" id="editor-panel">
+        <h2 id="editor-heading">New Announcement</h2>
+
+        <div id="form-announcement">
+          <div class="row-2">
+            <div class="field">
+              <label>ID (slug)</label>
+              <input id="ann-id" value="q2-exam-reminders" oninput="updatePreview()" />
+            </div>
+            <div class="field">
+              <label>Priority</label>
+              <select id="ann-priority" onchange="updatePreview()">
+                <option value="featured">Featured Dispatch</option>
+                <option value="normal" selected>Normal Dispatch</option>
+              </select>
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label>Category</label>
+              <input id="ann-cat" value="Academics" oninput="updatePreview()" />
+            </div>
+            <div class="field">
+              <label>Published Date</label>
+              <input id="ann-date" type="date" value="2026-11-29" oninput="updatePreview()" />
+            </div>
+          </div>
+          <div class="field">
+            <label>Title</label>
+            <input id="ann-title" value="Quarter 2 Exam Schedule & Study Tips" oninput="updatePreview()" />
+          </div>
+          <div class="field">
+            <label>Summary</label>
+            <input id="ann-summary" value="Updated exam room assignments and Grade 11 Study Vault pointers." oninput="updatePreview()" />
+          </div>
+          <div class="field">
+            <label>Body (Markdown + LaTeX)</label>
+            <textarea id="ann-body" oninput="updatePreview()">Check the **Campus Calendar** for room assignments.
+
+> Bring your scientific calculator for General Math and Physics.</textarea>
+          </div>
+        </div>
+
+        <div id="form-material" style="display:none;">
+          <div class="row-2">
+            <div class="field">
+              <label>Type</label>
+              <select id="mat-type" onchange="updatePreview()">
+                <option value="reviewer">Reviewer</option>
+                <option value="module">Module</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Subject Name</label>
+              <input id="mat-subj" value="General Mathematics" oninput="updatePreview()" />
+            </div>
+          </div>
+          <div class="field">
+            <label>Title</label>
+            <input id="mat-title" value="Measures of Central Tendency" oninput="updatePreview()" />
+          </div>
+          <div class="field">
+            <label>Markdown Body</label>
+            <textarea id="mat-body" oninput="updatePreview()">## Key Concept
+Mean is $\bar{x} = \frac{\sum x}{n}$.</textarea>
+          </div>
+        </div>
+
+        <div id="form-publish" style="display:none;">
+          <div class="field">
+            <label>Publish Mode (Static GitHub Pages)</label>
+            <select>
+              <option>Download JSON / .md file for manual commit</option>
+              <option>Commit directly via GitHub Personal Access Token (PAT)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>GitHub Token (stored in sessionStorage only)</label>
+            <input type="password" placeholder="ghp_••••••••••••••••••••" />
+          </div>
+          <p class="status-note">
+            Because Student Hub is static on GitHub Pages, the embedded Admin Desk can either export ready-to-commit files or push to <code>content/</code> via the GitHub Contents API (triggering GitHub Actions to run <code>compile.py</code>).
+          </p>
+        </div>
+      </section>
+
+      <!-- Right: Live Preview + Generated Output -->
+      <section class="panel">
+        <h2>Live Editorial Preview</h2>
+        <div class="preview-card">
+          <div class="kicker" id="prev-kicker">SSLG Dispatch • Academics • 2026-11-29</div>
+          <h1 id="prev-title">Quarter 2 Exam Schedule & Study Tips</h1>
+          <p id="prev-summary" style="color:var(--muted);font-size:0.88rem;margin-bottom:10px;">
+            Updated exam room assignments and Grade 11 Study Vault pointers.
+          </p>
+          <div id="prev-body" style="font-size:0.9rem;"></div>
+        </div>
+
+        <div class="kicker" style="margin-top:16px;">Generated File Output</div>
+        <pre class="code-out" id="code-out"></pre>
+        <p class="status-note" id="copy-status"></p>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    let currentSection = 'announcement';
+
+    function switchSection(name, btn) {
+      currentSection = name;
+      document.querySelectorAll('.rail-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('form-announcement').style.display = name === 'announcement' ? 'block' : 'none';
+      document.getElementById('form-material').style.display = name === 'material' ? 'block' : 'none';
+      document.getElementById('form-publish').style.display = name === 'publish' ? 'block' : 'none';
+      const titles = {
+        announcement: 'New Announcement',
+        material: 'New Study Vault Material (.md)',
+        flashcards: 'Flashcard Deck Editor (Prototype)',
+        calendar: 'Campus Calendar Editor (Prototype)',
+        publish: 'Publish & GitHub Sync'
+      };
+      document.getElementById('editor-heading').textContent = titles[name] || 'Editor';
+      updatePreview();
+    }
+
+    function updatePreview() {
+      if (currentSection === 'material') {
+        const type = document.getElementById('mat-type').value;
+        const subj = document.getElementById('mat-subj').value;
+        const title = document.getElementById('mat-title').value;
+        const body = document.getElementById('mat-body').value;
+        document.getElementById('prev-kicker').textContent = `${type.toUpperCase()} • ${subj} • GRADE 11`;
+        document.getElementById('prev-title').textContent = title;
+        document.getElementById('prev-summary').textContent = '';
+        document.getElementById('prev-body').textContent = body;
+        document.getElementById('code-out').textContent =
+`---
+id: ${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}
+grade: G11
+subject: ${subj.toLowerCase().replace(/[^a-z0-9]+/g, '-')}
+subjectName: ${subj}
+title: ${title}
+type: ${type}
+---
+
+${body}`;
+        return;
+      }
+
+      const obj = {
+        id: document.getElementById('ann-id').value,
+        title: document.getElementById('ann-title').value,
+        category: document.getElementById('ann-cat').value,
+        priority: document.getElementById('ann-priority').value,
+        publishedAt: document.getElementById('ann-date').value,
+        summary: document.getElementById('ann-summary').value,
+        body: document.getElementById('ann-body').value
+      };
+      document.getElementById('prev-kicker').textContent = `SSLG Dispatch • ${obj.category} • ${obj.publishedAt}`;
+      document.getElementById('prev-title').textContent = obj.title;
+      document.getElementById('prev-summary').textContent = obj.summary;
+      document.getElementById('prev-body').textContent = obj.body;
+      document.getElementById('code-out').textContent = JSON.stringify(obj, null, 2);
+    }
+
+    function copyOutput() {
+      const txt = document.getElementById('code-out').textContent;
+      navigator.clipboard?.writeText(txt).then(() => {
+        document.getElementById('copy-status').textContent = 'Copied generated output to clipboard.';
+      });
+    }
+
+    updatePreview();
+  </script>
+</body>
+</html>
