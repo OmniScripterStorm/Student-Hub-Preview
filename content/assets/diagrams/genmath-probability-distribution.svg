@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" role="img" aria-labelledby="probdist-title probdist-desc">
+  <title id="probdist-title">Discrete Probability Distribution and Normal Curve Empirical Rule</title>
+  <desc id="probdist-desc">Two panels: left shows a discrete probability histogram for 2 coin tosses (P(0)=0.25, P(1)=0.50, P(2)=0.25); right shows the Normal Distribution curve with 68%, 95%, and 99.7% bands around the mean.</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf8f4; }
+      .panel { fill: #ffffff; stroke: #e4dfd5; stroke-width: 1.5; }
+      .title { font: 700 16px system-ui, -apple-system, sans-serif; fill: #17211c; }
+      .sub { font: 500 12px system-ui, -apple-system, sans-serif; fill: #5c6660; }
+      .hdr { font: 700 13px system-ui, -apple-system, sans-serif; fill: #17211c; text-anchor: middle; }
+      .lbl { font: 600 11.5px system-ui, -apple-system, sans-serif; fill: #17211c; text-anchor: middle; }
+      .tick { font: 500 11px system-ui, -apple-system, sans-serif; fill: #5c6660; text-anchor: middle; }
+      .axis { stroke: #17211c; stroke-width: 1.5; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="680" height="340" rx="8" />
+  <text class="title" x="24" y="32">Probability Distributions: Discrete vs. Continuous (Normal)</text>
+  <text class="sub" x="24" y="52">Discrete distributions assign probabilities to exact outcomes; normal curves use area under the curve.</text>
+
+  <!-- Left Panel: Discrete Histogram (2 Coin Tosses) -->
+  <rect class="panel" x="24" y="68" width="290" height="252" rx="8" />
+  <text class="hdr" x="169" y="92">Discrete: Heads in 2 Coin Tosses</text>
+
+  <!-- Axes -->
+  <line class="axis" x1="68" y1="114" x2="68" y2="262" />
+  <line class="axis" x1="68" y1="262" x2="288" y2="262" />
+
+  <!-- Bars: 0.50 -> 110px, 0.25 -> 55px -->
+  <rect x="92" y="207" width="44" height="55" rx="3" fill="#e6f0eb" stroke="#123c27" stroke-width="1.8" />
+  <text class="lbl" x="114" y="199">0.25</text>
+  <text class="tick" x="114" y="280">X = 0</text>
+
+  <rect x="156" y="152" width="44" height="110" rx="3" fill="#123c27" />
+  <text class="lbl" x="178" y="144">0.50</text>
+  <text class="tick" x="178" y="280">X = 1</text>
+
+  <rect x="220" y="207" width="44" height="55" rx="3" fill="#e6f0eb" stroke="#123c27" stroke-width="1.8" />
+  <text class="lbl" x="242" y="199">0.25</text>
+  <text class="tick" x="242" y="280">X = 2</text>
+
+  <text class="tick" x="169" y="304">&#x03A3; P(x) = 0.25 + 0.50 + 0.25 = 1.00</text>
+
+  <!-- Right Panel: Normal Distribution Empirical Rule -->
+  <rect class="panel" x="328" y="68" width="328" height="252" rx="8" />
+  <text class="hdr" x="492" y="92">Continuous: Normal Curve (68&#x2013;95&#x2013;99.7%)</text>
+
+  <!-- Base axis -->
+  <line class="axis" x1="348" y1="252" x2="636" y2="252" />
+
+  <!-- Shaded 1-sigma band (x=452..532) -->
+  <path d="M 452 252 L 452 178 C 468 145, 478 124, 492 124 C 506 124, 516 145, 532 178 L 532 252 Z" fill="#e6f0eb" />
+
+  <!-- Normal Bell Curve -->
+  <path d="M 354 252 C 392 250, 424 236, 452 178 C 468 145, 478 124, 492 124 C 506 124, 516 145, 532 178 C 560 236, 592 250, 630 252" fill="none" stroke="#123c27" stroke-width="2.5" />
+
+  <!-- Mean dashed line -->
+  <line x1="492" y1="124" x2="492" y2="252" stroke="#b45309" stroke-width="1.8" stroke-dasharray="4 3" />
+
+  <!-- 68% label inside with crisp backing pill -->
+  <rect x="473" y="188" width="38" height="20" rx="4" fill="#ffffff" stroke="#123c27" stroke-width="1" />
+  <text class="lbl" x="492" y="202" fill="#123c27">68%</text>
+
+  <!-- Sigma ticks -->
+  <text class="tick" x="372" y="270">-3&#x03C3;</text>
+  <text class="tick" x="412" y="270">-2&#x03C3;</text>
+  <text class="tick" x="452" y="270">-1&#x03C3;</text>
+  <text class="lbl" x="492" y="270" fill="#b45309">&#x03BC;</text>
+  <text class="tick" x="532" y="270">+1&#x03C3;</text>
+  <text class="tick" x="572" y="270">+2&#x03C3;</text>
+  <text class="tick" x="612" y="270">+3&#x03C3;</text>
+
+  <text class="tick" x="492" y="302">95% within &#x00B1;2&#x03C3;  |  99.7% within &#x00B1;3&#x03C3;</text>
+</svg>

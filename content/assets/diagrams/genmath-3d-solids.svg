@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" role="img" aria-labelledby="solids-title solids-desc">
+  <title id="solids-title">Five Core 3D Solids with Labeled Dimensions</title>
+  <desc id="solids-desc">Five labeled 3D geometric solids: Prism (l, w, h), Cylinder (r, h), Pyramid (b, h, slant s), Cone (r, h, slant s), and Sphere (r).</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf8f4; }
+      .card { fill: #ffffff; stroke: #e4dfd5; stroke-width: 1.5; }
+      .title { font: 700 16px system-ui, -apple-system, sans-serif; fill: #17211c; }
+      .sub { font: 500 12px system-ui, -apple-system, sans-serif; fill: #5c6660; }
+      .hdr { font: 700 13px system-ui, -apple-system, sans-serif; fill: #17211c; text-anchor: middle; }
+      .dim { font: 700 11.5px system-ui, -apple-system, sans-serif; fill: #123c27; }
+      .edge { stroke: #17211c; stroke-width: 1.8; fill: none; }
+      .dash { stroke: #5c6660; stroke-width: 1.3; stroke-dasharray: 4 3; fill: none; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="680" height="300" rx="8" />
+  <text class="title" x="24" y="32">3D Solids Reference: Dimensions for Surface Area &amp; Volume</text>
+  <text class="sub" x="24" y="52">Key variables: length (l), width (w), height (h), radius (r), and slant height (s).</text>
+
+  <!-- 1. Prism -->
+  <rect class="card" x="24" y="68" width="120" height="210" rx="8" />
+  <text class="hdr" x="84" y="92">Prism</text>
+  <polygon points="48,145 96,145 112,127 64,127" fill="#e6f0eb" stroke="#17211c" stroke-width="1.6" />
+  <rect x="48" y="145" width="48" height="62" fill="#e6f0eb" fill-opacity="0.6" stroke="#17211c" stroke-width="1.6" />
+  <polygon points="96,145 112,127 112,189 96,207" fill="#123c27" fill-opacity="0.14" stroke="#17211c" stroke-width="1.6" />
+  <text class="dim" x="72" y="224" text-anchor="middle">l</text>
+  <text class="dim" x="114" y="206">w</text>
+  <text class="dim" x="38" y="178">h</text>
+  <text class="sub" x="84" y="256" text-anchor="middle">V = Bh</text>
+
+  <!-- 2. Cylinder -->
+  <rect class="card" x="152" y="68" width="120" height="210" rx="8" />
+  <text class="hdr" x="212" y="92">Cylinder</text>
+  <path d="M 180 136 L 180 202 A 32 10 0 0 0 244 202 L 244 136 Z" fill="#fef3c7" fill-opacity="0.7" stroke="#17211c" stroke-width="1.6" />
+  <ellipse cx="212" cy="136" rx="32" ry="10" fill="#fef3c7" stroke="#17211c" stroke-width="1.6" />
+  <line x1="212" y1="136" x2="244" y2="136" stroke="#b45309" stroke-width="1.8" />
+  <text class="dim" x="228" y="120" fill="#b45309" text-anchor="middle">r</text>
+  <text class="dim" x="168" y="172">h</text>
+  <text class="sub" x="212" y="256" text-anchor="middle">V = &#x03C0;r&#x00B2;h</text>
+
+  <!-- 3. Pyramid -->
+  <rect class="card" x="280" y="68" width="120" height="210" rx="8" />
+  <text class="hdr" x="340" y="92">Pyramid</text>
+  <polygon points="340,120 304,204 360,214" fill="#ccfbf1" fill-opacity="0.7" stroke="#17211c" stroke-width="1.6" />
+  <polygon points="340,120 360,214 378,192" fill="#0f766e" fill-opacity="0.18" stroke="#17211c" stroke-width="1.6" />
+  <line class="dash" x1="340" y1="120" x2="340" y2="196" />
+  <rect x="333" y="164" width="14" height="16" rx="3" fill="#ffffff" fill-opacity="0.9" />
+  <text class="dim" x="340" y="176" text-anchor="middle">h</text>
+  <text class="dim" x="372" y="158">s</text>
+  <text class="sub" x="340" y="256" text-anchor="middle">V = &#x2153;Bh</text>
+
+  <!-- 4. Cone -->
+  <rect class="card" x="408" y="68" width="120" height="210" rx="8" />
+  <text class="hdr" x="468" y="92">Cone</text>
+  <path d="M 468 120 L 436 202 A 32 10 0 0 0 500 202 Z" fill="#fee2e2" fill-opacity="0.75" stroke="#17211c" stroke-width="1.6" />
+  <line class="dash" x1="468" y1="120" x2="468" y2="202" />
+  <line x1="468" y1="202" x2="500" y2="202" stroke="#b91c1c" stroke-width="1.8" />
+  <rect x="461" y="164" width="14" height="16" rx="3" fill="#ffffff" fill-opacity="0.9" />
+  <text class="dim" x="468" y="176" text-anchor="middle">h</text>
+  <text class="dim" x="492" y="162">s</text>
+  <text class="dim" x="484" y="226" text-anchor="middle">r</text>
+  <text class="sub" x="468" y="256" text-anchor="middle">V = &#x2153;&#x03C0;r&#x00B2;h</text>
+
+  <!-- 5. Sphere -->
+  <rect class="card" x="536" y="68" width="120" height="210" rx="8" />
+  <text class="hdr" x="596" y="92">Sphere</text>
+  <circle cx="596" cy="168" r="38" fill="#e6f0eb" stroke="#17211c" stroke-width="1.6" />
+  <ellipse cx="596" cy="168" rx="38" ry="11" class="dash" />
+  <line x1="596" y1="168" x2="634" y2="168" stroke="#123c27" stroke-width="2" />
+  <text class="dim" x="615" y="150" text-anchor="middle">r</text>
+  <text class="sub" x="596" y="256" text-anchor="middle">V = &#x2074;&#x2044;&#x2083;&#x03C0;r&#x00B3;</text>
+</svg>

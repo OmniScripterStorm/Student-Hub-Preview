@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" role="img" aria-labelledby="mabkom-sum-title mabkom-sum-desc">
+  <title id="mabkom-sum-title">Paghahambing: Direktang Sipi, Pagpaparapreys, at Pagbubuod</title>
+  <desc id="mabkom-sum-desc">Tatlong kahon na nagpapakita ng pagkakaiba ng Direktang Sipi, Pagpaparapreys (Hawig), at Pagbubuod (Buod/Lagom) ayon sa haba, salita, at layunin.</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf8f4; }
+      .title { font: 700 16px system-ui, -apple-system, sans-serif; fill: #17211c; }
+      .sub { font: 500 12px system-ui, -apple-system, sans-serif; fill: #5c6660; }
+      .hdr { font: 700 13.5px system-ui, -apple-system, sans-serif; text-anchor: middle; }
+      .lbl { font: 700 11.5px system-ui, -apple-system, sans-serif; fill: #17211c; }
+      .txt { font: 500 11.5px system-ui, -apple-system, sans-serif; fill: #17211c; }
+      .foot { font: 600 11px system-ui, -apple-system, sans-serif; fill: #5c6660; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="680" height="300" rx="8" />
+  <text class="title" x="24" y="32">Direktang Sipi vs. Pagpaparapreys vs. Pagbubuod</text>
+  <text class="sub" x="24" y="52">Lahat ng tatlo ay nangangailangan ng wastong pagsipi (citation) upang maiwasan ang plagiarism.</text>
+
+  <!-- Card 1: Direktang Sipi -->
+  <rect x="24" y="70" width="200" height="212" rx="8" fill="#ffffff" stroke="#e4dfd5" stroke-width="1.8" />
+  <text class="hdr" x="124" y="96" fill="#17211c">Direktang Sipi</text>
+  <text class="lbl" x="38" y="126">Haba:</text>
+  <text class="txt" x="38" y="144">Kapareho ng orihinal</text>
+  <text class="lbl" x="38" y="172">Salita at Estruktura:</text>
+  <text class="txt" x="38" y="190">Eksaktong kopya (may " ")</text>
+  <text class="lbl" x="38" y="218">Kailan Ginagamit:</text>
+  <text class="txt" x="38" y="236">Tiyak na depinisyon o</text>
+  <text class="txt" x="38" y="254">makapangyarihang pahayag</text>
+
+  <!-- Card 2: Pagpaparapreys -->
+  <rect x="240" y="70" width="200" height="212" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.8" />
+  <text class="hdr" x="340" y="96" fill="#b45309">Pagpaparapreys (Hawig)</text>
+  <text class="lbl" x="254" y="126">Haba:</text>
+  <text class="txt" x="254" y="144">Halos kasinghaba ng orihinal</text>
+  <text class="lbl" x="254" y="172">Salita at Estruktura:</text>
+  <text class="txt" x="254" y="190">Sariling pananalita; bagong ayos</text>
+  <text class="lbl" x="254" y="218">Kailan Ginagamit:</text>
+  <text class="txt" x="254" y="236">Paglilinaw ng isang talata o</text>
+  <text class="txt" x="254" y="254">detalyadong ideya ng may-akda</text>
+
+  <!-- Card 3: Pagbubuod -->
+  <rect x="456" y="70" width="200" height="212" rx="8" fill="#e6f0eb" stroke="#123c27" stroke-width="2" />
+  <text class="hdr" x="556" y="96" fill="#123c27">Pagbubuod (Buod)</text>
+  <text class="lbl" x="470" y="126">Haba:</text>
+  <text class="txt" x="470" y="144">Mas maikli kaysa orihinal</text>
+  <text class="lbl" x="470" y="172">Salita at Estruktura:</text>
+  <text class="txt" x="470" y="190">Sariling salita; pangunahing</text>
+  <text class="txt" x="470" y="208">ideya lamang ang isinasama</text>
+  <text class="lbl" x="470" y="234">Kailan Ginagamit:</text>
+  <text class="txt" x="470" y="252">Pagkuha ng pangkalahatang</text>
+  <text class="txt" x="470" y="270">diwa ng buong artikulo o teksto</text>
+</svg>

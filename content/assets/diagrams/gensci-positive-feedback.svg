@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 310" role="img" aria-labelledby="posfb-title posfb-desc">
+  <title id="posfb-title">Positive Feedback Loop: Childbirth Contractions and Blood Clotting</title>
+  <desc id="posfb-desc">Two panels showing positive feedback amplification loops: Left shows Childbirth (Oxytocin) cycling through cervix pressure, brain, oxytocin release, and stronger contractions until birth; Right shows Blood Clotting cycling from vessel tear to platelet chemicals attracting more platelets until the wound seals.</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf8f4; }
+      .panel { fill: #ffffff; stroke: #e4dfd5; stroke-width: 1.5; }
+      .title { font: 700 16px system-ui, -apple-system, sans-serif; fill: #17211c; }
+      .sub { font: 500 12px system-ui, -apple-system, sans-serif; fill: #5c6660; }
+      .hdr { font: 700 13px system-ui, -apple-system, sans-serif; text-anchor: middle; }
+      .step { font: 600 11.5px system-ui, -apple-system, sans-serif; fill: #17211c; text-anchor: middle; }
+      .end { font: 700 11.5px system-ui, -apple-system, sans-serif; fill: #123c27; text-anchor: middle; }
+      .arr { stroke: #b45309; stroke-width: 2; fill: none; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="680" height="310" rx="8" />
+  <text class="title" x="24" y="32">Positive Feedback: Amplifying a Response Until an Endpoint</text>
+  <text class="sub" x="24" y="52">Unlike negative feedback, positive feedback pushes the response further in the same direction until a clear stop event.</text>
+
+  <!-- Left Panel: Childbirth (Oxytocin) -->
+  <rect class="panel" x="24" y="70" width="308" height="220" rx="8" />
+  <text class="hdr" x="178" y="94" fill="#b45309">1. Childbirth Contractions (Oxytocin)</text>
+
+  <rect x="42" y="108" width="124" height="34" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.4" />
+  <text class="step" x="104" y="129">1. Cervix stretches</text>
+
+  <line class="arr" x1="166" y1="125" x2="188" y2="125" />
+
+  <rect x="190" y="108" width="124" height="34" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.4" />
+  <text class="step" x="252" y="129">2. Brain signals</text>
+
+  <line class="arr" x1="252" y1="142" x2="252" y2="162" />
+
+  <rect x="190" y="164" width="124" height="34" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.4" />
+  <text class="step" x="252" y="185">3. Oxytocin released</text>
+
+  <line class="arr" x1="190" y1="181" x2="168" y2="181" />
+
+  <rect x="42" y="164" width="124" height="34" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.4" />
+  <text class="step" x="104" y="185">4. Stronger pushes</text>
+
+  <line class="arr" x1="104" y1="164" x2="104" y2="144" />
+
+  <rect x="58" y="218" width="240" height="32" rx="16" fill="#e6f0eb" stroke="#123c27" stroke-width="1.6" />
+  <text class="end" x="178" y="238">Loop stops when baby is born</text>
+
+  <text class="sub" x="178" y="274" text-anchor="middle">Amplifies contractions step by step</text>
+
+  <!-- Right Panel: Blood Clotting -->
+  <rect class="panel" x="348" y="70" width="308" height="220" rx="8" />
+  <text class="hdr" x="502" y="94" fill="#b91c1c">2. Blood Clotting Cascade</text>
+
+  <rect x="366" y="108" width="124" height="34" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.4" />
+  <text class="step" x="428" y="129">1. Vessel injured</text>
+
+  <line class="arr" x1="490" y1="125" x2="512" y2="125" />
+
+  <rect x="514" y="108" width="124" height="34" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.4" />
+  <text class="step" x="576" y="129">2. Platelets stick</text>
+
+  <line class="arr" x1="576" y1="142" x2="576" y2="162" />
+
+  <rect x="514" y="164" width="124" height="34" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.4" />
+  <text class="step" x="576" y="185">3. Release signals</text>
+
+  <line class="arr" x1="514" y1="181" x2="492" y2="181" />
+
+  <rect x="366" y="164" width="124" height="34" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.4" />
+  <text class="step" x="428" y="185">4. More platelets</text>
+
+  <line class="arr" x1="428" y1="164" x2="428" y2="144" />
+
+  <rect x="382" y="218" width="240" height="32" rx="16" fill="#e6f0eb" stroke="#123c27" stroke-width="1.6" />
+  <text class="end" x="502" y="238">Loop stops when wound is sealed</text>
+
+  <text class="sub" x="502" y="274" text-anchor="middle">Prevents dangerous blood loss fast</text>
+</svg>

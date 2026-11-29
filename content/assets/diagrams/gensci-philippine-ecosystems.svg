@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 310" role="img" aria-labelledby="eco-title eco-desc">
+  <title id="eco-title">Philippine Ridge-to-Reef Ecosystems</title>
+  <desc id="eco-desc">Four connected Philippine ecosystems from Tropical Rainforest to Mangrove Forest, Seagrass Bed, and Coral Reef, showing services and human/climate threats.</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf8f4; }
+      .title { font: 700 16px system-ui, -apple-system, sans-serif; fill: #17211c; }
+      .sub { font: 500 12px system-ui, -apple-system, sans-serif; fill: #5c6660; }
+      .hdr { font: 700 13px system-ui, -apple-system, sans-serif; text-anchor: middle; }
+      .lbl { font: 700 11px system-ui, -apple-system, sans-serif; fill: #17211c; text-anchor: start; }
+      .txt { font: 500 11px system-ui, -apple-system, sans-serif; fill: #5c6660; text-anchor: start; }
+      .arr { stroke: #17211c; stroke-width: 1.8; fill: none; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="680" height="310" rx="8" />
+  <text class="title" x="24" y="32">Philippine Ridge-to-Reef Ecosystem Connections</text>
+  <text class="sub" x="24" y="52">Damage upstream (deforestation, runoff) cascades downstream to mangroves and coral reefs.</text>
+
+  <!-- 1. Rainforest -->
+  <rect x="24" y="74" width="146" height="214" rx="8" fill="#e6f0eb" stroke="#123c27" stroke-width="1.8" />
+  <text class="hdr" x="97" y="100" fill="#123c27">1. Rainforest</text>
+  <text class="lbl" x="36" y="130">Key Role:</text>
+  <text class="txt" x="36" y="148">Watershed &amp; carbon</text>
+  <text class="txt" x="36" y="164">sink; endemic wildlife</text>
+  <text class="lbl" x="36" y="196">Main Threats:</text>
+  <text class="txt" x="36" y="214">Deforestation, mining,</text>
+  <text class="txt" x="36" y="230">land conversion</text>
+
+  <line class="arr" x1="170" y1="181" x2="184" y2="181" />
+
+  <!-- 2. Mangroves -->
+  <rect x="186" y="74" width="146" height="214" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.8" />
+  <text class="hdr" x="259" y="100" fill="#b45309">2. Mangroves</text>
+  <text class="lbl" x="198" y="130">Key Role:</text>
+  <text class="txt" x="198" y="148">Storm surge buffer &amp;</text>
+  <text class="txt" x="198" y="164">fish nursery; traps silt</text>
+  <text class="lbl" x="198" y="196">Main Threats:</text>
+  <text class="txt" x="198" y="214">Coastal clearing,</text>
+  <text class="txt" x="198" y="230">fishpond conversion</text>
+
+  <line class="arr" x1="332" y1="181" x2="346" y2="181" />
+
+  <!-- 3. Seagrass Beds -->
+  <rect x="348" y="74" width="146" height="214" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.8" />
+  <text class="hdr" x="421" y="100" fill="#0f766e">3. Seagrass</text>
+  <text class="lbl" x="360" y="130">Key Role:</text>
+  <text class="txt" x="360" y="148">Stabilizes seabed;</text>
+  <text class="txt" x="360" y="164">dugong &amp; turtle food</text>
+  <text class="lbl" x="360" y="196">Main Threats:</text>
+  <text class="txt" x="360" y="214">Siltation, nutrient</text>
+  <text class="txt" x="360" y="230">runoff, dredging</text>
+
+  <line class="arr" x1="494" y1="181" x2="508" y2="181" />
+
+  <!-- 4. Coral Reefs -->
+  <rect x="510" y="74" width="146" height="214" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.8" />
+  <text class="hdr" x="583" y="100" fill="#b91c1c">4. Coral Reefs</text>
+  <text class="lbl" x="522" y="130">Key Role:</text>
+  <text class="txt" x="522" y="148">Coral Triangle hub;</text>
+  <text class="txt" x="522" y="164">25%+ marine species</text>
+  <text class="lbl" x="522" y="196">Main Threats:</text>
+  <text class="txt" x="522" y="214">Ocean warming</text>
+  <text class="txt" x="522" y="230">(bleaching), plastics</text>
+</svg>

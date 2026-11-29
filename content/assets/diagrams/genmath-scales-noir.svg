@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 310" role="img" aria-labelledby="noir-title noir-desc">
+  <title id="noir-title">Stevens' Four Scales of Measurement (NOIR Hierarchy)</title>
+  <desc id="noir-desc">Four cumulative levels from Nominal to Ordinal to Interval to Ratio, showing each added mathematical property.</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf8f4; }
+      .title { font: 700 16px system-ui, -apple-system, sans-serif; fill: #17211c; }
+      .sub { font: 500 12px system-ui, -apple-system, sans-serif; fill: #5c6660; }
+      .hdr { font: 700 14px system-ui, -apple-system, sans-serif; }
+      .txt { font: 600 12px system-ui, -apple-system, sans-serif; fill: #17211c; }
+      .ex { font: 500 11.5px system-ui, -apple-system, sans-serif; fill: #5c6660; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="680" height="310" rx="8" />
+  <text class="title" x="24" y="32">Scales of Measurement: Cumulative NOIR Hierarchy</text>
+  <text class="sub" x="24" y="52">Each higher level keeps all properties below it and adds one new mathematical capability.</text>
+
+  <!-- 1. Nominal -->
+  <rect x="24" y="70" width="150" height="218" rx="8" fill="#ffffff" stroke="#e4dfd5" stroke-width="1.8" />
+  <text class="hdr" x="99" y="96" text-anchor="middle" fill="#17211c">1. Nominal</text>
+  <text class="txt" x="99" y="124" text-anchor="middle">Categories Only</text>
+  <text class="txt" x="99" y="144" text-anchor="middle">(= or &#x2260;)</text>
+  <text class="ex" x="99" y="182" text-anchor="middle">Mode, Frequencies</text>
+  <text class="ex" x="99" y="220" text-anchor="middle">Ex: Blood type,</text>
+  <text class="ex" x="99" y="238" text-anchor="middle">SHS strand, ID #</text>
+
+  <!-- 2. Ordinal -->
+  <rect x="184" y="70" width="150" height="218" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.8" />
+  <text class="hdr" x="259" y="96" text-anchor="middle" fill="#b45309">2. Ordinal</text>
+  <text class="txt" x="259" y="124" text-anchor="middle">+ Meaningful Order</text>
+  <text class="txt" x="259" y="144" text-anchor="middle">(&lt; or &gt;)</text>
+  <text class="ex" x="259" y="182" text-anchor="middle">Median, Percentiles</text>
+  <text class="ex" x="259" y="220" text-anchor="middle">Ex: Likert 1&#x2013;5,</text>
+  <text class="ex" x="259" y="238" text-anchor="middle">Honors rank, S/M/L</text>
+
+  <!-- 3. Interval -->
+  <rect x="344" y="70" width="150" height="218" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.8" />
+  <text class="hdr" x="419" y="96" text-anchor="middle" fill="#0f766e">3. Interval</text>
+  <text class="txt" x="419" y="124" text-anchor="middle">+ Equal Intervals</text>
+  <text class="txt" x="419" y="144" text-anchor="middle">(Arbitrary Zero)</text>
+  <text class="ex" x="419" y="182" text-anchor="middle">Mean, Std. Dev.</text>
+  <text class="ex" x="419" y="220" text-anchor="middle">Ex: Temp (&#x00B0;C, &#x00B0;F),</text>
+  <text class="ex" x="419" y="238" text-anchor="middle">Calendar years, IQ</text>
+
+  <!-- 4. Ratio -->
+  <rect x="504" y="70" width="152" height="218" rx="8" fill="#e6f0eb" stroke="#123c27" stroke-width="2" />
+  <text class="hdr" x="580" y="96" text-anchor="middle" fill="#123c27">4. Ratio</text>
+  <text class="txt" x="580" y="124" text-anchor="middle">+ True Zero</text>
+  <text class="txt" x="580" y="144" text-anchor="middle">(Valid Ratios &#x00D7;, &#x00F7;)</text>
+  <text class="ex" x="580" y="182" text-anchor="middle">All Math Valid</text>
+  <text class="ex" x="580" y="220" text-anchor="middle">Ex: Height, Mass,</text>
+  <text class="ex" x="580" y="238" text-anchor="middle">Age, Time, Income</text>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 310" role="img" aria-labelledby="homeo-title homeo-desc">
+  <title id="homeo-title">Thermoregulation Negative Feedback Loop</title>
+  <desc id="homeo-desc">Negative feedback diagram centered at 37 degrees Celsius: overheating triggers hypothalamus, sweating, and vasodilation to cool down; cold triggers shivering and vasoconstriction to warm up.</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf8f4; }
+      .title { font: 700 16px system-ui, -apple-system, sans-serif; fill: #17211c; }
+      .sub { font: 500 12px system-ui, -apple-system, sans-serif; fill: #5c6660; }
+      .hdr { font: 700 13px system-ui, -apple-system, sans-serif; text-anchor: middle; }
+      .txt { font: 500 11.5px system-ui, -apple-system, sans-serif; fill: #17211c; text-anchor: middle; }
+      .set { font: 700 13.5px system-ui, -apple-system, sans-serif; fill: #123c27; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="680" height="310" rx="8" />
+  <text class="title" x="24" y="32">Homeostasis: Negative Feedback in Thermoregulation</text>
+  <text class="sub" x="24" y="52">Nervous (hypothalamus) and Endocrine systems reverse deviations back toward the 37&#x00B0;C set point.</text>
+
+  <!-- Set Point Center -->
+  <rect x="250" y="72" width="180" height="44" rx="22" fill="#e6f0eb" stroke="#123c27" stroke-width="2" />
+  <text class="set" x="340" y="99">Set Point: ~37&#x00B0;C</text>
+
+  <!-- Left Branch: Too Hot -->
+  <rect x="24" y="136" width="292" height="152" rx="8" fill="#ffffff" stroke="#e4dfd5" stroke-width="1.5" />
+  <rect x="40" y="150" width="260" height="28" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5" />
+  <text class="hdr" x="170" y="169" fill="#b91c1c">Stimulus: Body Temp Rises (&gt; 37&#x00B0;C)</text>
+  <text class="txt" x="170" y="198">Hypothalamus detects heat &#x2192; signals effectors:</text>
+  <text class="txt" x="170" y="220">&#x2022; Sweat glands release sweat (evaporative cooling)</text>
+  <text class="txt" x="170" y="240">&#x2022; Skin blood vessels dilate (vasodilation)</text>
+  <text class="hdr" x="170" y="272" fill="#123c27">&#x2192; Body Cools Back to 37&#x00B0;C</text>
+
+  <!-- Right Branch: Too Cold -->
+  <rect x="364" y="136" width="292" height="152" rx="8" fill="#ffffff" stroke="#e4dfd5" stroke-width="1.5" />
+  <rect x="380" y="150" width="260" height="28" rx="6" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5" />
+  <text class="hdr" x="510" y="169" fill="#0f766e">Stimulus: Body Temp Drops (&lt; 37&#x00B0;C)</text>
+  <text class="txt" x="510" y="198">Hypothalamus + thyroid &#x2192; signal effectors:</text>
+  <text class="txt" x="510" y="220">&#x2022; Skeletal muscles shiver (generates heat)</text>
+  <text class="txt" x="510" y="240">&#x2022; Skin blood vessels constrict (conserves heat)</text>
+  <text class="hdr" x="510" y="272" fill="#123c27">&#x2192; Body Warms Back to 37&#x00B0;C</text>
+</svg>

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 310" role="img" aria-labelledby="samp-title samp-desc">
+  <title id="samp-title">Four Probability Sampling Methods</title>
+  <desc id="samp-desc">Four panels comparing Simple Random, Systematic, Stratified, and Cluster sampling using highlighted sample dots.</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf8f4; }
+      .panel { fill: #ffffff; stroke: #e4dfd5; stroke-width: 1.5; }
+      .title { font: 700 16px system-ui, -apple-system, sans-serif; fill: #17211c; }
+      .sub { font: 500 12px system-ui, -apple-system, sans-serif; fill: #5c6660; }
+      .hdr { font: 700 12.5px system-ui, -apple-system, sans-serif; fill: #17211c; text-anchor: middle; }
+      .note { font: 500 10.5px system-ui, -apple-system, sans-serif; fill: #5c6660; text-anchor: middle; }
+      .off { fill: #e4dfd5; }
+      .on1 { fill: #123c27; }
+      .on2 { fill: #b45309; }
+      .on3 { fill: #0f766e; }
+      .on4 { fill: #b91c1c; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="680" height="310" rx="8" />
+  <text class="title" x="24" y="32">Probability Sampling Methods (Every Member Has a Known Chance)</text>
+  <text class="sub" x="24" y="52">Highlighted dots show which individuals are selected into the sample.</text>
+
+  <!-- 1. Simple Random -->
+  <rect class="panel" x="24" y="70" width="150" height="218" rx="8" />
+  <text class="hdr" x="99" y="94">1. Simple Random</text>
+  <circle class="on1" cx="54" cy="126" r="7" />
+  <circle class="off" cx="84" cy="126" r="7" />
+  <circle class="off" cx="114" cy="126" r="7" />
+  <circle class="on1" cx="144" cy="126" r="7" />
+  <circle class="off" cx="54" cy="156" r="7" />
+  <circle class="on1" cx="84" cy="156" r="7" />
+  <circle class="off" cx="114" cy="156" r="7" />
+  <circle class="off" cx="144" cy="156" r="7" />
+  <circle class="off" cx="54" cy="186" r="7" />
+  <circle class="off" cx="84" cy="186" r="7" />
+  <circle class="on1" cx="114" cy="186" r="7" />
+  <circle class="off" cx="144" cy="186" r="7" />
+  <text class="note" x="99" y="238">Lottery / RNG:</text>
+  <text class="note" x="99" y="255">equal chance for all</text>
+
+  <!-- 2. Systematic -->
+  <rect class="panel" x="184" y="70" width="150" height="218" rx="8" />
+  <text class="hdr" x="259" y="94">2. Systematic (k=3)</text>
+  <circle class="off" cx="214" cy="126" r="7" />
+  <circle class="on2" cx="244" cy="126" r="7" />
+  <circle class="off" cx="274" cy="126" r="7" />
+  <circle class="off" cx="304" cy="126" r="7" />
+  <circle class="on2" cx="214" cy="156" r="7" />
+  <circle class="off" cx="244" cy="156" r="7" />
+  <circle class="off" cx="274" cy="156" r="7" />
+  <circle class="on2" cx="304" cy="156" r="7" />
+  <circle class="off" cx="214" cy="186" r="7" />
+  <circle class="off" cx="244" cy="186" r="7" />
+  <circle class="on2" cx="274" cy="186" r="7" />
+  <circle class="off" cx="304" cy="186" r="7" />
+  <text class="note" x="259" y="238">Random start, then</text>
+  <text class="note" x="259" y="255">every k-th member</text>
+
+  <!-- 3. Stratified -->
+  <rect class="panel" x="344" y="70" width="150" height="218" rx="8" />
+  <text class="hdr" x="419" y="94">3. Stratified</text>
+  <rect x="360" y="112" width="118" height="40" rx="6" fill="#ccfbf1" fill-opacity="0.45" stroke="#0f766e" stroke-width="1" />
+  <circle class="on3" cx="382" cy="132" r="7" />
+  <circle class="off" cx="419" cy="132" r="7" />
+  <circle class="on3" cx="456" cy="132" r="7" />
+  <rect x="360" y="160" width="118" height="40" rx="6" fill="#e6f0eb" fill-opacity="0.55" stroke="#123c27" stroke-width="1" />
+  <circle class="off" cx="382" cy="180" r="7" />
+  <circle class="on1" cx="419" cy="180" r="7" />
+  <circle class="on1" cx="456" cy="180" r="7" />
+  <text class="note" x="419" y="238">Sample from every</text>
+  <text class="note" x="419" y="255">stratum (subgroup)</text>
+
+  <!-- 4. Cluster -->
+  <rect class="panel" x="504" y="70" width="152" height="218" rx="8" />
+  <text class="hdr" x="580" y="94">4. Cluster</text>
+  <rect x="520" y="112" width="54" height="88" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.4" />
+  <circle class="on4" cx="547" cy="134" r="7" />
+  <circle class="on4" cx="547" cy="156" r="7" />
+  <circle class="on4" cx="547" cy="178" r="7" />
+  <rect x="586" y="112" width="54" height="88" rx="6" fill="#faf8f4" stroke="#e4dfd5" stroke-width="1.2" />
+  <circle class="off" cx="613" cy="134" r="7" />
+  <circle class="off" cx="613" cy="156" r="7" />
+  <circle class="off" cx="613" cy="178" r="7" />
+  <text class="note" x="580" y="238">Pick random clusters,</text>
+  <text class="note" x="580" y="255">include all inside</text>
+</svg>

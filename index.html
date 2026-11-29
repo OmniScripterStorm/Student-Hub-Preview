@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#123c27" />
+  <title>The TagSci Student Hub — Grade 11</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./src/ui/styles.css" />
+</head>
+<body>
+  <div class="masthead-wrap">
+    <div class="wrap masthead">
+      <div>
+        <div class="masthead-meta">Taguig Science HS • SSLG • Grade 11</div>
+        <a href="#/bulletin" class="masthead-title">The TagSci Student Hub</a>
+      </div>
+      <div class="masthead-controls">
+        <button id="btn-search" class="ctrl-btn ctrl-btn-text" type="button" title="Search (Ctrl+K)" aria-label="Search">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="hide-xs">Search</span>
+          <kbd class="kbd hide-sm">Ctrl K</kbd>
+        </button>
+        <button id="btn-theme" class="ctrl-btn" type="button" title="Toggle Theme" aria-label="Toggle Theme">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabs-bar">
+    <div class="wrap tabs-inner">
+      <nav class="tabs" aria-label="Primary Navigation">
+        <button class="tab active" data-tab="bulletin" type="button">Bulletin</button>
+        <button class="tab" data-tab="vault" type="button">Study Vault</button>
+        <button class="tab" data-tab="flashcards" type="button">Active Recall</button>
+        <button class="tab" data-tab="guidebook" type="button">Student Guidebook</button>
+        <button class="tab" data-tab="sslg" type="button">SSLG</button>
+      </nav>
+      <span id="status-pill" class="status-pill" aria-live="polite">Syncing…</span>
+    </div>
+  </div>
+
+  <main class="wrap layout">
+    <div class="main-col">
+      <!-- Mobile-only Next Up Strip -->
+      <div id="mobile-strip" class="mobile-strip" aria-label="Upcoming Dates"></div>
+
+      <section id="tab-bulletin" class="view active" aria-label="Bulletin"></section>
+      <section id="tab-vault" class="view" aria-label="Study Vault"></section>
+      <section id="tab-flashcards" class="view" aria-label="Active Recall"></section>
+      <section id="tab-guidebook" class="view" aria-label="Student Guidebook"></section>
+      <section id="tab-sslg" class="view" aria-label="SSLG"></section>
+    </div>
+
+    <aside class="sidebar-col">
+      <div class="sidebar-box">
+        <h2>Campus Calendar</h2>
+        <div id="sidebar-calendar">
+          <p class="muted-sm">Loading schedule…</p>
+        </div>
+      </div>
+
+      <div class="sidebar-box">
+        <h2>SSLG Academic Desk</h2>
+        <p class="muted-sm" style="margin-bottom: 10px;">
+          Save all Grade 11 reviewers and active recall decks on this device for offline exam prep.
+        </p>
+        <div class="sidebar-actions">
+          <button id="btn-pin-offline" class="btn-outline" type="button">Pin Grade 11 Offline</button>
+          <a id="btn-feedback" class="btn-ghost" href="#/sslg">Committees &amp; Feedback</a>
+        </div>
+        <div id="pin-status" class="muted-xs" style="margin-top: 8px;"></div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Search Modal -->
+  <div id="search-modal" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-label="Search Student Hub">
+      <div class="modal-head">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="search-input" type="search" placeholder="Search Grade 11 reviewers, formulas, decks, events…" autocomplete="off" />
+        <button id="search-close" class="ctrl-btn" type="button" aria-label="Close search">Esc</button>
+      </div>
+      <div id="search-results" class="search-results">
+        <p class="muted-sm" style="padding: 16px;">Type to search across Grade 11 reviewers, flashcards, announcements, and guidebook.</p>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/ui/app.js"></script>
+</body>
+</html>

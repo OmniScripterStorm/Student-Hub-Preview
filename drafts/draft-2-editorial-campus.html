@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Draft 2 — Editorial Campus (Mobile-Optimized) | TagSci SSLG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #faf8f4;
+      --card: #ffffff;
+      --ink: #17211c;
+      --muted: #5c6660;
+      --rule: #e4dfd5;
+      --forest: #123c27;
+      --forest-ink: #ffffff;
+      --gold: #b45309;
+      --gold-bg: #fef3c7;
+    }
+    .dark {
+      --paper: #101512;
+      --card: #171f1a;
+      --ink: #eef2ef;
+      --muted: #9aa69e;
+      --rule: #27332c;
+      --forest: #4ade80;
+      --forest-ink: #072414;
+      --gold: #fbbf24;
+      --gold-bg: #362709;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.55;
+      transition: background 0.2s, color 0.2s;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+
+    /* Non-sticky Masthead so it scrolls away cleanly on mobile */
+    .masthead-wrap { background: var(--paper); border-bottom: 1px solid var(--rule); }
+    .masthead {
+      padding: 14px 0 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .masthead-title {
+      font-family: 'Newsreader', Georgia, serif; font-size: 1.45rem; font-weight: 700; letter-spacing: -0.02em; color: var(--forest); line-height: 1.15;
+    }
+    .masthead-meta {
+      font-size: 0.68rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700;
+    }
+    @media (min-width: 640px) {
+      .masthead { padding: 18px 0 12px; }
+      .masthead-title { font-size: 1.85rem; }
+      .masthead-meta { font-size: 0.74rem; }
+    }
+
+    .masthead-controls { display: flex; align-items: center; gap: 6px; shrink: 0; }
+    .ctrl-select, .ctrl-btn {
+      border: 1px solid var(--rule); background: var(--card); color: var(--ink);
+      font: inherit; font-size: 0.76rem; font-weight: 600; border-radius: 6px; padding: 6px 8px; cursor: pointer;
+    }
+    .ctrl-btn { display: grid; place-items: center; padding: 6px; }
+
+    /* Sticky Tab Bar */
+    .tabs-bar {
+      position: sticky; top: 0; z-index: 20;
+      background: color-mix(in srgb, var(--paper) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--ink);
+    }
+    .tabs {
+      display: flex; gap: 18px; overflow-x: auto; scrollbar-width: none; padding: 10px 0;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      border: 0; background: none; font: inherit; font-size: 0.84rem; font-weight: 600; color: var(--muted);
+      cursor: pointer; padding: 2px 0; border-bottom: 2px solid transparent; white-space: nowrap;
+    }
+    .tab.active { color: var(--forest); border-bottom-color: var(--forest); font-weight: 700; }
+
+    /* Mobile-only "Next Up" strip (hidden on desktop where sidebar is visible) */
+    .mobile-strip {
+      display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-bottom: 16px; padding-bottom: 2px;
+    }
+    .mobile-strip::-webkit-scrollbar { display: none; }
+    .strip-chip {
+      flex: 0 0 auto; display: flex; align-items: center; gap: 8px;
+      background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 7px 10px; font-size: 0.76rem;
+    }
+    .strip-date {
+      background: var(--forest); color: var(--forest-ink); font-weight: 700; font-size: 0.68rem;
+      padding: 2px 6px; border-radius: 4px;
+    }
+    @media (min-width: 820px) { .mobile-strip { display: none; } }
+
+    /* Layout */
+    .layout { display: grid; grid-template-columns: 1fr; gap: 22px; padding: 18px 0 56px; }
+    @media (min-width: 820px) { .layout { grid-template-columns: 1.65fr 1fr; gap: 28px; padding: 26px 0 64px; } }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .section-kicker {
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold); margin-bottom: 6px;
+    }
+    .lead-story {
+      background: var(--card); border: 1px solid var(--rule); padding: 16px; border-radius: 6px; margin-bottom: 20px;
+    }
+    .lead-story h1 {
+      font-family: 'Newsreader', Georgia, serif; font-size: 1.4rem; line-height: 1.22; margin-bottom: 8px; color: var(--ink);
+    }
+    @media (min-width: 640px) {
+      .lead-story { padding: 24px; }
+      .lead-story h1 { font-size: 1.75rem; }
+    }
+
+    .article-list { display: flex; flex-direction: column; border-top: 1px solid var(--rule); }
+    .article-row {
+      padding: 14px 0; border-bottom: 1px solid var(--rule);
+      display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
+    }
+    @media (min-width: 520px) {
+      .article-row { flex-direction: row; justify-content: space-between; align-items: baseline; gap: 16px; }
+    }
+    .article-row h3 { font-family: 'Newsreader', Georgia, serif; font-size: 1.08rem; font-weight: 700; }
+    .article-row p { font-size: 0.83rem; color: var(--muted); margin-top: 3px; }
+    .tag {
+      font-size: 0.7rem; font-weight: 700; padding: 3px 8px; border-radius: 4px; background: var(--gold-bg); color: var(--gold); white-space: nowrap;
+    }
+
+    /* Sidebar Desk */
+    .sidebar-box {
+      background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 16px; margin-bottom: 16px;
+    }
+    .sidebar-box h2 {
+      font-family: 'Newsreader', Georgia, serif; font-size: 1.12rem; border-bottom: 1px solid var(--rule); padding-bottom: 8px; margin-bottom: 12px;
+    }
+    .deadline { display: flex; gap: 12px; padding: 8px 0; border-bottom: 1px dashed var(--rule); font-size: 0.84rem; }
+    .deadline:last-child { border-bottom: 0; }
+    .date-box {
+      min-width: 44px; text-align: center; background: var(--forest); color: var(--forest-ink);
+      border-radius: 4px; padding: 4px; font-weight: 700; font-size: 0.7rem; line-height: 1.2;
+    }
+    .btn-outline {
+      display: inline-block; margin-top: 10px; border: 1px solid var(--forest); color: var(--forest);
+      background: transparent; padding: 8px 14px; font: inherit; font-size: 0.82rem; font-weight: 700; border-radius: 4px; cursor: pointer;
+    }
+    .btn-outline:hover { background: var(--forest); color: var(--forest-ink); }
+  </style>
+</head>
+<body>
+  <div class="masthead-wrap">
+    <div class="wrap masthead">
+      <div>
+        <div class="masthead-meta">Taguig Science HS • SSLG</div>
+        <div class="masthead-title">The TagSci Student Hub</div>
+      </div>
+      <div class="masthead-controls">
+        <select class="ctrl-select" aria-label="Grade Level">
+          <option value="all">G7–G12</option>
+          <option value="G7">G7</option>
+          <option value="G8">G8</option>
+          <option value="G9">G9</option>
+          <option value="G10">G10</option>
+          <option value="G11" selected>G11</option>
+          <option value="G12">G12</option>
+        </select>
+        <button class="ctrl-btn" onclick="document.body.classList.toggle('dark')" title="Toggle Theme" aria-label="Toggle Theme">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabs-bar">
+    <div class="wrap">
+      <nav class="tabs" aria-label="Primary Navigation">
+        <button class="tab active" onclick="showTab('bulletin', this)">Bulletin</button>
+        <button class="tab" onclick="showTab('vault', this)">Study Vault</button>
+        <button class="tab" onclick="showTab('flashcards', this)">Active Recall</button>
+        <button class="tab" onclick="showTab('guidebook', this)">SSLG &amp; Guidebook</button>
+      </nav>
+    </div>
+  </div>
+
+  <div class="wrap layout">
+    <div>
+      <!-- Mobile-only Next Up Strip -->
+      <div class="mobile-strip" aria-label="Upcoming Dates">
+        <div class="strip-chip">
+          <span class="strip-date">NOV 28</span>
+          <span>SSLG Miting de Avance</span>
+        </div>
+        <div class="strip-chip">
+          <span class="strip-date">DEC 04</span>
+          <span>Q2 Summative Exams</span>
+        </div>
+        <div class="strip-chip">
+          <span class="strip-date">DEC 12</span>
+          <span>Academic Fair</span>
+        </div>
+      </div>
+
+      <section id="tab-bulletin" class="view active">
+        <article class="lead-story">
+          <div class="section-kicker">Featured Dispatch</div>
+          <h1>Preparing for the Upcoming SSLG Elections &amp; Quarter 2</h1>
+          <p style="color:var(--muted);font-size:0.9rem;margin-bottom:12px;">
+            Your central academic and student-governance companion—built to stay fast, readable, and offline-capable without clutter.
+          </p>
+          <button class="btn-outline" onclick="showTab('vault')">Open Study Vault &rarr;</button>
+        </article>
+
+        <div class="section-kicker">Recently Published Reviewers</div>
+        <div class="article-list">
+          <div class="article-row">
+            <div>
+              <h3>Conditional Probability &amp; Bayes' Theorem</h3>
+              <p>Grade 11 Finite Math • Complete notes, worked examples &amp; formula sheet</p>
+            </div>
+            <span class="tag">G11 STEM</span>
+          </div>
+          <div class="article-row">
+            <div>
+              <h3>Simple Harmonic Motion &amp; Springs</h3>
+              <p>General Physics • Oscillations, Hooke's Law &amp; energy graphs</p>
+            </div>
+            <span class="tag">Physics</span>
+          </div>
+          <div class="article-row">
+            <div>
+              <h3>Pantayong Pananaw &amp; Historical Method</h3>
+              <p>Kasaysayan • Primary vs. secondary sources &amp; key terms</p>
+            </div>
+            <span class="tag">Core</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-vault" class="view">
+        <div class="lead-story">
+          <div class="section-kicker">Unified Archive</div>
+          <h1>Study Vault (G7–G12)</h1>
+          <p style="color:var(--muted);font-size:0.9rem;">Filter by grade level and subject to read reviewers, study guides, and formula sheets in one distraction-free reader.</p>
+        </div>
+      </section>
+
+      <section id="tab-flashcards" class="view">
+        <div class="lead-story">
+          <div class="section-kicker">Spaced Repetition</div>
+          <h1>Active Recall Decks</h1>
+          <p style="color:var(--muted);font-size:0.9rem;">Quick 5-minute flashcard drills with keyboard shortcuts and local mastery tracking.</p>
+        </div>
+      </section>
+
+      <section id="tab-guidebook" class="view">
+        <div class="lead-story">
+          <div class="section-kicker">Governance &amp; Welfare</div>
+          <h1>SSLG Charter, Guidebook &amp; Committees</h1>
+          <p style="color:var(--muted);font-size:0.9rem;">Official student handbook, academic committee directory, and transparent project updates.</p>
+        </div>
+      </section>
+    </div>
+
+    <aside>
+      <div class="sidebar-box">
+        <h2>Campus Calendar</h2>
+        <div class="deadline">
+          <div class="date-box">NOV<br/>28</div>
+          <div><strong>SSLG Miting de Avance</strong><div style="font-size:0.78rem;color:var(--muted);">1:00 PM • Covered Court</div></div>
+        </div>
+        <div class="deadline">
+          <div class="date-box">DEC<br/>04</div>
+          <div><strong>Q2 Summative Exams</strong><div style="font-size:0.78rem;color:var(--muted);">All Grade Levels</div></div>
+        </div>
+        <div class="deadline">
+          <div class="date-box">DEC<br/>12</div>
+          <div><strong>Academic Committee Fair</strong><div style="font-size:0.78rem;color:var(--muted);">Peer Tutoring Sign-ups</div></div>
+        </div>
+      </div>
+
+      <div class="sidebar-box">
+        <h2>SSLG Academic Desk</h2>
+        <p style="font-size:0.84rem;color:var(--muted);">
+          Have a reviewer to contribute or a concern for the Student Council?
+        </p>
+        <button class="btn-outline">Submit Feedback</button>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    function showTab(name, btn) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById('tab-' + name).classList.add('active');
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      else document.querySelector(`[onclick*="'${name}'"]`).classList.add('active');
+    }
+  </script>
+</body>
+</html>

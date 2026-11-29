@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 365" role="img" aria-labelledby="ac-tech-title ac-tech-desc">
+  <title id="ac-tech-title">Academic vs. Technical Communication Venn Diagram</title>
+  <desc id="ac-tech-desc">Venn diagram with wide overlapping ellipses showing Academic Communication on the left, Technical Communication on the right, and their shared Formal Communication traits in the center.</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf8f4; }
+      .title { font: 700 16px system-ui, -apple-system, sans-serif; fill: #17211c; }
+      .sub { font: 500 12px system-ui, -apple-system, sans-serif; fill: #5c6660; }
+      .hdr { font: 700 14px system-ui, -apple-system, sans-serif; text-anchor: middle; }
+      .item { font: 600 12.5px system-ui, -apple-system, sans-serif; fill: #17211c; }
+      .center-item { font: 700 12.5px system-ui, -apple-system, sans-serif; fill: #17211c; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="720" height="365" rx="8" />
+  <text class="title" x="28" y="34">Formal Communication: Academic vs. Technical</text>
+  <text class="sub" x="28" y="54">Both share formal standards, structure, and evidence, but differ in purpose and audience.</text>
+
+  <!-- Headers cleanly above ellipses -->
+  <rect x="95" y="70" width="120" height="24" rx="12" fill="#e6f0eb" stroke="#123c27" stroke-width="1.5" />
+  <text class="hdr" x="155" y="87" fill="#123c27">Academic</text>
+
+  <rect x="305" y="70" width="110" height="24" rx="12" fill="#ffffff" stroke="#17211c" stroke-width="1.5" />
+  <text class="hdr" x="360" y="87" fill="#17211c">Shared</text>
+
+  <rect x="505" y="70" width="120" height="24" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" />
+  <text class="hdr" x="565" y="87" fill="#b45309">Technical</text>
+
+  <!-- Wide Overlapping Ellipses:
+       Left center (240, 226) rx=220, ry=120 -> x from 20 to 460
+       Right center (480, 226) rx=220, ry=120 -> x from 260 to 700
+       All 5 text rows centered around y=226 (178..274) for maximum clearance -->
+  <ellipse cx="240" cy="226" rx="220" ry="120" fill="#123c27" fill-opacity="0.10" stroke="#123c27" stroke-width="2.5" />
+  <ellipse cx="480" cy="226" rx="220" ry="120" fill="#b45309" fill-opacity="0.10" stroke="#b45309" stroke-width="2.5" />
+
+  <!-- Left Unique Traits -->
+  <text class="item" x="86" y="182">&#x2022; Build &amp; discover</text>
+  <text class="item" x="86" y="206">&#x2022; Used in academia</text>
+  <text class="item" x="86" y="230">&#x2022; Research-driven</text>
+  <text class="item" x="86" y="254">&#x2022; Explain &amp; analyze</text>
+  <text class="item" x="86" y="278">&#x2022; Unredacted &amp; cited</text>
+
+  <!-- Center Shared Traits -->
+  <text class="center-item" x="360" y="182">Formal &amp; Organized</text>
+  <text class="center-item" x="360" y="206">Audience-Catered</text>
+  <text class="center-item" x="360" y="230">Professional Language</text>
+  <text class="center-item" x="360" y="254">Structured</text>
+  <text class="center-item" x="360" y="278">Evidence-Based</text>
+
+  <!-- Right Unique Traits -->
+  <text class="item" x="488" y="182">&#x2022; Solve &amp; guide</text>
+  <text class="item" x="488" y="206">&#x2022; Used by professionals</text>
+  <text class="item" x="488" y="230">&#x2022; Task-oriented</text>
+  <text class="item" x="488" y="254">&#x2022; Instructional</text>
+  <text class="item" x="488" y="278">&#x2022; Direct &amp; concise</text>
+</svg>

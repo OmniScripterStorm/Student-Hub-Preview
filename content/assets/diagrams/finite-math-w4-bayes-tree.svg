@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 310" role="img" aria-labelledby="bayes-title bayes-desc">
+  <title id="bayes-title">Probability Tree for Example 6: Faculty and Doctorate Degree</title>
+  <desc id="bayes-desc">Probability tree splitting 17 faculty into 12/17 Full-time (F) and 5/17 Part-time (F^C), then into Doctorate (D) and No Doctorate (D^C), yielding joint probabilities 5/17, 7/17, 2/17, and 3/17.</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf8f4; }
+      .title { font: 700 16px 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; fill: #17211c; }
+      .sub { font: 500 12px 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; fill: #5c6660; }
+      .node { fill: #ffffff; stroke: #17211c; stroke-width: 2; }
+      .node-hi { fill: #e6f0eb; stroke: #123c27; stroke-width: 2.2; }
+      .lbl { font: 700 13px 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; fill: #17211c; }
+      .prob { font: 600 12px 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; fill: #b45309; }
+      .joint { font: 700 13px 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; fill: #123c27; }
+      .branch { stroke: #17211c; stroke-width: 2; fill: none; }
+      .branch-hi { stroke: #123c27; stroke-width: 2.6; fill: none; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="680" height="310" rx="8" />
+  <text class="title" x="24" y="32">Probability Tree: Faculty Status &amp; Doctorate Degree (n = 17)</text>
+  <text class="sub" x="24" y="52">Multiply along branches for joint probabilities; condition on F or D to apply Bayes' Rule.</text>
+
+  <!-- Root -->
+  <circle class="node" cx="64" cy="175" r="18" />
+  <text class="lbl" x="64" y="180" text-anchor="middle">17</text>
+
+  <!-- Level 1 Branches -->
+  <line class="branch-hi" x1="82" y1="168" x2="210" y2="112" />
+  <line class="branch" x1="82" y1="182" x2="210" y2="238" />
+  <text class="prob" x="132" y="128">12/17</text>
+  <text class="prob" x="132" y="232">5/17</text>
+
+  <!-- Level 1 Nodes -->
+  <rect class="node-hi" x="210" y="92" width="110" height="38" rx="6" />
+  <text class="lbl" x="265" y="116" text-anchor="middle">Full-time (F)</text>
+
+  <rect class="node" x="210" y="220" width="110" height="38" rx="6" />
+  <text class="lbl" x="265" y="244" text-anchor="middle">Part-time (F')</text>
+
+  <!-- Level 2 Branches from F -->
+  <line class="branch-hi" x1="320" y1="104" x2="450" y2="82" />
+  <line class="branch" x1="320" y1="118" x2="450" y2="142" />
+  <text class="prob" x="382" y="84">5/12</text>
+  <text class="prob" x="382" y="144">7/12</text>
+
+  <!-- Level 2 Branches from F' -->
+  <line class="branch" x1="320" y1="232" x2="450" y2="208" />
+  <line class="branch" x1="320" y1="246" x2="450" y2="270" />
+  <text class="prob" x="382" y="212">2/5</text>
+  <text class="prob" x="382" y="272">3/5</text>
+
+  <!-- Leaves & Joint Probabilities -->
+  <rect class="node-hi" x="450" y="66" width="84" height="32" rx="6" />
+  <text class="lbl" x="492" y="87" text-anchor="middle">PhD (D)</text>
+  <text class="joint" x="550" y="87">P(F &#x2229; D) = 5/17</text>
+
+  <rect class="node" x="450" y="126" width="84" height="32" rx="6" />
+  <text class="lbl" x="492" y="147" text-anchor="middle">No PhD</text>
+  <text class="sub" x="550" y="147">P(F &#x2229; D') = 7/17</text>
+
+  <rect class="node" x="450" y="192" width="84" height="32" rx="6" />
+  <text class="lbl" x="492" y="213" text-anchor="middle">PhD (D)</text>
+  <text class="sub" x="550" y="213">P(F' &#x2229; D) = 2/17</text>
+
+  <rect class="node" x="450" y="254" width="84" height="32" rx="6" />
+  <text class="lbl" x="492" y="275" text-anchor="middle">No PhD</text>
+  <text class="sub" x="550" y="275">P(F' &#x2229; D') = 3/17</text>
+</svg>

@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 356" role="img" aria-labelledby="lbl-title lbl-desc">
+  <title id="lbl-title">Anatomy of a Household &amp; Personal Care Product Label</title>
+  <desc id="lbl-desc">Two-panel diagram showing a sample product back label on the left with numbered callout badges and explanations on the right for Active Ingredients, Inactive Ingredients, Signal Words, Regulatory Marks (FDA/DTI), and Disposal.</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf8f4; }
+      .bottle { fill: #ffffff; stroke: #17211c; stroke-width: 2; }
+      .card { fill: #ffffff; stroke: #e4dfd5; stroke-width: 1.5; }
+      .title { font: 700 16px system-ui, -apple-system, sans-serif; fill: #17211c; }
+      .sub { font: 500 12px system-ui, -apple-system, sans-serif; fill: #5c6660; }
+      .b-hdr { font: 700 12.5px system-ui, -apple-system, sans-serif; fill: #ffffff; text-anchor: middle; }
+      .l-hdr { font: 700 11.5px system-ui, -apple-system, sans-serif; fill: #17211c; }
+      .l-txt { font: 500 10.5px system-ui, -apple-system, sans-serif; fill: #5c6660; }
+      .w-hdr { font: 700 10.5px system-ui, -apple-system, sans-serif; fill: #b91c1c; }
+      .w-txt { font: 500 10px system-ui, -apple-system, sans-serif; fill: #17211c; }
+      .badge-txt { font: 700 11px system-ui, -apple-system, sans-serif; fill: #ffffff; text-anchor: middle; dominant-baseline: central; }
+      .c-hdr { font: 700 12.5px system-ui, -apple-system, sans-serif; fill: #17211c; }
+      .c-txt { font: 500 11.5px system-ui, -apple-system, sans-serif; fill: #5c6660; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="720" height="356" rx="8" />
+  <text class="title" x="24" y="32">How to Read a Household &amp; Personal Care Product Label</text>
+  <text class="sub" x="24" y="52">Key label sections that tell you what a product does, how to use it safely, and how to dispose of it.</text>
+
+  <!-- Left: Sample Label Card (x=24..282, width=258) -->
+  <rect class="bottle" x="24" y="70" width="258" height="264" rx="8" />
+  <rect x="24" y="70" width="258" height="34" rx="8" fill="#123c27" />
+  <rect x="24" y="92" width="258" height="12" fill="#123c27" />
+  <text class="b-hdr" x="153" y="91">DISINFECTING BLEACH (500 mL)</text>
+
+  <!-- Label Section 1 -->
+  <text class="l-hdr" x="38" y="124">Active Ingredient:</text>
+  <text class="l-txt" x="38" y="140">Sodium Hypochlorite (NaOCl) 5.25%</text>
+  <circle cx="262" cy="130" r="10" fill="#123c27" />
+  <text class="badge-txt" x="262" y="130">1</text>
+
+  <line x1="36" y1="152" x2="270" y2="152" stroke="#e4dfd5" stroke-width="1" />
+
+  <!-- Label Section 2 -->
+  <text class="l-hdr" x="38" y="170">Inactive Ingredients:</text>
+  <text class="l-txt" x="38" y="186">Water, Sodium Hydroxide (stabilizer)</text>
+  <circle cx="262" cy="176" r="10" fill="#0f766e" />
+  <text class="badge-txt" x="262" y="176">2</text>
+
+  <line x1="36" y1="198" x2="270" y2="198" stroke="#e4dfd5" stroke-width="1" />
+
+  <!-- Label Section 3: Warning Box -->
+  <rect x="36" y="206" width="204" height="42" rx="4" fill="#fee2e2" stroke="#b91c1c" stroke-width="1" />
+  <text class="w-hdr" x="44" y="222">DANGER: CORROSIVE</text>
+  <text class="w-txt" x="44" y="239">Never mix with ammonia or acids.</text>
+  <circle cx="262" cy="227" r="10" fill="#b91c1c" />
+  <text class="badge-txt" x="262" y="227">3</text>
+
+  <line x1="36" y1="258" x2="270" y2="258" stroke="#e4dfd5" stroke-width="1" />
+
+  <!-- Label Section 4 -->
+  <text class="l-hdr" x="38" y="276">Storage, Disposal &amp; Reg. No.:</text>
+  <text class="l-txt" x="38" y="294">Keep upright, cool. Rinse empty bottle.</text>
+  <text class="l-txt" x="38" y="312">FDA / DTI Reg. | Batch &amp; Exp: 12/2028</text>
+  <circle cx="262" cy="292" r="10" fill="#b45309" />
+  <text class="badge-txt" x="262" y="292">4</text>
+
+  <!-- Right: Explanation Cards (x=302..696, width=394) -->
+  <rect class="card" x="302" y="70" width="394" height="58" rx="8" />
+  <circle cx="324" cy="99" r="11" fill="#123c27" />
+  <text class="badge-txt" x="324" y="99">1</text>
+  <text class="c-hdr" x="344" y="93">Active Ingredient &amp; Concentration (%)</text>
+  <text class="c-txt" x="344" y="112">Performs the main job (disinfecting, cleaning).</text>
+
+  <rect class="card" x="302" y="138" width="394" height="58" rx="8" />
+  <circle cx="324" cy="167" r="11" fill="#0f766e" />
+  <text class="badge-txt" x="324" y="167">2</text>
+  <text class="c-hdr" x="344" y="161">Inactive Ingredients (Listed by Weight)</text>
+  <text class="c-txt" x="344" y="180">Solvents, stabilizers, thickeners, and fragrances.</text>
+
+  <rect class="card" x="302" y="206" width="394" height="58" rx="8" />
+  <circle cx="324" cy="235" r="11" fill="#b91c1c" />
+  <text class="badge-txt" x="324" y="235">3</text>
+  <text class="c-hdr" x="344" y="229">Signal Word &amp; Hazard Warnings</text>
+  <text class="c-txt" x="344" y="248">Alerts users to toxicity and dangerous mixtures.</text>
+
+  <rect class="card" x="302" y="274" width="394" height="60" rx="8" />
+  <circle cx="324" cy="304" r="11" fill="#b45309" />
+  <text class="badge-txt" x="324" y="304">4</text>
+  <text class="c-hdr" x="344" y="298">Disposal, Expiry &amp; Agency Approval</text>
+  <text class="c-txt" x="344" y="317">Guides safe disposal and DTI/FDA/DENR checks.</text>
+</svg>

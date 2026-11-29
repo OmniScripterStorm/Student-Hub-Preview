@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Draft 3 — Minimal Focus Workspace | TagSci SSLG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --rail: #f8faf9;
+      --border: #e5e7eb;
+      --text: #111827;
+      --muted: #6b7280;
+      --accent: #15803d;
+      --hover: #f1f5f3;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      min-height: 100vh;
+    }
+    /* Slim Left Rail */
+    aside {
+      width: 240px; background: var(--rail); border-right: 1px solid var(--border);
+      padding: 18px 12px; display: none; flex-direction: column; justify-content: space-between;
+    }
+    @media (min-width: 768px) { aside { display: flex; } }
+    .logo { font-weight: 700; font-size: 0.92rem; padding: 6px 10px 16px; display: flex; align-items: center; gap: 8px; }
+    .dot { width: 10px; height: 10px; border-radius: 3px; background: var(--accent); }
+    .rail-group { font-size: 0.7rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; padding: 14px 10px 6px; }
+    .rail-btn {
+      width: 100%; text-align: left; border: 0; background: transparent; color: var(--muted);
+      font: inherit; font-size: 0.85rem; font-weight: 500; padding: 8px 10px; border-radius: 8px; cursor: pointer;
+    }
+    .rail-btn:hover { background: var(--hover); color: var(--text); }
+    .rail-btn.active { background: #e6f4ea; color: var(--accent); font-weight: 600; }
+
+    /* Main Workspace */
+    .main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+    .topbar {
+      height: 54px; border-bottom: 1px solid var(--border); padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .cmd-search {
+      width: 100%; max-width: 380px; display: flex; align-items: center; justify-content: space-between;
+      border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; font-size: 0.82rem; color: var(--muted);
+    }
+    .kbd { font-size: 0.7rem; border: 1px solid var(--border); padding: 1px 5px; border-radius: 4px; background: var(--rail); }
+
+    .content { max-width: 780px; width: 100%; margin: 0 auto; padding: 32px 24px 80px; }
+    h1 { font-size: 1.65rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 6px; }
+    .sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 24px; }
+
+    .section-title { font-size: 0.78rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin: 22px 0 8px; }
+    .row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 11px 12px; border-radius: 8px; border: 1px solid transparent; cursor: pointer;
+    }
+    .row:hover { background: var(--hover); border-color: var(--border); }
+    .row-title { font-size: 0.9rem; font-weight: 600; }
+    .row-meta { font-size: 0.78rem; color: var(--muted); }
+    .badge { font-size: 0.72rem; font-weight: 600; color: var(--accent); background: #e6f4ea; padding: 2px 8px; border-radius: 999px; }
+
+    .view { display: none; }
+    .view.active { display: block; }
+  </style>
+</head>
+<body>
+  <aside>
+    <div>
+      <div class="logo"><span class="dot"></span> TagSci Student Hub</div>
+      <button class="rail-btn active" onclick="openPane('overview', this)">Overview</button>
+      <button class="rail-btn" onclick="openPane('library', this)">Study Library</button>
+      <button class="rail-btn" onclick="openPane('recall', this)">Flashcards</button>
+
+      <div class="rail-group">SSLG</div>
+      <button class="rail-btn" onclick="openPane('sslg', this)">Announcements &amp; Events</button>
+      <button class="rail-btn" onclick="openPane('sslg', this)">Student Guidebook</button>
+      <button class="rail-btn" onclick="openPane('sslg', this)">Feedback &amp; Council</button>
+    </div>
+    <div style="padding:10px;font-size:0.74rem;color:var(--muted);">Static PWA • Offline Ready</div>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <div class="cmd-search">
+        <span>Search subjects, formulas, or SSLG docs...</span>
+        <span class="kbd">Ctrl K</span>
+      </div>
+      <span style="font-size:0.78rem;font-weight:600;color:var(--muted);">Grades 7–12</span>
+    </div>
+
+    <div class="content">
+      <section id="pane-overview" class="view active">
+        <h1>Welcome back</h1>
+        <p class="sub">Zero clutter, fast access to your classes and SSLG updates.</p>
+
+        <div class="section-title">Pinboard • SSLG &amp; Deadlines</div>
+        <div class="row">
+          <div><div class="row-title">SSLG General Election Schedule</div><div class="row-meta">Miting de Avance on Nov 28 • Voting Dec 1</div></div>
+          <span class="badge">SSLG</span>
+        </div>
+        <div class="row">
+          <div><div class="row-title">Quarter 2 Summative Exam Coverage</div><div class="row-meta">Updated for Grades 7–12</div></div>
+          <span class="badge">Dec 4</span>
+        </div>
+
+        <div class="section-title">Jump to Reviewers</div>
+        <div class="row" onclick="openPane('library')">
+          <div><div class="row-title">Conditional Probability &amp; Bayes' Theorem</div><div class="row-meta">Finite Math • Grade 11</div></div>
+          <span class="row-meta">&rarr;</span>
+        </div>
+        <div class="row" onclick="openPane('library')">
+          <div><div class="row-title">Simple Harmonic Motion &amp; Springs</div><div class="row-meta">General Physics • Grade 11</div></div>
+          <span class="row-meta">&rarr;</span>
+        </div>
+        <div class="row" onclick="openPane('library')">
+          <div><div class="row-title">The Mole Concept Basics</div><div class="row-meta">General Chemistry • Grade 11</div></div>
+          <span class="row-meta">&rarr;</span>
+        </div>
+      </section>
+
+      <section id="pane-library" class="view">
+        <h1>Study Library</h1>
+        <p class="sub">All reviewers, formula sheets, and study guides organized by grade and subject.</p>
+      </section>
+
+      <section id="pane-recall" class="view">
+        <h1>Flashcards</h1>
+        <p class="sub">Focused active recall without distractions.</p>
+      </section>
+
+      <section id="pane-sslg" class="view">
+        <h1>SSLG Hub</h1>
+        <p class="sub">Official announcements, Student Guidebook, and council transparency.</p>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    function openPane(id, btn) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById('pane-' + id).classList.add('active');
+      document.querySelectorAll('.rail-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>
