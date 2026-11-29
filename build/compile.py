@@ -515,7 +515,7 @@ def compile_grades(search_index: list[dict]) -> dict[str, dict]:
 
 
 def copy_static_shell(build_hash: str) -> None:
-    for item in (".nojekyll", "manifest.json", "index.html"):
+    for item in (".nojekyll", "_headers", "manifest.json", "index.html"):
         src = ROOT_DIR / item
         if src.exists():
             shutil.copy2(src, DIST_DIR / item)
