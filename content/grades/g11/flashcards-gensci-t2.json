@@ -1,0 +1,140 @@
+{
+  "id": "flashcards-gensci-t2",
+  "grade": "G11",
+  "subject": "general-science",
+  "subjectName": "General Science",
+  "title": "General Science T2 — Active Recall Flashcards",
+  "author": "SSLG Academic Committee",
+  "cards": [
+    {
+      "id": "gensci-t2-1",
+      "front": "Reaction type where two or more simpler substances combine into one compound ($A + B \\to AB$)",
+      "back": "Synthesis reaction"
+    },
+    {
+      "id": "gensci-t2-2",
+      "front": "Reaction type where one compound breaks down into simpler substances ($AB \\to A + B$)",
+      "back": "Decomposition reaction"
+    },
+    {
+      "id": "gensci-t2-3",
+      "front": "Gas produced when an acid reacts with a reactive metal (gives a pop sound with a lit splint)",
+      "back": "Hydrogen gas ($H_{2}$)"
+    },
+    {
+      "id": "gensci-t2-4",
+      "front": "Gas produced when an acid reacts with a carbonate (turns clear limewater milky)",
+      "back": "Carbon dioxide ($CO_{2}$)"
+    },
+    {
+      "id": "gensci-t2-5",
+      "front": "Active oxidizing and disinfecting agent in household bleach ($NaOCl$)",
+      "back": "Sodium hypochlorite"
+    },
+    {
+      "id": "gensci-t2-6",
+      "front": "Active ingredient in toothpaste that remineralizes tooth enamel",
+      "back": "Sodium fluoride"
+    },
+    {
+      "id": "gensci-t2-7",
+      "front": "Toxic gas released if household bleach is mixed with an acidic toilet cleaner",
+      "back": "Chlorine gas ($Cl_{2}$)"
+    },
+    {
+      "id": "gensci-t2-8",
+      "front": "Philippine agency that regulates cosmetics and household hazardous substances",
+      "back": "Food and Drug Administration (FDA)"
+    },
+    {
+      "id": "gensci-t2-9",
+      "front": "Philippine agency that enforces truthful labeling and PS/ICC product quality marks",
+      "back": "Department of Trade and Industry (DTI)"
+    },
+    {
+      "id": "gensci-t2-10",
+      "front": "Philippine agency that regulates wastewater discharge and hazardous waste disposal",
+      "back": "Department of Environment and Natural Resources (DENR)"
+    },
+    {
+      "id": "gensci-t2-11",
+      "front": "Discredited belief that living organisms arise suddenly from non-living matter",
+      "back": "Spontaneous generation"
+    },
+    {
+      "id": "gensci-t2-12",
+      "front": "Discredited belief that infectious diseases are caused by foul-smelling bad air",
+      "back": "Miasma theory"
+    },
+    {
+      "id": "gensci-t2-13",
+      "front": "Controlled mild heating ($60\\text{–}72^\\circ\\text{C}$) that kills pathogens in milk without boiling",
+      "back": "Pasteurization"
+    },
+    {
+      "id": "gensci-t2-14",
+      "front": "Experiment by Louis Pasteur proving airborne microbes—not air itself—cause broth spoilage",
+      "back": "Swan-neck flask experiment"
+    },
+    {
+      "id": "gensci-t2-15",
+      "front": "Smallest living unit capable of metabolism and reproduction",
+      "back": "Cell"
+    },
+    {
+      "id": "gensci-t2-16",
+      "front": "Direct usable energy molecule produced by mitochondria during cellular respiration",
+      "back": "Adenosine triphosphate (ATP)"
+    },
+    {
+      "id": "gensci-t2-17",
+      "front": "Organelle in plant cells where solar energy converts $CO_{2}$ and $H_{2}O$ into glucose",
+      "back": "Chloroplast"
+    },
+    {
+      "id": "gensci-t2-18",
+      "front": "Feedback mechanism that reverses a deviation to return the body to its set point",
+      "back": "Negative feedback"
+    },
+    {
+      "id": "gensci-t2-19",
+      "front": "Feedback mechanism that amplifies a stimulus until a stopping event such as childbirth or clotting",
+      "back": "Positive feedback"
+    },
+    {
+      "id": "gensci-t2-20",
+      "front": "Brain control center that regulates human body temperature around $37^\\circ\\text{C}$",
+      "back": "Hypothalamus"
+    },
+    {
+      "id": "gensci-t2-21",
+      "front": "Pancreatic hormone that lowers high blood glucose by signaling cells to absorb sugar",
+      "back": "Insulin"
+    },
+    {
+      "id": "gensci-t2-22",
+      "front": "Plant vascular tissue that carries water and minerals upward from roots to leaves",
+      "back": "Xylem"
+    },
+    {
+      "id": "gensci-t2-23",
+      "front": "Plant vascular tissue that transports sugars both upward and downward",
+      "back": "Phloem"
+    },
+    {
+      "id": "gensci-t2-24",
+      "front": "Expulsion of symbiotic algae (zooxanthellae) by corals due to warmer ocean temperatures",
+      "back": "Coral bleaching"
+    },
+    {
+      "id": "gensci-t2-25",
+      "front": "Climate strategy that reduces greenhouse gas emissions at the root cause",
+      "back": "Climate mitigation"
+    },
+    {
+      "id": "gensci-t2-26",
+      "front": "Climate strategy that builds resilience to existing hazards (such as planting mangrove belts)",
+      "back": "Climate adaptation"
+    }
+  ]
+}

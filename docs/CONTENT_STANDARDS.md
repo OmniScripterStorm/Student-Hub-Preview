@@ -10,7 +10,7 @@ All `.md` files are compiled by `build/compile.py` into `dist/data/grades/g{7..1
 
 - **Location:** `content/grades/g<grade>/` (e.g., `content/grades/g11/`).
 - **Filename:** lowercase kebab-case matching the frontmatter `id`, e.g. `finite-math-bayes.md` or `gen-chem-term2-reviewer.md`.
-- **Flashcard Decks (optional):** `flashcards-<slug>.json` in the same folder (`id`, `grade`, `subject`, `subjectName`, `title`, `cards: [{ id, front, back }]`).
+- **Active Recall Tests & Flashcard Decks:** `<subject>-<topic>-test.json` or `flashcards-<slug>.json` in the same folder (see **Section 8** for full schema and authoring standards).
 
 ---
 
@@ -203,3 +203,116 @@ Before marking any converted or generated material ready for release:
    - **Module:** Deep-dive explanations, worked examples, misconceptions, and progressive practice are present.
 3. **Syntax Check:** No unsupported Markdown (`####`, nested lists); all math uses `$...$` / `$$...$$` compatible with `math_engine.js`.
 4. **Compile Check:** Run `python build/compile.py` from the repository root and verify zero errors.
+
+---
+
+## 8. Active Recall Standards (MCQ Tests & Flashcard Decks)
+
+All `.json` files inside `content/grades/g<grade>/` are compiled by `build/compile.py` into `flashcardDecks` inside `dist/data/grades/g<grade>.json` and served under the **Active Recall Tests** tab (`#/flashcards` / `#/practice/<grade>/<id>`).
+
+### How the App Renders Tests vs. Flashcards
+- **MCQ Tests (`questions`):** The primary, full-featured format. Supports **Practice Mode** (shuffled questions & choices, instant feedback + `explanation`), **Exam Mode** (timed countdown via `minutes`, question grid, flagging), **Retry Missed**, and editing in the **Admin CMS** (`src/ui/admin.js`).
+- **Flashcard Decks (`cards`):** Legacy/lightweight format. `normalizeTestQuestions()` in `src/ui/app.js` converts `cards` into 4-choice MCQs at runtime by sampling up to 3 `back` values from *other cards in the same deck* as distractors. Because of this, **flashcard decks must follow strict homogeneity rules** (see §8.3) so auto-sampled distractors make sense.
+
+### 8.1 File Placement, Naming & Top-Level Schema
+
+- **Location:** `content/grades/g<grade>/` (e.g., `content/grades/g11/`).
+- **Naming:**
+  - MCQ Tests: `<subject>-<topic>-test.json` (e.g., `genmath-trigonometry-test.json`, `kasaysayan-term2-test.json`).
+  - Flashcard Decks: `flashcards-<subject>-<topic>.json` (e.g., `flashcards-gensci-homeostasis.json`).
+- **Required Top-Level Fields:**
+  - `id` *(string)*: Unique kebab-case slug matching the filename (without `.json`).
+  - `grade` *(string)*: `G7` | `G8` | `G9` | `G10` | `G11` | `G12`.
+  - `subject` *(string)*: Lowercase subject slug matching existing modules/reviewers (e.g., `general-mathematics`, `general-science`, `kasaysayan`, `lcs`, `finite-math`, `effcomm`, `mabkom`).
+  - `subjectName` *(string)*: Display name (e.g., `General Mathematics`).
+  - `title` *(string)*: Clear test or deck title (e.g., `Basic Trigonometry — Practice Test`).
+- **Optional Top-Level Fields:**
+  - `minutes` *(number)*: Exam Mode time limit in minutes (defaults to `Math.max(3, Math.ceil(qCount * 1.5))` if omitted).
+  - `author` *(string)*: Author or committee credit.
+
+> **Text & Math Rule:** `src/ui/app.js` passes `prompt`, `choices[]`, `explanation`, `front`, and `back` through `renderMathInHtml(esc(...))`. **Do NOT use Markdown (`**bold**`, `*italic*`, backticks) or raw HTML tags inside JSON strings** — they will render literally. Use plain text and `$...$` / `$$...$$` LaTeX math only.
+
+---
+
+### 8.2 MCQ Test Standard (`questions`)
+
+Use this format for all quizzes, concept checks, and mock exams.
+
+```json
+{
+  "id": "genmath-trigonometry-test",
+  "grade": "G11",
+  "subject": "general-mathematics",
+  "subjectName": "General Mathematics",
+  "title": "Basic Trigonometry — Active Recall Test",
+  "minutes": 15,
+  "questions": [
+    {
+      "id": "trig-q1",
+      "prompt": "In a right triangle, if $\\sin \\theta = \\frac{3}{5}$ and $\\theta$ is acute, what is $\\cos \\theta$?",
+      "choices": [
+        "$\\frac{4}{5}$",
+        "$\\frac{3}{4}$",
+        "$\\frac{5}{4}$",
+        "$\\frac{2}{5}$"
+      ],
+      "answer": 0,
+      "explanation": "Using the Pythagorean identity $\\sin^{2}\\theta + \\cos^{2}\\theta = 1$: $\\cos\\theta = \\sqrt{1 - (3/5)^{2}} = \\sqrt{16/25} = \\frac{4}{5}$."
+    }
+  ]
+}
+```
+
+**MCQ Authoring Rules:**
+1. **Unique IDs:** Every question must have a unique `id` (e.g., `<short-slug>-q1`, `q2`, ...), used by `state.saveTestResult()` to track `missedIds` for **Retry Missed**.
+2. **4 Choices (`A–D`):** Always provide **4** choices (`choices` array of length 4; `answer` is the 0-based integer index `0`–`3`).
+3. **Shuffle-Safe Choices:** `app.js` shuffles `choices` by default. **Never** use `"All of the above"`, `"None of the above"`, or `"Both A and B"`.
+4. **Misconception-Driven Distractors:** Each wrong choice should represent a realistic mistake (e.g., flipped ratio, wrong sign, unit mismatch, or swapped definition) and match the correct answer in length and grammatical form.
+5. **Required `explanation`:** Always include a concise 1–3 sentence `explanation` stating *why* the correct answer works (and briefly flagging the common trap).
+6. **Recommended Sizing:**
+   - **Topic Practice Quiz:** 10–15 questions (`minutes`: 15–20).
+   - **Unit / Term Mock Exam:** 20–30 questions (`minutes`: 30–45).
+
+---
+
+### 8.3 Flashcard Deck Standard (`cards`)
+
+Use `cards` **only** for rapid term/definition, formula-name, or factual recall drills where all answers in the deck share the same category.
+
+```json
+{
+  "id": "flashcards-gensci-homeostasis",
+  "grade": "G11",
+  "subject": "general-science",
+  "subjectName": "General Science",
+  "title": "Homeostasis & Feedback — Flashcards",
+  "cards": [
+    {
+      "id": "homeo-1",
+      "front": "Which feedback mechanism counteracts a change to return the body to its set point?",
+      "back": "Negative feedback"
+    },
+    {
+      "id": "homeo-2",
+      "front": "Which feedback mechanism amplifies a stimulus until an endpoint (like childbirth) is reached?",
+      "back": "Positive feedback"
+    }
+  ]
+}
+```
+
+**Flashcard Authoring Rules (for clean auto-MCQ conversion):**
+1. **Minimum 6 Cards (never fewer than 4):** `app.js` pulls up to 3 distractors from other cards in the same deck. Fewer than 4 cards leaves choices missing.
+2. **Atomic & Self-Contained:** One concept per card (`front`), one concise answer (`back`, ideally `<= 12` words).
+3. **Homogeneous `back` Values:** Every `back` in a single deck must belong to the same type/scale (e.g., all hormone names, all historical dates, or all short definitions) so cross-sampled distractors are plausible and not trivially obvious.
+4. **No Duplicate `back` Values:** If two cards have identical `back` text, a distractor could match the correct answer.
+
+---
+
+### 8.4 Active Recall QA Checklist
+
+1. Valid JSON syntax (escape LaTeX backslashes as `\\`, e.g., `"$\\frac{1}{2}$"`).
+2. `subject` and `subjectName` match existing subject slugs in `content/grades/g<grade>/`.
+3. Every `question.id` / `card.id` is unique within the file, and `0 <= answer < choices.length`.
+4. No Markdown formatting (`**`, `_`, `` ` ``) or raw HTML in JSON strings; math uses `$...$`.
+5. Run `python build/compile.py` and confirm the new test/deck is counted in `dist/` with zero errors.
