@@ -5,6 +5,7 @@ subject: general-math
 subjectName: General Mathematics
 title: Functions and Their Graphs
 type: module
+term: T2
 author: John Joshua Ramos
 tags: module, general-math, functions, graphs, linear, quadratic, absolute-value, square-root, cube-root
 formulas:
