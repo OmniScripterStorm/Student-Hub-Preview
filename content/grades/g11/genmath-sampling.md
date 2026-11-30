@@ -5,6 +5,7 @@ subject: general-math
 subjectName: General Mathematics
 title: Sampling Techniques & Sample Size Determination
 type: module
+term: T2
 author: John Joshua Ramos
 tags: module, general-math, statistics, sampling, slovins-formula, parameter, statistic, probability-sampling
 formulas:
