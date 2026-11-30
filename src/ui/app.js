@@ -186,9 +186,9 @@ function renderBulletin() {
         <h1>${esc(featured.title)}</h1>
         <p class="lead-body">${esc(featured.summary || '')}</p>
         <div class="prose">${renderMathInHtml(featured.bodyHtml || '')}</div>
-        <div style="margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap;">
-          <button class="btn-outline" type="button" data-nav="#/vault">Open Study Vault &rarr;</button>
-          <button class="btn-ghost" type="button" data-nav="#/flashcards">Practice Active Recall</button>
+        <div class="lead-actions">
+          <button class="btn-outline" type="button" data-nav="#/vault">Study Vault &rarr;</button>
+          <button class="btn-ghost" type="button" data-nav="#/flashcards">Active Recall</button>
         </div>
       </article>`
     : `
@@ -196,9 +196,9 @@ function renderBulletin() {
         <div class="section-kicker">Grade 11 Academic Companion</div>
         <h1>Welcome to The TagSci Student Hub</h1>
         <p class="lead-body">No campus announcements right now. Jump straight into your Grade 11 reviewers or active recall decks.</p>
-        <div style="margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap;">
-          <button class="btn-outline" type="button" data-nav="#/vault">Open Study Vault &rarr;</button>
-          <button class="btn-ghost" type="button" data-nav="#/flashcards">Practice Active Recall</button>
+        <div class="lead-actions">
+          <button class="btn-outline" type="button" data-nav="#/vault">Study Vault &rarr;</button>
+          <button class="btn-ghost" type="button" data-nav="#/flashcards">Active Recall</button>
         </div>
       </article>`;
 
@@ -498,31 +498,74 @@ function formatClock(sec) {
   return `${m}:${s}`;
 }
 
-function normalizeTestQuestions(test) {
-  if (Array.isArray(test.questions) && test.questions.length) {
-    return test.questions;
+function isMcqItem(item) {
+  return Boolean(item && Array.isArray(item.questions) && item.questions.length > 0);
+}
+
+function startDeckDrill(deck, { cram = false, shuffle = false } = {}) {
+  stopTestTimer();
+  const progress = state.getSrsProgress();
+  const now = Date.now();
+  const dueCards = (deck.cards || []).filter((c) => !progress[c.id] || progress[c.id].dueAt <= now);
+  const useDue = !cram && dueCards.length > 0;
+  let queue = useDue ? [...dueCards] : [...(deck.cards || [])];
+  if (shuffle) queue = shuffleArray(queue);
+
+  drillState = {
+    kind: 'deck',
+    deck,
+    queue,
+    index: 0,
+    flipped: false,
+    reviewed: 0,
+    mode: useDue ? 'due' : 'cram',
+    history: [],
+  };
+}
+
+function rateCurrentCard(quality) {
+  if (!drillState || drillState.kind !== 'deck' || drillState.index >= drillState.queue.length) return;
+  const card = drillState.queue[drillState.index];
+  const prevSrs = state.getSrsProgress()[card.id] || null;
+  let requeuedAt = null;
+
+  state.reviewCard(card.id, quality);
+
+  if (quality < 3) {
+    const insertAt = Math.min(drillState.index + 3, drillState.queue.length);
+    drillState.queue.splice(insertAt, 0, card);
+    requeuedAt = insertAt;
   }
-  // Graceful fallback for legacy flashcard decks
-  const cards = test.cards || [];
-  return cards.map((c, idx) => {
-    const distractors = cards
-      .filter((other) => other.id !== c.id)
-      .map((other) => other.back)
-      .slice(0, 3);
-    const choices = [c.back, ...distractors];
-    return {
-      id: c.id || `q-${idx + 1}`,
-      prompt: c.front,
-      choices,
-      answer: 0,
-      explanation: c.back,
-    };
+
+  drillState.history.push({
+    cardId: card.id,
+    prevSrs,
+    prevIndex: drillState.index,
+    requeuedAt,
   });
+
+  drillState.index += 1;
+  drillState.flipped = false;
+  drillState.reviewed += 1;
+  renderFlashcards();
+}
+
+function undoLastRating() {
+  if (!drillState || drillState.kind !== 'deck' || !drillState.history.length) return;
+  const last = drillState.history.pop();
+  state.restoreCardSrs(last.cardId, last.prevSrs);
+  if (last.requeuedAt !== null) {
+    drillState.queue.splice(last.requeuedAt, 1);
+  }
+  drillState.index = last.prevIndex;
+  drillState.flipped = true;
+  drillState.reviewed = Math.max(0, drillState.reviewed - 1);
+  renderFlashcards();
 }
 
 function startTestSession(test, { mode = 'practice', shuffleQ = true, shuffleC = true, onlyIds = null } = {}) {
   stopTestTimer();
-  const baseQuestions = normalizeTestQuestions(test);
+  const baseQuestions = test.questions || [];
   let qs = onlyIds ? baseQuestions.filter((q) => onlyIds.includes(q.id)) : [...baseQuestions];
   if (shuffleQ) qs = shuffleArray(qs);
 
@@ -538,6 +581,7 @@ function startTestSession(test, { mode = 'practice', shuffleQ = true, shuffleC =
 
   const minutes = Number(test.minutes) || Math.max(3, Math.ceil(prepared.length * 1.5));
   drillState = {
+    kind: 'test',
     test,
     mode,
     questions: prepared,
@@ -599,6 +643,127 @@ function renderMcqExcerpt(q) {
     </blockquote>`;
 }
 
+function renderFlashcardDeckStage(container, deck) {
+  if (!drillState || drillState.kind !== 'deck' || drillState.deck.id !== deck.id) {
+    startDeckDrill(deck);
+  }
+
+  if (drillState.index >= drillState.queue.length) {
+    const stats = state.getDeckStats(deck);
+    container.innerHTML = `
+      <div class="flashcard-stage">
+        <div class="flashcard-progress"><div class="flashcard-progress-fill" style="width:100%;"></div></div>
+        <div class="section-kicker">${esc(deck.subjectName)} • Session Complete</div>
+        <h1 style="font-family:'Newsreader',Georgia,serif;margin-bottom:8px;">Nice work!</h1>
+        <p class="muted-sm" style="margin-bottom:16px;">
+          You completed ${drillState.reviewed} review(s) in <strong>${esc(deck.title)}</strong>.
+          Mastered: ${stats.mastered}/${stats.total} • Due now: ${stats.due}.
+        </p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn-outline" type="button" id="btn-drill-again">Cram All Cards</button>
+          <button class="btn-ghost" type="button" id="btn-drill-shuffle">Shuffle &amp; Cram</button>
+          <button class="btn-ghost" type="button" id="btn-reset-deck">Reset Progress</button>
+          <button class="btn-ghost" type="button" id="btn-back-decks">Back to Active Recall</button>
+        </div>
+      </div>`;
+
+    $('#btn-drill-again').addEventListener('click', () => {
+      startDeckDrill(deck, { cram: true });
+      renderFlashcards();
+    });
+    $('#btn-drill-shuffle').addEventListener('click', () => {
+      startDeckDrill(deck, { cram: true, shuffle: true });
+      renderFlashcards();
+    });
+    $('#btn-reset-deck').addEventListener('click', () => {
+      state.resetDeckProgress(deck);
+      startDeckDrill(deck);
+      renderFlashcards();
+    });
+    $('#btn-back-decks').addEventListener('click', () => {
+      activeDeckId = null;
+      drillState = null;
+      router.navigate('#/flashcards');
+    });
+    return;
+  }
+
+  const card = drillState.queue[drillState.index];
+  const pct = Math.round((drillState.index / Math.max(1, drillState.queue.length)) * 100);
+  const nextDays = state.previewReviewInterval(card.id, 4);
+  const nextLabel = nextDays === 1 ? '1 day' : `${nextDays} days`;
+
+  container.innerHTML = `
+    <div class="flashcard-stage">
+      <div class="flashcard-progress" aria-hidden="true">
+        <div class="flashcard-progress-fill" style="width:${pct}%;"></div>
+      </div>
+      <div class="reader-top">
+        <button class="btn-ghost" type="button" id="btn-back-decks">&larr; Decks</button>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <button class="ctrl-btn" type="button" id="btn-undo-card" ${drillState.history.length ? '' : 'disabled'} title="Undo last rating (Z)">Undo</button>
+          <button class="ctrl-btn" type="button" id="btn-shuffle-deck" title="Shuffle remaining cards">Shuffle</button>
+          <span class="muted-xs">${drillState.index + 1} / ${drillState.queue.length}</span>
+        </div>
+      </div>
+      <div class="section-kicker">${esc(deck.subjectName)} • ${esc(deck.title)}</div>
+
+      <div class="flashcard-face" id="flashcard-face" role="button" tabindex="0" aria-label="Flip flashcard">
+        <span class="muted-xs" style="margin-bottom:8px;">${drillState.flipped ? 'ANSWER' : 'PROMPT • Tap to flip'}</span>
+        <h2>${renderMathInHtml(esc(drillState.flipped ? card.back : card.front))}</h2>
+      </div>
+
+      ${
+        drillState.flipped
+          ? `
+        <div class="srs-actions">
+          <button class="srs-btn again" type="button" data-q="0">
+            <strong>Still Learning</strong>
+            <span>Re-queue in session</span>
+          </button>
+          <button class="srs-btn good" type="button" data-q="4">
+            <strong>Got It</strong>
+            <span>Next: ${nextLabel}</span>
+          </button>
+        </div>`
+          : `<button class="btn-outline" type="button" id="btn-flip-card" style="width:100%;min-height:48px;">Show Answer</button>`
+      }
+      <div class="flashcard-hint">Space / Enter: Flip • 1: Still Learning • 2: Got It • Z: Undo</div>
+    </div>`;
+
+  $('#btn-back-decks').addEventListener('click', () => {
+    activeDeckId = null;
+    drillState = null;
+    router.navigate('#/flashcards');
+  });
+
+  $('#btn-undo-card')?.addEventListener('click', undoLastRating);
+  $('#btn-shuffle-deck')?.addEventListener('click', () => {
+    const done = drillState.queue.slice(0, drillState.index);
+    const rest = shuffleArray(drillState.queue.slice(drillState.index));
+    drillState.queue = [...done, ...rest];
+    drillState.flipped = false;
+    renderFlashcards();
+  });
+
+  const flip = () => {
+    drillState.flipped = !drillState.flipped;
+    renderFlashcards();
+  };
+
+  $('#flashcard-face').addEventListener('click', flip);
+  $('#flashcard-face').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.code === 'Space') {
+      e.preventDefault();
+      flip();
+    }
+  });
+  $('#btn-flip-card')?.addEventListener('click', flip);
+  container.querySelectorAll('[data-q]').forEach((btn) => {
+    btn.addEventListener('click', () => rateCurrentCard(Number(btn.dataset.q)));
+  });
+}
+
 function renderFlashcards() {
   const container = $('#tab-flashcards');
   if (!container) return;
@@ -612,8 +777,11 @@ function renderFlashcards() {
       stopTestTimer();
       activeDeckId = null;
       drillState = null;
+    } else if (!isMcqItem(test)) {
+      renderFlashcardDeckStage(container, test);
+      return;
     } else {
-      if (!drillState || drillState.test.id !== test.id) {
+      if (!drillState || drillState.kind !== 'test' || drillState.test.id !== test.id) {
         startTestSession(test, { mode: 'practice' });
       }
 
@@ -835,10 +1003,10 @@ function renderFlashcards() {
 
   container.innerHTML = `
     <div class="lead-story">
-      <div class="section-kicker">Practice &amp; Mock Exams • Grade 11</div>
-      <h1>Active Recall Tests</h1>
+      <div class="section-kicker">Spaced Repetition &amp; Mock Exams • Grade 11</div>
+      <h1>Active Recall</h1>
       <p class="lead-body">
-        Choose <strong>Practice Mode</strong> for instant feedback and explanations, or <strong>Exam Mode</strong> for timed mock tests.
+        Review <strong>Flashcard Decks</strong> with SM-2 spaced repetition, or take <strong>MCQ Tests</strong> in Practice or timed Exam Mode.
       </p>
     </div>
 
@@ -858,25 +1026,42 @@ function renderFlashcards() {
         filteredTests.length
           ? filteredTests
               .map((t) => {
-                const qCount = normalizeTestQuestions(t).length;
-                const mins = Number(t.minutes) || Math.max(3, Math.ceil(qCount * 1.5));
-                const stats = state.getTestStats(t.id);
-                const bestPct = stats?.bestPct || 0;
+                if (isMcqItem(t)) {
+                  const qCount = t.questions.length;
+                  const mins = Number(t.minutes) || Math.max(3, Math.ceil(qCount * 1.5));
+                  const stats = state.getTestStats(t.id);
+                  const bestPct = stats?.bestPct || 0;
+                  return `
+                  <div class="article-row" style="cursor:default;">
+                    <div>
+                      <h3>${esc(t.title)}</h3>
+                      <p>${esc(t.subjectName)} • ${qCount} questions • ${mins} min exam${stats ? ` • Best: ${bestPct}%` : ''}</p>
+                    </div>
+                    <div class="row-meta" style="flex-wrap:wrap;">
+                      ${stats ? `<div class="deck-meter" title="Best: ${bestPct}%"><div class="deck-meter-fill" style="width:${bestPct}%;"></div></div>` : ''}
+                      <button class="btn-ghost" type="button" data-start-test="${esc(t.id)}" data-mode="practice">Practice</button>
+                      <button class="btn-outline" style="margin-top:0;" type="button" data-start-test="${esc(t.id)}" data-mode="exam">Exam Mode</button>
+                    </div>
+                  </div>`;
+                }
+
+                const stats = state.getDeckStats(t);
+                const pct = Math.round((stats.mastered / Math.max(1, stats.total)) * 100);
                 return `
                 <div class="article-row" style="cursor:default;">
                   <div>
                     <h3>${esc(t.title)}</h3>
-                    <p>${esc(t.subjectName)} • ${qCount} questions • ${mins} min exam${stats ? ` • Best: ${bestPct}%` : ''}</p>
+                    <p>${esc(t.subjectName)} • ${stats.total} cards • ${stats.mastered} mastered • ${stats.due} due</p>
                   </div>
                   <div class="row-meta" style="flex-wrap:wrap;">
-                    ${stats ? `<div class="deck-meter" title="Best: ${bestPct}%"><div class="deck-meter-fill" style="width:${bestPct}%;"></div></div>` : ''}
-                    <button class="btn-ghost" type="button" data-start-test="${esc(t.id)}" data-mode="practice">Practice</button>
-                    <button class="btn-outline" style="margin-top:0;" type="button" data-start-test="${esc(t.id)}" data-mode="exam">Exam Mode</button>
+                    <div class="deck-meter" title="Mastered: ${pct}%"><div class="deck-meter-fill" style="width:${pct}%;"></div></div>
+                    <button class="btn-ghost" type="button" data-start-deck="${esc(t.id)}" data-cram="1">Cram All</button>
+                    <button class="btn-outline" style="margin-top:0;" type="button" data-start-deck="${esc(t.id)}" data-cram="0">${stats.due > 0 ? `Study (${stats.due} due)` : 'Review'}</button>
                   </div>
                 </div>`;
               })
               .join('')
-          : '<p class="muted-sm" style="padding: 16px 0;">No Grade 11 tests available for this subject.</p>'
+          : '<p class="muted-sm" style="padding: 16px 0;">No Grade 11 decks or tests available for this subject.</p>'
       }
     </div>`;
 
@@ -893,6 +1078,15 @@ function renderFlashcards() {
       if (!test) return;
       startTestSession(test, { mode: btn.dataset.mode });
       router.navigate(`#/practice/${ACTIVE_GRADE}/${test.id}`);
+    });
+  });
+
+  container.querySelectorAll('[data-start-deck]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const deck = tests.find((t) => t.id === btn.dataset.startDeck);
+      if (!deck) return;
+      startDeckDrill(deck, { cram: btn.dataset.cram === '1' });
+      router.navigate(`#/practice/${ACTIVE_GRADE}/${deck.id}`);
     });
   });
 }
@@ -1144,10 +1338,74 @@ function handleRoute(route) {
 
 /* -------------------- Boot -------------------- */
 
+function setupPwaPrompt() {
+  const popup = $('#pwa-popup');
+  const installBtn = $('#pwa-install');
+  const laterBtn = $('#pwa-later');
+  const closeBtn = $('#pwa-close');
+  const desc = $('#pwa-desc');
+  if (!popup) return;
+
+  const isStandalone =
+    window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  if (isStandalone || localStorage.getItem('tsh_pwa_prompted')) return;
+
+  let deferredPrompt = null;
+  const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+
+  const dismiss = () => {
+    popup.hidden = true;
+    localStorage.setItem('tsh_pwa_prompted', '1');
+  };
+
+  laterBtn?.addEventListener('click', dismiss);
+  closeBtn?.addEventListener('click', dismiss);
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    if (!localStorage.getItem('tsh_pwa_prompted')) {
+      popup.hidden = false;
+    }
+  });
+
+  window.addEventListener('appinstalled', dismiss);
+
+  installBtn?.addEventListener('click', async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      dismiss();
+    } else if (isIos) {
+      if (desc) desc.innerHTML = 'In Safari, tap <strong>Share</strong> then <strong>Add to Home Screen</strong>.';
+      installBtn.style.display = 'none';
+      if (laterBtn) laterBtn.textContent = 'Got It';
+    } else {
+      if (desc) desc.innerHTML = 'Open your browser menu (&vellip;) and tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.';
+      installBtn.style.display = 'none';
+      if (laterBtn) laterBtn.textContent = 'Got It';
+    }
+  });
+
+  // Show on first launch even if beforeinstallprompt hasn't fired (e.g., iOS Safari or first visit)
+  setTimeout(() => {
+    if (!localStorage.getItem('tsh_pwa_prompted')) {
+      if (isIos && desc) {
+        desc.innerHTML = 'Tap <strong>Share</strong> in Safari, then choose <strong>Add to Home Screen</strong> for offline access.';
+        if (installBtn) installBtn.style.display = 'none';
+        if (laterBtn) laterBtn.textContent = 'Got It';
+      }
+      popup.hidden = false;
+    }
+  }, 1200);
+}
+
 async function boot() {
   // Lock persisted grade to Grade 11 while G11-only
   state.setSelectedGrade(ACTIVE_GRADE);
   applyTheme(state.getTheme());
+  setupPwaPrompt();
 
   // Wire global controls
   $('#btn-theme')?.addEventListener('click', () => {
@@ -1210,37 +1468,59 @@ async function boot() {
       return;
     }
 
-    // Active recall MCQ shortcuts
-    if (activeTab === 'flashcards' && activeDeckId && drillState && !drillState.submitted) {
+    // Active recall shortcuts (flashcard deck or MCQ test)
+    if (activeTab === 'flashcards' && activeDeckId && drillState) {
       if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
       const k = e.key.toLowerCase();
-      const map = { '1': 0, '2': 1, '3': 2, '4': 3, a: 0, b: 1, c: 2, d: 3 };
-      if (k in map) {
-        const q = drillState.questions[drillState.index];
-        if (q && map[k] < q.choices.length) {
+
+      if (drillState.kind === 'deck' && drillState.index < drillState.queue.length) {
+        if (e.code === 'Space' || e.key === 'Enter') {
+          if (e.target.closest('button')) return;
           e.preventDefault();
-          selectMcqChoice(map[k]);
-        }
-      } else if (e.key === 'ArrowRight' || e.key === 'Enter') {
-        if (e.target.closest('button')) return;
-        if (drillState.index < drillState.questions.length - 1) {
-          e.preventDefault();
-          drillState.index += 1;
+          drillState.flipped = !drillState.flipped;
           renderFlashcards();
-        }
-      } else if (e.key === 'ArrowLeft') {
-        if (drillState.index > 0) {
+        } else if (drillState.flipped && e.key === '1') {
           e.preventDefault();
-          drillState.index -= 1;
-          renderFlashcards();
-        }
-      } else if (k === 'f') {
-        const q = drillState.questions[drillState.index];
-        if (q) {
+          rateCurrentCard(0);
+        } else if (drillState.flipped && e.key === '2') {
           e.preventDefault();
-          if (drillState.flagged.has(q.id)) drillState.flagged.delete(q.id);
-          else drillState.flagged.add(q.id);
-          renderFlashcards();
+          rateCurrentCard(4);
+        } else if (k === 'z' && drillState.history.length) {
+          e.preventDefault();
+          undoLastRating();
+        }
+        return;
+      }
+
+      if (drillState.kind === 'test' && !drillState.submitted) {
+        const map = { '1': 0, '2': 1, '3': 2, '4': 3, a: 0, b: 1, c: 2, d: 3 };
+        if (k in map) {
+          const q = drillState.questions[drillState.index];
+          if (q && map[k] < q.choices.length) {
+            e.preventDefault();
+            selectMcqChoice(map[k]);
+          }
+        } else if (e.key === 'ArrowRight' || e.key === 'Enter') {
+          if (e.target.closest('button')) return;
+          if (drillState.index < drillState.questions.length - 1) {
+            e.preventDefault();
+            drillState.index += 1;
+            renderFlashcards();
+          }
+        } else if (e.key === 'ArrowLeft') {
+          if (drillState.index > 0) {
+            e.preventDefault();
+            drillState.index -= 1;
+            renderFlashcards();
+          }
+        } else if (k === 'f') {
+          const q = drillState.questions[drillState.index];
+          if (q) {
+            e.preventDefault();
+            if (drillState.flagged.has(q.id)) drillState.flagged.delete(q.id);
+            else drillState.flagged.add(q.id);
+            renderFlashcards();
+          }
         }
       }
     }

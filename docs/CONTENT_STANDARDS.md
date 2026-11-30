@@ -211,8 +211,8 @@ Before marking any converted or generated material ready for release:
 All `.json` files inside `content/grades/g<grade>/` are compiled by `build/compile.py` into `flashcardDecks` inside `dist/data/grades/g<grade>.json` and served under the **Active Recall Tests** tab (`#/flashcards` / `#/practice/<grade>/<id>`).
 
 ### How the App Renders Tests vs. Flashcards
-- **MCQ Tests (`questions`):** The primary, full-featured format. Supports **Practice Mode** (shuffled questions & choices, instant feedback + `explanation`), **Exam Mode** (timed countdown via `minutes`, question grid, flagging), **Retry Missed**, and editing in the **Admin CMS** (`src/ui/admin.js`).
-- **Flashcard Decks (`cards`):** Legacy/lightweight format. `normalizeTestQuestions()` in `src/ui/app.js` converts `cards` into 4-choice MCQs at runtime by sampling up to 3 `back` values from *other cards in the same deck* as distractors. Because of this, **flashcard decks must follow strict homogeneity rules** (see §8.3) so auto-sampled distractors make sense.
+- **MCQ Tests (`questions`):** Full-featured multiple-choice engine. Supports **Practice Mode** (shuffled questions & choices, instant feedback + `explanation`), **Exam Mode** (timed countdown via `minutes`, question grid, flagging), **Retry Missed**, `excerpt`/`source` passages, and editing in the **Admin CMS** (`src/ui/admin.js`).
+- **Flashcard Decks (`cards`):** Native **Flip-Card Active Recall with SM-2 Spaced Repetition** (`Still Learning` vs. `Got It`, `Review Due`, `Cram All`, `Undo`, `Reset Progress`). Each deck is rendered directly as flip cards in `src/ui/app.js`.
 
 ### 8.1 File Placement, Naming & Top-Level Schema
 
