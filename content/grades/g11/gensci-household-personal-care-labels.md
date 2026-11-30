@@ -5,6 +5,7 @@ subject: general-science
 subjectName: General Science
 title: Household & Personal Care Products: Reading Product Labels
 type: module
+term: T2
 author: JV Rejuso
 tags: module, general-science, product-labels, household-products, personal-care, fda, dti, denr, chemical-safety
 ---
