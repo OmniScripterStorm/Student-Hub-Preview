@@ -1,29 +1,24 @@
 [
   {
-    "id": "evt-miting-de-avance",
-    "title": "SSLG Miting de Avance",
-    "date": "2026-11-28",
-    "time": "13:00",
-    "location": "Covered Court",
+    "id": "new-calendar-6954",
+    "title": "Year-End Party",
+    "date": "2026-12-18",
+    "time": "School Hours",
+    "location": "All Classrooms",
     "type": "event",
-    "grades": ["all"]
+    "grades": [
+      "all"
+    ]
   },
   {
     "id": "evt-q2-summative",
-    "title": "Quarter 2 Summative Exams",
+    "title": "Quarter 2 Term  Exams",
     "date": "2026-12-04",
     "time": "07:30",
     "location": "All Classrooms",
     "type": "exam",
-    "grades": ["all"]
-  },
-  {
-    "id": "evt-academic-fair",
-    "title": "Academic Committee Fair & Peer Tutoring",
-    "date": "2026-12-12",
-    "time": "09:00",
-    "location": "School Grounds",
-    "type": "task",
-    "grades": ["all"]
+    "grades": [
+      "all"
+    ]
   }
 ]
