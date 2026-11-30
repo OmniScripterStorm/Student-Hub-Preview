@@ -5,7 +5,7 @@ subject: finite-math
 subjectName: Finite Mathematics
 title: Divisibility & Prime Factorization
 type: module
-quarter: Q2
+term: T2
 author: John Joshua Ramos
 tags: module, finite-math, divisibility, prime-factorization, fundamental-theorem-of-arithmetic, week-5
 formulas:
