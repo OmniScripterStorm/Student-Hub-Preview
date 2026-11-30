@@ -5,6 +5,7 @@ subject: mabisang-komunikasyon
 subjectName: Mabisang Komunikasyon
 title: Pagbubuod at Pagpaparapreys ng Akademikong Teksto
 type: module
+term: T2
 author: JV Rejuso
 tags: module, mabisang-komunikasyon, pagbubuod, paraphrase, buod, lagom, abstrak, akademikong-teksto
 ---
