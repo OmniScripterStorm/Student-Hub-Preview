@@ -5,6 +5,7 @@ subject: effective-communication
 subjectName: Effective Communication
 title: Critical Comprehension Strategies & Multimodal Data Visualization
 type: module
+term: T2
 author: JV Rejuso
 tags: module, effective-communication, critical-thinking, blooms-taxonomy, lvr-framework, data-visualization
 ---
