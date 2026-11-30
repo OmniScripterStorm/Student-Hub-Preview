@@ -5,7 +5,7 @@ subject: finite-math
 subjectName: Finite Mathematics
 title: GCD, LCM & Linear Diophantine Equations
 type: module
-quarter: Q2
+term: T2
 author: John Joshua Ramos
 tags: module, finite-math, gcd, lcm, euclidean-algorithm, diophantine-equation, week-6
 formulas:
