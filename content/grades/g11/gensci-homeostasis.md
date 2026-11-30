@@ -5,6 +5,7 @@ subject: general-science
 subjectName: General Science
 title: Homeostasis & Feedback Mechanisms
 type: module
+term: T2
 author: JV Rejuso
 tags: module, general-science, biology, homeostasis, negative-feedback, positive-feedback, thermoregulation, nervous-system, endocrine-system
 ---
