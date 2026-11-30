@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 280" role="img" aria-labelledby="bn-title bn-desc">
+  <title id="bn-title">Dalawang Lente sa Kasaysayan: Inang Bayan vs. Nacion</title>
+  <desc id="bn-desc">Paghahambing ng dalawang proyekto ng pagbubuo ng bansa ayon kay Zeus Salazar at ng pagsusuri sa uri nina Vicente Rafael at Renato Constantino.</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf8f4; }
+      .title { font: 700 16px system-ui, -apple-system, sans-serif; fill: #17211c; }
+      .sub { font: 500 12px system-ui, -apple-system, sans-serif; fill: #5c6660; }
+      .hdr { font: 700 13.5px system-ui, -apple-system, sans-serif; text-anchor: middle; }
+      .lbl { font: 700 11.5px system-ui, -apple-system, sans-serif; fill: #17211c; }
+      .txt { font: 500 11.5px system-ui, -apple-system, sans-serif; fill: #5c6660; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="680" height="280" rx="8" />
+  <text class="title" x="24" y="32">Dalawang Lente ng Pagsusuri: Inang Bayan vs. Naci&#x00F3;n</text>
+  <text class="sub" x="24" y="52">Paano tinitingnan ng mga historyador ang mga kilusang panlipunan mula La Liga hanggang Malolos.</text>
+
+  <!-- Left: Inang Bayan -->
+  <rect x="24" y="72" width="308" height="186" rx="8" fill="#e6f0eb" stroke="#123c27" stroke-width="1.8" />
+  <text class="hdr" x="178" y="98" fill="#123c27">Proyektong "Inang Bayan" (Salazar / Ileto)</text>
+  <text class="lbl" x="42" y="128">Ugat at Wika:</text>
+  <text class="txt" x="42" y="146">Katutubong kalinangan, kapatiran, at damayan</text>
+  <text class="lbl" x="42" y="176">Mithiin:</text>
+  <text class="txt" x="42" y="194">Ganap na kaginhawahan at kalayaan para sa lahat</text>
+  <text class="lbl" x="42" y="224">Halimbawa:</text>
+  <text class="txt" x="42" y="242">Bonifacio, Kartilya, Sakay, at mga Anak ng Bayan</text>
+
+  <!-- Right: Nacion -->
+  <rect x="348" y="72" width="308" height="186" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.8" />
+  <text class="hdr" x="502" y="98" fill="#b45309">Proyektong "Naci&#x00F3;n" (Rafael / Constantino)</text>
+  <text class="lbl" x="366" y="128">Ugat at Wika:</text>
+  <text class="txt" x="366" y="146">Kanluraning liberalismo at edukasyong Europeo</text>
+  <text class="lbl" x="366" y="176">Mithiin:</text>
+  <text class="txt" x="366" y="194">Estadong nasyonal (pagpapalit ng nasa tuktok)</text>
+  <text class="lbl" x="366" y="224">Halimbawa:</text>
+  <text class="txt" x="366" y="242">Ilustrado, Kongreso ng Malolos, Asamblea 1907</text>
+</svg>
