@@ -5,6 +5,7 @@ subject: general-science
 subjectName: General Science
 title: Germ Theory & Louis Pasteur's Impact
 type: module
+term: T2
 author: JV Rejuso
 tags: module, general-science, germ-theory, louis-pasteur, pasteurization, vaccination, microbiology
 ---
