@@ -5,6 +5,7 @@ subject: general-math
 subjectName: General Mathematics
 title: Basic Trigonometry & Triangle Applications
 type: module
+term: T2
 author: John Joshua Ramos
 tags: module, general-math, trigonometry, soh-cah-toa, herons-formula, elevation-depression, bearings
 formulas:
