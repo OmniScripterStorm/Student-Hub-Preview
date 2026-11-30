@@ -3,225 +3,429 @@
   "grade": "G11",
   "subject": "kasaysayan",
   "subjectName": "Pag-aaral ng Kasaysayan at Lipunang Pilipino",
-  "title": "Kasaysayan T2 — Pagsusulit na May Sipi (Excerpt-Based MCQ)",
-  "minutes": 30,
+  "title": "Kasaysayan T2 — Masusing Pagsusulit (Excerpt Analysis)",
+  "minutes": 45,
   "author": "JV Rejuso",
   "questions": [
     {
       "id": "kas-t2-q1",
-      "prompt": "Sipi: \"Ang pakikiangkop ay hindi laging nangangahulugang pagsuko o pagkaduwag; ito ay isang estratehikong pagbagay sa umiiral na kaayusan upang mabuhay at makalikha ng puwang para sa pagkilos.\"\n\nTanong: Batay sa sipi, paano dapat husgahan ng isang mag-aaral ng kasaysayan ang pakikiangkop ng iba't ibang sektor sa panahon ng kolonyalismo?",
+      "excerpt": "May mga pagkakataong hindi lantarang armas ang tugon ng isang pamayanan sa pang-aapi. Sa halip, gumagamit sila ng mga batas, institusyon, o inaasahang asal ng nasa kapangyarihan upang makapagpatuloy ang kabuhayan at makalikha ng puwang para sa pagbabago.",
+      "source": "Batayang Konsepto: Pakikibaka at Pakikiangkop",
+      "prompt": "Aling pagsusuri ang pinakaangkop sa pagtataya kung ang ganitong pagkilos ay isang makabuluhang pakikiangkop?",
       "choices": [
-        "Suriin kung sino ang nakibagay, ano ang kanilang layunin, at sino ang nakinabang sa kanilang hakbang",
-        "Ituring na kolaborador ang sinumang hindi gumamit ng armadong paglaban laban sa dayuhan",
-        "Ihiwalay ang usapin ng kaligtasan sa politika upang mapanatiling obhetibo ang kasaysayan",
-        "Kilalanin na lahat ng uri ng pakikiangkop ay nakatulong nang pantay sa pagsusulong ng kalayaan"
+        "Nakabatay ito sa kung sino ang nakibagay, ano ang naging bunga sa nakararami, at kung nagsilbi ba itong proteksiyon o pagpapanatili lamang ng pansariling pribilehiyo.",
+        "Laging maituturing na pagtataksil sa bayan ang anumang pakikipag-ugnayan sa mga institusyong itinayo ng dayuhan o nakatataas na uri.",
+        "Mas epektibo kaysa armadong paglaban ang bawat anyo ng pakikiangkop dahil naiiwasan nito ang anumang pagbabago sa estruktura ng lipunan.",
+        "Hindi maaaring magkasabay ang pakikibaka at pakikiangkop sa iisang yugto ng kasaysayan dahil magkasalungat ang kanilang layunin."
       ],
       "answer": 0,
-      "explanation": "Ipinapakita ng modyul na magkaiba ang pakikiangkop ng masa (upang mabuhay at humanap ng puwang) at pakikiangkop ng mga elite (upang mapanatili ang yaman at kapangyarihan). Hindi sapat ang simpleng paghatol na tama o mali; kailangang suriin kung sino ang nakibagay at para kanino."
+      "explanation": "Ang pakikiangkop ay hindi awtomatikong pagsuko o kabayanihan; sinusuri ito batay sa konteksto ng sino ang nakibagay at para kanino (halimbawa, masa upang mabuhay kumpara sa elite na pinapanatili ang pribilehiyo)."
     },
     {
       "id": "kas-t2-q2",
-      "prompt": "Sipi: \"Inobligang magtrabaho ang kalalakihan nang 40 araw bawat taon sa paggawa ng galyon at kalsada nang walang bayad, habang kailangan pa nilang magbayad ng tributo at ibenta ang kanilang ani sa mababang presyo sa pamahalaan.\"\n\nTanong: Alin sa mga sumusunod ang pinaka-tuwirang bunga ng pagsasabay-sabay ng polo y servicio, tributo, at bandala sa kabuhayan ng mga katutubo?",
+      "excerpt": "Taon-taon, ang mga kalalakihang edad 16 hanggang 60 ay pinapapunta sa pagawaan ng barko at tulay nang walang sapat na sahod. Pagbalik sa bukid, kailangan pa nilang magbayad ng tributo at ibenta ang nalalabing ani sa itinakdang mababang presyo ng pamahalaan.",
+      "source": "Basahin 3: Mga Isyung Ekonomiko sa Panahon ng Espanyol",
+      "prompt": "Paano ipinapakita ng sipi ang magkakaugnay na epekto ng sistemang ekonomiko ng kolonyalismong Espanyol sa magsasaka?",
       "choices": [
-        "Napabayaan ang sariling pagsasaka, lumaki ang pagkakautang, at nauwi sa pagkawala ng lupa",
-        "Bumilis ang urbanisasyon sa mga probinsiya at tumaas ang kita ng mga lokal na magsasaka",
-        "Naging pantay ang kalakalan sa pagitan ng Maynila at Acapulco para sa lahat ng sektor",
-        "Lumakas ang suporta ng mga magsasaka sa mga prayle bilang tagapamagitan sa gobernador"
+        "Sabay na sinira ng polo y servicio, tributo, at bandala ang oras sa produksiyon at ang kita ng magsasaka, na humantong sa pagkakautang at pagkawala ng lupa.",
+        "Pinayaman ng Kalakalang Galyon ang mga karaniwang magsasaka kaya nakayanan nilang bayaran ang lahat ng buwis na hinihingi ng pamahalaan.",
+        "Nakatuon lamang sa mga lungsod ang polo y servicio at bandala kaya hindi nito naapektuhan ang mga pamayanang agrikultural sa lalawigan.",
+        "Nagsilbing proteksiyon ng mga katutubo ang tributo at cédula personal upang hindi sila mapasama sa sapilitang paggawa."
       ],
       "answer": 0,
-      "explanation": "Sabay-sabay na kinuha ng polo ang oras sa bukid, ng tributo ang salapi o ani, at ng bandala ang natirang ani nang halos walang bayad. Dahil dito, hindi makabawi ang magsasaka, nalubog sa utang, at nawalan ng lupa—na nagbunsod ng mga pag-aalsang agraryo."
+      "explanation": "Pinapakita ng sipi kung paanong pinagsabay ng polo y servicio (pagkuha ng lakas-paggawa), tributo/cédula (buwis), at bandala (sapilitang pagbili sa paluging presyo) ang pagpiga sa kabuhayan ng magsasaka."
     },
     {
       "id": "kas-t2-q3",
-      "prompt": "Sipi: \"Sa ilalim ng Konstitusyong Cádiz ng 1812, pansamantalang nagkaroon ng kinatawan ang Pilipinas sa Spanish Cortes, ngunit binawi ito noong 1814 at tuluyang tinapos ng 'special laws' noong 1837.\"\n\nTanong: Ano ang ipinapahiwatig ng pangyayaring ito tungkol sa ugnayang politikal ng Espanya at Pilipinas noong ika-19 na siglo?",
+      "excerpt": "Bagama't may mga batas mula sa Espanya tulad ng Leyes de Indias na nagbabawal sa pang-aabuso sa mga katutubo, sa aktuwal na pamamahala sa mga pueblo, hawak ng lokal na kura paroko ang talaan ng buwis, edukasyon, at pagsusuri sa mga babasahin.",
+      "source": "Basahin 3: Isyung Politikal at Frailocracia",
+      "prompt": "Ano ang pangunahing ipinapaliwanag ng sipi tungkol sa kapangyarihan sa lokal na antas noong panahon ng Espanyol?",
       "choices": [
-        "Hindi naging permanente ang repormang liberal sa Espanya pagdating sa karapatang pampolitika ng kolonya",
-        "Kusa nang ibinigay ng Espanya ang kasarinlan ng Pilipinas bago pa magsimula ang Kilusang Propaganda",
-        "Mas binigyang-priyoridad ng Spanish Cortes ang representasyon ng Pilipinas kaysa sa ibang kolonya",
-        "Naging sapat ang mga special laws upang mapigilan ang pang-aabuso ng frailocracia sa mga bayan"
+        "Ang agwat sa pagitan ng nakasulat na batas ng imperyo at ng aktuwal na dominasyon ng mga prayle sa politika at lipunan ng bayan.",
+        "Ang pagiging ganap na malaya ng gobernadorcillo at cabeza de barangay sa pagpapatupad ng mga batas laban sa mga prayle.",
+        "Ang mabilis na pagpapatupad ng mga reporma ng Spanish Cortes sa bawat parokya matapos ang 1837.",
+        "Ang pagkapantay-pantay ng kapangyarihang ehekutibo, lehislatibo, at hudisyal sa ilalim ng mga lokal na katutubo."
       ],
       "answer": 0,
-      "explanation": "Bagama't nagkaroon ng pag-asa sa panahon ng Cádiz (1812), paulit-ulit na binawi ng monarkiya at ng mga batas noong 1837 ang boses ng Pilipinas sa parlamento—isa sa mga pangunahing dahilan kung bakit humingi ng representasyon sa Cortes ang mga Propagandista."
+      "explanation": "Ipinapakita nito ang frailocracia: kahit may mga batas tulad ng Leyes de Indias o panandaliang Cádiz Constitution (1812), sa praktika ay kontrolado ng mga prayle ang lokal na buhay, edukasyon, at censorship."
     },
     {
       "id": "kas-t2-q4",
-      "prompt": "Sipi: \"Nagbukas ang mga Amerikano ng pampublikong paaralan para sa kababaihan, ngunit karamihan sa mga kursong bukas sa kanila ay nakatuon sa pagtuturo at home economics.\"\n\nTanong: Anong kritikal na pagsusuri ang mahihinuha mula sa kalagayang ito ng kababaihan sa Panahon ng Amerikano?",
+      "excerpt": "Sa pamamagitan ng Cádiz Constitution noong 1812, pansamantalang nagkaroon ng kinatawan ang Pilipinas sa Spanish Cortes. Ngunit noong 1814 ay binawi ito ni Haring Ferdinand VII, at pagsapit ng 1837 ay tuluyang inilagay ang kolonya sa ilalim ng mga natatanging batas na walang representasyon.",
+      "source": "Basahin 3: Kawalang-Representasyon sa Spanish Cortes",
+      "prompt": "Bakit naging mahalaga ang pangyayaring ito sa pag-usbong ng kamalayang repormista sa mga Pilipino?",
       "choices": [
-        "Bagama't nadagdagan ang akses sa edukasyon, nanatiling nakakahon ang kababaihan sa mga gawaing itinuturing na pambabae",
-        "Ganap nang nabuwag ng sistemang Amerikano ang patriyarkal na pananaw sa loob ng pamilyang Pilipino",
-        "Pinagbawalan ng mga Amerikano ang kababaihan na maging guro o pumasok sa anumang propesyon",
-        "Hindi nagkaroon ng interes ang kababaihang Pilipino sa mga usaping pampolitika tulad ng pagboto"
+        "Ipinamalas nito na kahit posible ang pagkakapantay-pantay sa ilalim ng batas ng Espanya, sadyang ipinagkait ang kinatawan ng Pilipinas kaya lumakas ang panawagan para sa reporma.",
+        "Naging dahilan ito upang agarang palitan ng mga Pilipino ang wikang Espanyol ng wikang Ingles sa lahat ng hukuman.",
+        "Nagresulta ito sa kagyat na pagbibigay ng kalayaan sa Pilipinas matapos lagdaan ang Kasunduan sa Paris.",
+        "Pinatunayan nito na mas makabubuti sa mga mamamayan ang kawalan ng kinatawan upang maiwasan ang mataas na buwis."
       ],
       "answer": 0,
-      "explanation": "Ipinapakita ng sipi ang magkahalong epekto ng kolonyal na edukasyon: nagbigay ito ng mas malawak na pagkakataong makapag-aral, ngunit pinalakas din nito ang 'domestikasyon' sa pagtutulak sa kababaihan sa pagtuturo at gawaing-bahay."
+      "explanation": "Nang maranasan at pagkatapos ay bawiin ang representasyon sa Cortes (1812–1837), naging malinaw sa mga repormista at ilustrado ang sistematikong hindi pagkakapantay-pantay sa loob ng imperyong Espanyol."
     },
     {
       "id": "kas-t2-q5",
-      "prompt": "Sipi: \"Noong 1943, ipinahayag ang Ikalawang Republika sa pamumuno ni Pangulong Jose P. Laurel, ngunit nanatili sa bawat lalawigan ang kontrol ng militar ng Hapon at ng Kempeitai.\"\n\nTanong: Bakit inilalarawan ng mga historyador ang panahong ito bilang 'huwad na kalayaan'?",
+      "excerpt": "Noong 1898, binayaran ng Estados Unidos ang Espanya ng 20 milyong dolyar sa Kasunduan sa Paris nang walang kinatawan mula sa Republika ng Pilipinas. Nang sumiklab ang Digmaang Pilipino-Amerikano, tinawag ito ng Washington na isang simpleng insurrection.",
+      "source": "Aralin 4–5 (Pag-aaral 1): Kolonyalismong Amerikano",
+      "prompt": "Ano ang layuning politikal sa paggamit ng Estados Unidos ng salitang insurrection sa halip na digmaan sa pagitan ng dalawang bansa?",
       "choices": [
-        "Dahil may pormal na pamahalaang Pilipino sa pangalan ngunit ang tunay na kapangyarihan ay hawak pa rin ng dayuhang militar",
-        "Dahil tumanggi ang lahat ng Pilipinong opisyal na lumahok sa pamahalaang lokal at pambansa",
-        "Dahil agad na ibinalik ng Hapon ang sistemang Komonwelt at ang Konstitusyon ng 1935",
-        "Dahil mas malaki ang naging papel ng mga Amerikano sa pamamahala ng Maynila kaysa sa mga Hapones"
+        "Upang palabasin na legal na pagmamay-ari na ng Estados Unidos ang Pilipinas at ang mga lumalaban ay mga rebeldeng sumusuway lamang sa lehitimong awtoridad.",
+        "Upang kilalanin ang Unang Republika sa Malolos bilang kapantay na estadong may karapatang makipagkasundo sa pandaigdigang hukuman.",
+        "Upang bigyang-katwiran ang pagbibigay ng agarang karapatang bumoto sa lahat ng kababaihang Pilipino noong 1899.",
+        "Upang ipakita na handa ang Estados Unidos na ibalik ang kapangyarihan sa mga prayleng Espanyol matapos ang labanan."
       ],
       "answer": 0,
-      "explanation": "Kahit may Pilipinong pangulo at bagong konstitusyon, limitado ang awtonomiya ng Ikalawang Republika dahil nakapailalim ito sa dikta ng hukbong Hapones at panunupil ng Kempeitai."
+      "explanation": "Ang pagtawag sa digmaan bilang insurrection ay nagtatanggi sa soberanya ng Unang Republika at nagpapalabas na ang paglaban ng mga Pilipino ay ilegal na pag-aaklas sa isang teritoryong nabili na ng US."
     },
     {
       "id": "kas-t2-q6",
-      "prompt": "Sipi: \"Mula 1896 hanggang 1946, tatlong beses nagpalit ang nasa tuktok ng tatsulok ng kapangyarihan—Espanyol, Amerikano, at Hapones—ngunit hindi nagbago ang posisyon ng mga magsasaka at manggagawa sa pinakailalim.\"\n\nTanong: Ano ang pangunahing aral na nais iparating ng metapora ng 'tatsulok ng lipunan'?",
+      "excerpt": "Sa ilalim ng pamahalaang Amerikano, binuksan ang pampublikong edukasyon para sa kababaihan at itinatag ang mga kursong pagtuturo at home economics. Kasabay nito, unti-unting ipinasok ang mga Pilipinong elite sa Philippine Assembly noong 1907.",
+      "source": "Aralin 4–5 (Pag-aaral 2–3): Kababaihan at Filipinization",
+      "prompt": "Aling pagsusuri ang naglalarawan sa dobleng katangian ng patakarang kolonyal ng Estados Unidos sa sipi?",
       "choices": [
-        "Ang pagpapalit ng dayuhang mananakop ay hindi awtomatikong nagbubuwag sa di-pantay na estruktura ng uri sa loob ng bansa",
-        "Mas naging matatag ang kabuhayan ng masa kapag pinamumunuan ng lokal na elite ang gobyerno",
-        "Walang naging pagkakaiba ang mga patakarang pang-edukasyon ng Espanya, Amerika, at Hapon",
-        "Nakamit ng mga magsasaka ang ganap na reporma sa lupa sa tuwing nagpapalit ng kolonyal na panginoon"
+        "Nagbigay ito ng limitadong akses sa edukasyon at pamamahala ngunit inihanay ang kababaihan sa papel na domestiko at pinanatili ang dayuhan sa tuktok ng kapangyarihan.",
+        "Ganap nitong binuwag ang lahat ng lokal na elite at pinalitan sila ng mga kababaihang manggagawa sa Asamblea.",
+        "Ipinagbawal nito ang pagpasok ng mga Pilipino sa gobyerno hanggang sa dumating ang mga Hapones noong 1942.",
+        "Inihanda nito ang kababaihan pangunahin bilang mga kumander ng hukbong sandatahan laban sa mga Moro sa Mindanao."
       ],
       "answer": 0,
-      "explanation": "Ipinapakita ng tatsulok ng lipunan na nagbago man ang dayuhang nasa itaas, nanatili ang papel ng mga Pilipinong elite sa gitna/itaas at ang bigat ng buwis, paggawa, at kahirapan sa nakararaming masa sa ibaba."
+      "explanation": "Bagama't may pagbubukas (edukasyon at Filipinization), nanatiling nakakahon sa domestikasyon (teaching at home economics) ang kababaihan habang nanatili ang US sa tuktok at nakipagtulungan sa mga Pilipinong elite."
     },
     {
       "id": "kas-t2-q7",
-      "prompt": "Sipi: \"Kung titingnan sa konteksto ng konserbatibong Espanya noong ika-19 na siglo, ang paghingi ng kalayaan sa pamamahayag, sekularisasyon, at pagkakaisa ng mga Pilipino sa La Liga Filipina ay itinuring nang banta sa kaayusang kolonyal.\"\n\nTanong: Aling interpretasyon tungkol kay Jose Rizal ang sinusuportahan ng siping ito?",
+      "excerpt": "Ipinagbawal ng Flag Law (1907) ang paglaladlad ng bandila ng Pilipinas at anumang sagisag ng himagsikan. Bilang tugon, gumamit ang mga manunulat at artista ng mga sarswelang makabayan na may nakatagong kritisismo laban sa mga Amerikano.",
+      "source": "Aralin 4–5 (Pag-aaral 1): Kultural na Paglaban",
+      "prompt": "Ano ang ipinapahiwatig ng paggamit ng sarswelang makabayan sa panahong ito?",
       "choices": [
-        "Ang pagbasang radikal nina Claudio at Quibuyen na nagbibigay-diin sa mapanuring pagmulat ng isipan ng mga Pilipino",
-        "Ang pananaw na ganap na kontra si Rizal sa anumang pagbabagong politikal sa kolonya",
-        "Ang palagay na walang kinalaman ang La Liga Filipina sa naging estruktura ng Katipunan",
-        "Ang ideya na mas pinaboran ni Rizal ang pamumuno ng mga prayle sa lokal na parokya"
+        "Nagpatuloy ang pakikibaka sa larangan ng sining at kultura sa pamamagitan ng masining na paglusot sa censorship ng mga Amerikano.",
+        "Tuluyang tumigil ang pagtutol ng mga Pilipino sa pananakop matapos ipatupad ang batas laban sa watawat.",
+        "Sinoportahan ng mga sarswela ang pagpapanatili ng mga Amerikanong gobernador-heneral bilang pangmatagalang pinuno.",
+        "Walang kinalaman ang sining at panitikan sa kamalayang pampolitika ng mga mamamayan noong Panahon ng Amerikano."
       ],
       "answer": 0,
-      "explanation": "Sa pagbasa nina Lisandro Claudio at Floro Quibuyen, bagama't hindi direktang pinangunahan ni Rizal ang armadong laban, ang liberalismo at pagbubuo ng La Liga Filipina ay radikal laban sa mapanupil na estado at nagsilbing huwaran ng pagkilos."
+      "explanation": "Nang supilin ng Flag Law ang lantarang simbolong rebolusyonaryo, naging espasyo ng pakikibaka at kamalayang makabayan ang teatro at sarswela."
     },
     {
       "id": "kas-t2-q8",
-      "prompt": "Sipi: \"Sa mga tala ng saksi tungkol sa Sigaw ng 1896, magkakaiba ang ibinigay na petsa at pook—Agosto 23 sa Pugad Lawin kay Valenzuela, Agosto 26 sa Balintawak kay Masangkay, at Agosto 24–25 sa Bahay Toro kay Alvarez.\"\n\nTanong: Paano dapat gamitin ng isang mag-aaral ng kasaysayan ang ganitong pagkakaiba-iba sa mga primaryang batis?",
+      "excerpt": "Bagama't nilagdaan ang Carpenter's Agreement noong 1915 upang alisin ang kapangyarihang sekular ng Sultan ng Sulu, nauna nang naganap ang madugong labanan sa Bud Bajo (1906) at Bud Bagsak (1913) sa pagitan ng mga Moro at puwersang Amerikano.",
+      "source": "Aralin 4–5: Pakikibaka ng mga Moro",
+      "prompt": "Ano ang pinatutunayan ng pagkakasunod-sunod ng mga pangyayaring ito sa Mindanao at Sulu?",
       "choices": [
-        "Ihambing ang mga salaysay ayon sa konteksto at posisyon ng saksi upang makita kung bakit nag-iba ang alaala ng mga pangyayari",
-        "Isantabi ang lahat ng salaysay ng mga saksi at umasa lamang sa mga ulat ng pamahalaang Espanyol",
-        "Piliin na lamang ang bersiyon na may pinakamahabang paglalarawan nang hindi sinusuri ang pinagmulan nito",
-        "Ipagpalagay na hindi totoong naganap ang pagpupunit ng sedula dahil hindi nagtutugma ang mga petsa"
+        "Hindi kusang-loob na tinanggap ng mga pamayanang Moro ang pamamahalang Amerikano; kinailangan muna ng marahas na kampanyang militar bago ang mga kasunduang pampolitika.",
+        "Ganap na isinama ni Aguinaldo ang Sultanato ng Sulu bilang pangunahing bahagi ng Kongreso ng Malolos noong 1899.",
+        "Mas mapayapa ang ugnayan ng mga Amerikano at Moro kaysa sa ugnayan ng mga Amerikano at Pilipinong elite sa Maynila.",
+        "Tuluyang naputol ang pagkakakilanlang Islamiko sa Mindanao dahil sa edukasyong itinayo ng mga Espanyol."
       ],
       "answer": 0,
-      "explanation": "Hindi nangangahulugang peke ang isang pangyayari kapag nagkakaiba ang detalye ng mga saksi; sa disiplina ng kasaysayan, sinusuri ang posisyon, layunin, at panahon kung kailan isinulat ang bawat tala."
+      "explanation": "Ipinapakita ng Bud Bajo at Bud Bagsak ang matinding armadong pagtutol ng mga Moro laban sa pananakop ng US bago pa man naisagawa ang pampolitikang pag-aangkop tulad ng Carpenter's Agreement."
     },
     {
       "id": "kas-t2-q9",
-      "prompt": "Sipi: \"Sa pagbasa ni Zeus Salazar, nagbanggaan ang taal na proyektong 'Inang Bayan' ni Bonifacio at ang kanluraning 'nación' ng mga ilustrado. Para naman kay Vicente Rafael, iisang proyekto ng gitnang uri at lokal na elite ang himagsikan na nakatuon sa pagpapalit ng namumuno.\"\n\nTanong: Saan nagkakaiba ang dalawang historyador sa kanilang pagsusuri sa Tejeros Convention at Kongreso ng Malolos?",
+      "excerpt": "Noong 1943, itinatag ang Ikalawang Republika sa pamumuno ni Pangulong Jose P. Laurel at ng partidong KALIBAPI. Ngunit sa araw-araw na buhay, nakasalalay sa Kempeitai ang seguridad, bumagsak ang halaga ng Mickey Mouse money, at lumaganap ang black market.",
+      "source": "Aralin 4–5 (Pag-aaral 3): Okupasyong Hapones",
+      "prompt": "Bakit tinawag sa mga talakayan na huwad na kalayaan ang Ikalawang Republika sa ilalim ng Hapon?",
       "choices": [
-        "Sa kung ang alitan ay tunggalian ng dalawang magkaibang proyektong pambansa o agawan lamang sa loob ng iisang uri",
-        "Sa kung sino ang nahalal na pangulo ng Republika noong panahon ng Himagsikan",
-        "Sa kung nakipaglaban ba ang mga Pilipino laban sa Espanya noong 1896 hanggang 1898",
-        "Sa kung isinulat ba ang Konstitusyon ng Malolos sa wikang Espanyol o sa wikang Tagalog"
+        "Dahil nakatali ang tunay na kapangyarihang militar at pang-ekonomiya sa dikta ng puwersang Hapones sa kabila ng pagkakaroon ng Pilipinong pangulo at konstitusyon.",
+        "Dahil tumanggi ang lahat ng Pilipino na gumamit ng anumang salapi o pumasok sa mga pamilihan noong buong panahon ng digmaan.",
+        "Dahil ibinalik ng mga Hapones ang kapangyarihang lehislatibo ng Kongreso ng Estados Unidos sa Maynila noong 1943.",
+        "Dahil walang naganap na anumang kilusang gerilya o paglaban sa buong kapuluan mula 1942 hanggang 1945."
       ],
       "answer": 0,
-      "explanation": "Itinuturing ni Salazar na may malalim na banggaan ng katutubong Inang Bayan (masa) at elitistang nación (Tejeros bilang kudeta), samantalang para kay Rafael ay iisang liberal na proyekto ng gitnang uri/elite na nakasentro sa regime change."
+      "explanation": "Pormal lamang ang kalayaan ng Ikalawang Republika; sa katotohanan, ang Kempeitai at militar ng Hapon ang may hawak ng kapangyarihan habang dumanas ng matinding hyperinflation at kagutuman ang mamamayan."
     },
     {
       "id": "kas-t2-q10",
-      "prompt": "Sipi: \"Bagama't nakasaad sa Konstitusyon ng Malolos na nasa mamamayan ang soberanya, 68 sa 136 na delegado sa Kongreso ay hinirang (appointed), pinanatili ang wikang Espanyol sa hukuman, at ipinangako ang lupang prayle sa mga elite sa lalawigan.\"\n\nTanong: Ano ang ipinapakita ng mga detalyeng ito tungkol sa katangian ng Unang Republika sa Malolos?",
+      "excerpt": "Sa pagitan ng mga digmaan at pagbabago ng mga batas, pinamunuan ni Benigno Ramos ang Kilusang Sakdal mula 1925 hanggang 1935. Ipinahayag ng mga magsasakang kasapi nito ang pagtutol sa mabibigat na buwis, kawalan ng lupa, at pagkabinbin ng tunay na kasarinlan.",
+      "source": "Aralin 4–5: Kilusang Agraryo (Sakdalista)",
+      "prompt": "Ano ang ipinapakita ng Kilusang Sakdal tungkol sa kalagayan ng lipunan sa panahon ng Komonwelt at pamamahalang Amerikano?",
       "choices": [
-        "May puwang sa pagitan ng demokratikong prinsipyo sa papel at ng aktuwal na dominasyon ng mga edukado at may-ari ng lupa",
-        "Ganap nang naipamahagi sa mga walang lupang magsasaka ang lahat ng asyenda ng mga prayle",
-        "Pinamunuan ang Kongreso ng Malolos ng mga kinatawan mula sa mga sektor ng manggagawa at Moro",
-        "Ginawang opisyal na wika ng mga korte ang Tagalog upang maintindihan ng karaniwang tao"
+        "Hindi natugunan ng pagpasok ng mga Pilipinong elite sa gobyerno ang ugat ng kahirapan at kawalan ng lupa ng mga karaniwang magsasaka.",
+        "Nagkaroon ng pantay na pamamahagi ng asyenda sa Gitnang Luzon kaya sinuportahan ng mga Sakdalista ang pamunuan ng Komonwelt.",
+        "Nagsimula lamang ang mga pag-aalsang agraryo sa Pilipinas pagkatapos ng Ikalawang Digmaang Pandaigdig noong 1946.",
+        "Nakatuon lamang ang mga Sakdalista sa pakikipagkalakalan sa Acapulco sa halip na sa mga isyung pambayan."
       ],
       "answer": 0,
-      "explanation": "Ipinapakita nina Ambeth Ocampo at Vicente Rafael na bagama't progresibo ang teksto ng Konstitusyon ng Malolos (Art. 3), limitado ang tunay na representasyon ng masa dahil hinirang ang kalahati ng mga delegado at pabor sa mga elite ang wika at patakaran sa lupa."
+      "explanation": "Ipinapakita ng Kilusang Sakdal na kahit may Filipinization at paghahanda para sa Komonwelt (1935), nanatiling nasa ibaba ng tatsulok ang mga magsasakang walang lupa."
     },
     {
       "id": "kas-t2-q11",
-      "prompt": "Sipi: \"Noong Panahon ng Amerikano, ginamit ng mga kababaihan ang imahen ng babaeng mahinhin at nakasuot ng panuelo upang makapasok sa usaping pampubliko hanggang sa maipanalo ang plebisito para sa pagboto noong Abril 30, 1937.\"\n\nTanong: Bakit itinuturing ang 'Aktibismong Panuelo' bilang halimbawa ng estratehikong pakikiangkop na nauwi sa pakikibaka?",
+      "excerpt": "Sa pagbasa ni Renato Constantino, hiniling ng mga ilustrado sa Kilusang Propaganda ang pantay na karapatan sa loob ng Espanya at tinutulan ni Rizal ang pag-aalsa noong Disyembre 1896. Ngunit para kina Lisandro Claudio at Floro Quibuyen, ang pagsusulong ng liberalismo sa isang konserbatibong imperyo at ang pagtatatag ng La Liga Filipina noong 1892 ay malinaw na radikal na hakbang.",
+      "source": "Sesyon 1: Debate tungkol kay Rizal at La Liga Filipina",
+      "prompt": "Ano ang pangunahing pinagmumulan ng pagkakaiba ng dalawang pagbasa sa papel ni Jose Rizal?",
       "choices": [
-        "Ginamit ng kababaihan ang inaasahang papel ng lipunan bilang tulay upang makamit ang bagong karapatang pampolitika",
-        "Sumuko ang mga sufragista sa patriyarkal na sistema at tumigil sa paghingi ng karapatang bumoto",
-        "Pinilit ng pamahalaang Amerikano ang lahat ng kababaihan na magsuot ng panuelo sa halalan",
-        "Naging matagumpay lamang ang kilusang feminista nang gumamit sila ng armadong pag-aalsa sa Maynila"
+        "Nakatuon ang una sa kawalan ng panawagan para sa agarang armadong paghihiwalay, samantalang tinitingnan ng pangalawa ang ideolohikal na bisa ng liberalismo at organisasyon sa paghubog ng kamalayang makabayan.",
+        "Naniniwala ang unang pananaw na si Rizal ang nagtatag ng Katipunan, samantalang itinatanggi ng pangalawa na naisulat niya ang Noli Me Tangere.",
+        "Magkasundo ang dalawang pananaw na dapat manatiling kolonya ng Espanya ang Pilipinas hanggang sa kasalukuyan.",
+        "Ipinipilit ng pangalawang pananaw na hindi kailanman nakialam si Rizal sa pagtatatag ng anumang samahang sibiko sa Maynila."
       ],
       "answer": 0,
-      "explanation": "Sa halip na tahasang labagin ang tradisyonal na imahen ng babae na maaaring magdulot ng agarang pagtutol, sinakyan ng mga feminista ang simbolo ng moralidad at kahinhinan (panuelo) upang isulong ang edukasyon, gawaing sibiko, at karapatang bumoto."
+      "explanation": "Nakasalalay ang debate sa lente ng pagsusuri: repormista si Rizal kung ang batayan ay armadong separatismo (Constantino), ngunit radikal siya sa konteksto ng ika-19 na siglong konserbatibong Espanya dahil sa pagmulat at pag-oorganisa ng Liga (Claudio/Quibuyen)."
     },
     {
       "id": "kas-t2-q12",
-      "prompt": "Sipi: \"Mula sa mga Igorot sa kabundukan at mga mag-aaral sa Hunters-ROTC hanggang sa mga Huk Amazons tulad nina Kumander Dayang-Dayang at Kumander Liwayway, iba't ibang sektor ang nagtulungan upang labanan ang okupasyong Hapones.\"\n\nTanong: Ano ang pinatutunayan ng paglahok ng iba't ibang kilusang gerilya mula 1942 hanggang 1945?",
+      "excerpt": "Sa tala ni Guillermo Masangkay, naganap ang Sigaw sa Balintawak noong Agosto 26, 1896. Sa gunita naman ni Pio Valenzuela, nangyari ito sa Pugad Lawin noong Agosto 23, samantalang sa salaysay ni Santiago Alvarez ay sa Bahay Toro noong Agosto 24–25.",
+      "source": "Sesyon 2: Mga Salaysay ng Saksi sa Sigaw ng 1896",
+      "prompt": "Ano ang mahalagang aral pangkasaysayan na mahihinuha mula sa magkakaibang tala ng mga saksi?",
       "choices": [
-        "Hindi nakasalalay sa iisang hukbo o rehiyon ang paglaban, kundi sa kolektibong pagkilos ng kababaihan, kabataan, at katutubo",
-        "Tanging mga sinanay na sundalong Amerikano lamang ang may kakayahang magsagawa ng paniniktik at labanan",
-        "Nakipagtulungan ang lahat ng kilusang gerilya sa KALIBAPI upang mapanatili ang katahimikan sa bansa",
-        "Limitado lamang sa Gitnang Luzon ang naging armadong pagtutol laban sa mga Hapones"
+        "Ang mga primaryang batis ay naaapektuhan ng perspektibo, lugar ng kinaroroonan, at distansiya ng oras ng paggunita, kaya kailangang suriin ang konteksto ng bawat saksi.",
+        "Walang katotohanan ang naganap na Sigaw ng Katipunan dahil hindi nagtugma ang eksaktong petsa sa lahat ng talaarawan.",
+        "Dapat tanggapin lamang ang pinakahuling bersiyon na lumabas sa mga aklat at ibasura ang lahat ng iba pang primaryang batis.",
+        "Naganap nang sabay-sabay sa tatlong magkakahiwalay na lalawigan sa Mindanao ang unang pagpupunit ng cédula."
       ],
       "answer": 0,
-      "explanation": "Ipinapakita ng mga kaso ng Igorot sa Labanang Pockets, Hunters-ROTC, Huk Amazons, at mga gerilyang Moro na malawak at multisectoral ang paglaban ng mga Pilipino noong Ikalawang Digmaang Pandaigdig."
+      "explanation": "Natural sa mga salaysay ng mga saksi sa gitna ng lihim at mabilis na pagkilos noong Agosto 1896 ang bahagyang pagkakaiba sa petsa at pook, na nangangailangan ng kritikal na pagtitimbang ng mga primaryang batis."
     },
     {
       "id": "kas-t2-q13",
-      "prompt": "Sipi: \"Ipinagkaloob ang pormal na kalayaan noong Hulyo 4, 1946, ngunit nanatili ang Parity Rights para sa mga Amerikano, pinatawad ang mga kolaborador ng Hapon, at tinugis naman ang mga magsasakang Huk.\"\n\nTanong: Anong kabalintunaan sa panahon ng Pagsasarili ang inilalarawan ng sipi?",
+      "excerpt": "Kung ihahambing ang pananaw nina Reynaldo Ileto at Teodoro Agoncillo sa mga dokumento nina Jim Richardson at Vicente Rafael, mapapansing sa mga unang pagpupulong ng Katipunan ay may mga kawani, guro, at mangangalakal din bukod sa mga manggagawa at magsasaka.",
+      "source": "Sesyon 2: Kaninong Rebolusyon?",
+      "prompt": "Paano binago ng natuklasang ito ang pag-unawa sa komposisyon ng Himagsikan ng 1896?",
       "choices": [
-        "Bagama't malaya na sa pangalan ang Republika, nanatili ang impluwensiyang dayuhan at ang proteksiyon sa interes ng mga elite",
-        "Naging pantay ang karapatan ng mga magsasakang Huk at ng mga dayuhang negosyante sa ekonomiya",
-        "Tuluyang pinutol ng Estados Unidos ang lahat ng ugnayang militar at pang-ekonomiya sa Pilipinas noong 1946",
-        "Unang binigyang-prayoridad ng bagong Republika ang pagbibigay ng lupa sa mga gerilyang magsasaka"
+        "Ipinapakita nitong hindi lamang iisang uri ang bumuo ng Katipunan; nagtagpo rito ang masa at ang mga nasa gitnang sektor na may magkakaibang inaasahan sa kalayaan.",
+        "Pinatutunayan nitong tanging mga mayayamang asendero lamang ang nagpundar ng lahat ng balangay ng Katipunan sa Tondo.",
+        "Ipinapahiwatig nitong walang anumang partisipasyon ang mga magsasaka at manggagawa sa armadong paglaban noong 1896.",
+        "Pinabubulaanan nito na umiiral ang mga akdang tulad ng Kartilya ng Katipunan at Ang Dapat Mabatid ng mga Tagalog."
       ],
       "answer": 0,
-      "explanation": "Ipinapakita nito na sa kabila ng pormal na pagsasarili noong 1946, nanatili ang kontrol ng US sa ekonomiya/militar (Parity Rights) at mas pinaboran ng estado ang mga elite (kahit ang mga nakipagtulungan sa Hapon) kaysa sa mga repormang hiling ng mga Huk."
+      "explanation": "Pinapalawak ng ebidensiya nina Richardson at Rafael ang larawan ng 1896: may mahalagang papel ang masa (Agoncillo/Ileto), ngunit may malaking presensiya rin ng middle sector sa organisasyon."
     },
     {
       "id": "kas-t2-q14",
-      "prompt": "Sipi: \"'Whoever is in power, for their self-interest, they will go to that side.' — Ambeth Ocampo, tungkol sa mga lokal na elite mula panahon ng Espanyol hanggang Republika.\"\n\nTanong: Aling prosesong pangkasaysayan ang pinakamalinaw na nagpapatunay sa obserbasyong ito ni Ocampo?",
+      "excerpt": "Sa pananaw ng mga Katipunero na gumagamit ng wika ng kapatiran at damayan, ang paglaya ay nangangahulugang pagbuo ng isang Inang Bayan na may ginhawa para sa lahat. Sa pananaw naman ng mga edukado sa kongreso, ang paglaya ay nangangahulugang pagtatayo ng isang sibilisadong Nación na kinikilala ng Europa.",
+      "source": "Sesyon 2 at 4: Inang Bayan vs. Nación (Zeus Salazar)",
+      "prompt": "Alin ang pangunahing tensiyon sa pagitan ng dalawang proyektong inilalarawan sa sipi?",
       "choices": [
-        "Ang tuloy-tuloy na pagpapanatili ng kapangyarihan mula datu patungong principalia, Asamblea ng 1907, at mga dinastiyang politikal",
-        "Ang mabilisang pagkawala ng impluwensiya ng mga mayayamang pamilya pagkatapos ng Treaty of Paris",
-        "Ang pagsali ng lahat ng lokal na gobernadorcillo sa armadong pakikibaka ni Andres Bonifacio noong 1896",
-        "Ang pagbabawal sa mga Pilipinong elite na lumahok sa halalan sa ilalim ng Filipinization ni Harrison"
+        "Nakatuon ang Inang Bayan sa panlipunang kaginhawahan mula sa ibaba, samantalang nakatuon ang Nación sa pormal na estado at liderato ng mga may pinag-aralan.",
+        "Nais ng Inang Bayan na ibalik ang sistemang encomienda, samantalang tutol ang Nación sa anumang uri ng konstitusyon.",
+        "Parehong itinuring ng Inang Bayan at Nación na ang wikang Ingles ang dapat maging pambansang wika ng Republika.",
+        "Ang Inang Bayan ay binuo ng mga Amerikano noong 1907, samantalang ang Nación ay itinatag ni Dagohoy noong 1744."
       ],
       "answer": 0,
-      "explanation": "Sa bawat pagbabago ng rehimen—Espanyol, Amerikano, Hapones, at Republika—nakibagay ang mga lokal na elite sa bagong nasa tuktok kaya nanatili ang kanilang posisyon at nabuo ang mga dinastiyang politikal."
+      "explanation": "Sa pagsusuri ni Zeus Salazar, magkaiba ang pangarap ng dalawang proyekto: radikal na pagkakapatiran at ginhawa ng masa sa Inang Bayan, kumpara sa kanluraning modelo ng estado na pinamumunuan ng elite sa Nación."
     },
     {
       "id": "kas-t2-q15",
-      "prompt": "Sipi: \"Sa ugnayang patron–kliyente, nagbibigay ang lokal na politiko ng agarang tulong sa gamot, trabaho, o libing, at kapalit nito ay ibinibigay ng pamilya ang kanilang boto at katapatan tuwing halalan.\"\n\nTanong: Bakit mahirap buwagin ang sistemang ito sa maraming komunidad sa Pilipinas?",
+      "excerpt": "Sa Tejeros Convention noong 1897, matapos mahalal si Andres Bonifacio bilang Director of the Interior, tumutol si Daniel Tirona at iginiit na ang posisyon ay para sa may pinag-aralan tulad ng abogadong si Jose del Rosario.",
+      "source": "Sesyon 3: Tejeros Convention (1897)",
+      "prompt": "Bakit itinuring ni Zeus Salazar ang pangyayaring ito bilang kudeta ng nación laban sa Inang Bayan?",
       "choices": [
-        "Dahil nagsisilbi itong agarang pantawid-buhay ng mahihirap sa gitna ng kakulangan ng maaasahang serbisyong pampubliko",
-        "Dahil ipinagbabawal ng batas na bumoto nang malaya ang mga mamamayang nakatanggap ng tulong",
-        "Dahil sadyang hindi marunong magbasa ng balota ang nakararaming botante sa mga lalawigan",
-        "Dahil tanging ang mga patron lamang ang may karapatang tumakbo sa mga posisyon sa barangay"
+        "Dahil ginamit ang pamantayang pang-elite at propesyonal na titulo upang isantabi ang makamasang pamunuan na nagpasimula ng Himagsikan.",
+        "Dahil agad na sumuko si Daniel Tirona sa mga Espanyol matapos ang halalan sa Cavite.",
+        "Dahil walang naganap na botohan sa Tejeros at pinili lamang ng mga prayle ang naging pangulo.",
+        "Dahil sinuportahan ni Bonifacio ang pagpapatapon kay Aguinaldo sa Hong Kong kapalit ng armas."
       ],
       "answer": 0,
-      "explanation": "Hindi lamang ito isyu ng 'kamangmangan'; para sa mga pamilyang kulang sa akses sa serbisyo at hanapbuhay, ang pagsuporta sa patron ay isang pragmatikong paraan upang mabuhay, bagama't pinapanatili nito ang di-pantay na sistema."
+      "explanation": "Ipinakita ng pagtutol ni Tirona ang paglipat ng pamantayan ng pamumuno mula sa sakripisyo at damayan ng Katipunan tungo sa edukasyon at estado ng mga ilustrado at principalia."
     },
     {
       "id": "kas-t2-q16",
-      "prompt": "Sipi: \"Kapag umiral ang utang na loob sa iisang patron sa halip na pagkakaisa para sa karapatan ng lahat, nahahati ang 'tayo' ng bayan sa mga kaniya-kaniyang paksiyon.\"\n\nTanong: Ano ang negatibong epekto ng ganitong kalagayan sa pag-unlad ng kamalayang Pilipino?",
+      "excerpt": "Sa Kasunduan sa Biak-na-Bato noong huling bahagi ng 1897, pumayag ang pamunuan ni Aguinaldo sa tigil-putukan at pagpunta sa Hong Kong kapalit ng halagang salapi. Para sa pamunuan, ito ay pagkakataon upang makabili ng bagong armas para sa pagbabalik.",
+      "source": "Sesyon 3: Kasunduan sa Biak-na-Bato (1897)",
+      "prompt": "Paano maipaliliwanag ang hakbang na ito sa ilalim ng balangkas ng pakikibaka at pakikiangkop?",
       "choices": [
-        "Nagiging personal na pabor ang tingin sa serbisyong pampubliko sa halip na karapatan na dapat panagutan ng estado",
-        "Lumalakas ang kolektibong paniningil ng mga mamamayan para sa pangmatagalang reporma sa buong bansa",
-        "Nabubura ang pagkakaiba sa pagitan ng mga probinsiya at ng pambansang pamahalaan sa Maynila",
-        "Nagiging mas madali ang pagbuo ng mga independiyenteng kilusang masa na walang kinikilingang politiko"
+        "Maaari itong basahin bilang estratehikong pakikiangkop upang makapagpalakas muli, ngunit ipinakita rin nito ang kahandaan ng liderato na makipagkompromiso sa kolonyal na pamahalaan.",
+        "Ito ang tuluyang pagwawakas ng lahat ng paglaban ng mga Pilipino hanggang sa pagdating ng mga Hapones.",
+        "Patunay ito na ganap nang nabuwag ang sistemang tributo at polo y servicio sa ilalim ng Saligang Batas ng 1899.",
+        "Nagresulta ito sa agarang pagbibigay ng Estados Unidos ng parity rights sa mga magsasakang Tagalog."
       ],
       "answer": 0,
-      "explanation": "Kapag nakatali sa patron ang katapatan ng kliyente, ang edukasyon, kalusugan, at trabaho ay nagmumukhang 'regalo' ng politiko sa halip na tungkulin ng gobyerno—kaya humihina ang sama-samang pagkilos para sa estruktural na pagbabago."
+      "explanation": "Ang Biak-na-Bato ay halimbawa ng masalimuot na pakikiangkop: isang taktikal na pag-urong upang makahanap ng pondo at armas, bagama't nangahulugan din ng pansamantalang tigil-putukan sa Espanya."
     },
     {
       "id": "kas-t2-q17",
-      "prompt": "Sipi: \"Sa panahon ng Diktadura, sinupil ang malayang pamamahayag at karapatang pantao ng mga kritiko, habang maraming lokal na elite ang muling kumampi sa bagong sentro ng kapangyarihan.\"\n\nTanong: Paano maiuugnay ang karanasan sa Diktadura sa mas mahabang kasaysayan ng pakikibaka at pakikiangkop ng mga Pilipino?",
+      "excerpt": "Ipinahayag sa Artikulo 3 ng Konstitusyon ng Malolos (1899) na ang soberanya ay eksklusibong nananahan sa sambayanan. Gayunman, 68 sa 136 na delegado sa Kongreso ay hinirang lamang, at pinanatili ng Artikulo 93 ang wikang Espanyol sa opisyal na gawain at hukuman.",
+      "source": "Sesyon 4: Kongreso at Konstitusyon ng Malolos (1899)",
+      "prompt": "Ano ang ipinapahiwatig ng kontradiksiyong ito sa pagitan ng prinsipyo at praktika sa Unang Republika?",
       "choices": [
-        "Nagpatuloy ang pattern kung saan nakibagay ang ilang elite sa makapangyarihan habang muling nag-organisa ang mga mamamayan upang ipaglaban ang kalayaan",
-        "Ito ang kauna-unahang pagkakataon sa kasaysayan ng Pilipinas na sinupil ng pamahalaan ang kalayaan sa pagpapahayag",
-        "Ganap na tumigil ang lahat ng anyo ng paglaban ng kabataan at manggagawa hanggang sa matapos ang diktadura",
-        "Walang naging papel ang karapatang pantao sa paghubog ng kamalayang Pilipino pagkatapos ng 1946"
+        "Bagama't demokratiko ang wikang nakasulat sa konstitusyon, nanatiling nakakiling sa edukado at hinirang na elite ang aktuwal na kontrol ng estado.",
+        "Walang anumang naisulat na batas tungkol sa soberanya ng mamamayan sa Konstitusyon ng Malolos.",
+        "Pinili ng nakararaming magsasaka sa Luzon na gamitin ang wikang Espanyol bilang tanda ng kanilang pagkakaisa.",
+        "Ganap na isinama sa kapangyarihan ng Kongreso ng Malolos ang mga pamayanang Moro at Kordilyera."
       ],
       "answer": 0,
-      "explanation": "Ipinapakita ng Diktadura ang pagpapatuloy ng dalawang mukha ng kasaysayan: ang pagkampi ng mga lokal na elite sa nasa tuktok at ang muling pagbangon ng kolektibong pakikibaka ng mga mamamayan para sa demokrasya at karapatang pantao."
+      "explanation": "Ang mataas na bilang ng appointed delegates (68/136) at paggamit ng Espanyol (na elite lamang ang nakauunawa) ay nagpapakita na limitado pa rin sa elite ang aktuwal na paglahok sa estado."
     },
     {
       "id": "kas-t2-q18",
-      "prompt": "Sipi: \"'Matakot sa kasaysayan pagka't walang lihim na di nahahayag.' — Gregoria de Jesus (1928) | 'It is not history that repeats itself… it is us.' — Ambeth Ocampo.\"\n\nTanong: Paano magkatugma ang dalawang pahayag na ito bilang gabay laban sa historical distortion sa kasalukuyan?",
+      "excerpt": "Noong 1905, isinulong ng kababaihan ang Aktibismong Panuelo gamit ang tradisyonal na kasuotang tanda ng kahinhinan at moralidad upang makilahok sa mga usaping pambayan. Pagsapit ng Abril 30, 1937, naipanalo ang plebisito para sa karapatang bumoto ng kababaihan sa botong 447,725 na OO.",
+      "source": "Aralin 4–5 (Pag-aaral 2): Kilusang Feminista at Sufragista",
+      "prompt": "Bakit naging epektibo ang Aktibismong Panuelo bilang estratehiya ng mga naunang feminista sa Pilipinas?",
       "choices": [
-        "Pinapaalalahanan tayo na mananatili ang ebidensiya ng nakaraan, ngunit nasa kritikal na pagkilos natin ngayon kung mauulit o maitatama ang mga pagkakamali",
-        "Ipinapahiwatig nila na kusa nang maitatama ng panahon ang maling impormasyon kahit hindi magsalita ang mga mamamayan",
-        "Sinasabi nila na hindi na kailangang pag-aralan ang nakaraan dahil paulit-ulit lamang itong nangyayari nang walang pagbabago",
-        "Hinihikayat nila ang paglimot sa mga kontrobersiyal na yugto ng kasaysayan upang mapanatili ang pambansang pagkakaisa"
+        "Ginamit nila ang katanggap-tanggap na imahen ng babaeng Pilipina upang unti-unting buksan ang espasyo sa politika nang hindi agad tinutuligsa ng lipunan.",
+        "Ipinakita nila na handa silang itakwil ang lahat ng batas sibil at pumasok agad sa mga armadong labanan sa bundok.",
+        "Sumang-ayon sila na limitahan ang pag-aaral ng kababaihan sa pagluluto at pananahi kapalit ng pagboto.",
+        "Ibinatay nila ang kanilang kampanya sa pagbabalik ng kapangyarihang sekular ng mga prayle sa bawat lalawigan."
       ],
       "answer": 0,
-      "explanation": "Magkatuwang ang babala ni Ka Oriang (hindi maitatago ang katotohanan ng mga batis pangkasaysayan) at ni Ocampo (tayo ang may pananagutang matuto at kumilos upang hindi maulit ang mga pagkakamali ng nakaraan)."
+      "explanation": "Isang matalinong pakikiangkop ang Aktibismong Panuelo: hindi nito tahasang sinira ang nakasanayang imahen ng kababaihan, sa halip ay ginamit ito upang makapasok sa pampublikong diskurso hanggang maipanalo ang suffrage noong 1937."
+    },
+    {
+      "id": "kas-t2-q19",
+      "excerpt": "Sa panahon ng Okupasyong Hapones, lumaban ang mga kadeteng mag-aaral sa Hunters-ROTC, ang mga gerilyang Igorot sa Labanang Pockets sa Cordillera, at ang mga kababaihang mandirigma tulad nina Kumander Dayang-Dayang (Felipa Culala) at Kumander Liwayway (Remedios Gomez-Paraiso) sa ilalim ng Hukbalahap.",
+      "source": "Aralin 4–5 (Pag-aaral 3): Kilusang Gerilya (1942–1945)",
+      "prompt": "Ano ang pangunahing pinatutunayan ng pagkakaiba-iba ng mga grupong gerilyang nabanggit sa sipi?",
+      "choices": [
+        "Ang paglaban sa mananakop ay hindi lamang gawain ng iisang sektor; pinagsama nito ang estudyante, katutubo, magsasaka, at kababaihan sa iba't ibang rehiyon.",
+        "Nakasalalay lamang sa mga banyagang heneral ang buong depensa ng Pilipinas dahil walang lokal na kaalaman ang mga Pilipino.",
+        "Naging limitado lamang sa Gitnang Luzon ang paglaban sa Hapones at walang naganap na pakikibaka sa hilagang kabundukan.",
+        "Tinanggap ng Hukbalahap ang lahat ng patakaran ng KALIBAPI upang makaiwas sa anumang armadong sagupaan."
+      ],
+      "answer": 0,
+      "explanation": "Ipinapakita ng Hunters-ROTC, Igorot, at Huk Amazons na malawak at multisektoral ang kilusang gerilya na umasa sa lokal na kaalaman, paniniktik, at tapang ng karaniwang mamamayan."
+    },
+    {
+      "id": "kas-t2-q20",
+      "excerpt": "Mula pa noong panahon ng Katipunan, itinago nina Gregoria de Jesus (Ka Oriang) at Marina Dizon ang mga lihim na kasulatan sa ilalim ng kanilang saya at tumulong sa pag-aalaga ng mga sugatang Katipunero.",
+      "source": "Sesyon 2 at Aralin 4–5: Kababaihan sa Himagsikan",
+      "prompt": "Ano ang tamang pagtaya sa ambag ng kababaihan sa mga lihim na kilusang mapagpalaya?",
+      "choices": [
+        "Nagsilbi silang mahalagang haligi ng seguridad, lohistika, at pagpapanatili ng organisasyon sa kabila ng matinding panganib.",
+        "Naging tagapagmasid lamang sila sa mga pagtitipon at hindi pinahintulutang humawak ng anumang dokumento ng kilusan.",
+        "Sinimulan lamang nila ang pagtulong sa bayan matapos maipasa ang batas sa pagboto ng kababaihan noong 1937.",
+        "Nakatuon lamang ang kanilang gawain sa pagtuturo ng wikang Espanyol sa mga batang nakatira sa kumbento."
+      ],
+      "answer": 0,
+      "explanation": "Kung wala ang pagbabantay at pagtatago nina Ka Oriang at iba pang kababaihan sa mga dokumento ng Katipunan, madaling nabuwag ng mga awtoridad ang lihim na kilusan."
+    },
+    {
+      "id": "kas-t2-q21",
+      "excerpt": "Nang kilalanin ang kasarinlan ng Pilipinas noong Hulyo 4, 1946, nanatili ang mga base militar ng Estados Unidos at ipinagkaloob ang Parity Rights sa mga negosyanteng Amerikano. Kasabay nito, pinatawad ang maraming elite na nakipagtulungan sa Hapon habang tinugis ang mga gerilyang Huk.",
+      "source": "Aralin 4–5 (Pag-aaral 4): Pagsasarili noong 1946",
+      "prompt": "Aling konklusyon ang pinakawasto batay sa sipi tungkol sa katangian ng pagsasarili noong 1946?",
+      "choices": [
+        "Pormal na umalis ang dayuhan bilang kolonyal na pinuno, ngunit nanatili ang impluwensiyang dayuhan at ang lumang tatsulok ng kapangyarihang pumapabor sa mga elite.",
+        "Ganap na nabuwag ang kapangyarihan ng mga lokal na panginoong maylupa at nabigyan ng lupa ang lahat ng magsasakang Huk.",
+        "Pinutol ng pamahalaan ni Pangulong Manuel Roxas ang lahat ng kasunduang pang-ekonomiya at pangmilitar sa Estados Unidos.",
+        "Sa unang pagkakataon sa kasaysayan, ang mga magsasaka at manggagawa ang humawak ng pinakamataas na posisyon sa estado."
+      ],
+      "answer": 0,
+      "explanation": "Ipinapakita ng Parity Rights, base militar, at pagpapatawad sa mga elite na nagkaroon ng pormal na kalayaan noong 1946 ngunit nagpatuloy ang neo-kolonyal na impluwensiya at elitistang estruktura."
+    },
+    {
+      "id": "kas-t2-q22",
+      "excerpt": "Kung titingnan ang mahabang daloy ng kasaysayan, makikita ang tuloy-tuloy na linya mula sa mga datu, tungo sa mga gobernadorcillo ng principalia, patungo sa mga mambabatas ng Asamblea noong 1907, at hanggang sa mga strongmen at dinastiyang politikal pagkatapos ng digmaan.",
+      "source": "Aralin 4–5 (Pag-aaral 4): Kadena ng Local Elitism",
+      "prompt": "Ano ang ipinapaliwanag ng kadenang ito tungkol sa pinagmulan ng mga dinastiyang politikal sa Pilipinas?",
+      "choices": [
+        "Hindi biglaang sumulpot ang mga dinastiya sa makabagong panahon; bunga sila ng paulit-ulit na pakikiangkop ng mga lokal na elite sa bawat bagong nasa tuktok ng estado.",
+        "Ang mga dinastiyang politikal ay itinatag lamang ng mga magsasakang nagtagumpay sa mga pag-aalsang agraryo noong siglo 18.",
+        "Ganap na napalitan ang mga lumang pamilyang makapangyarihan sa tuwing nagbabago ang saligang batas ng bansa.",
+        "Bunga lamang ng hindi sinasadyang resulta ng halalan ang pagkapare-pareho ng mga apelyido sa lokal na pamahalaan."
+      ],
+      "answer": 0,
+      "explanation": "Malinaw sa kadena ng local elitism na napanatili ng mga pamilyang elite ang kanilang impluwensiya sa pamamagitan ng pakikiangkop sa Espanyol, Amerikano, at sa Republika."
+    },
+    {
+      "id": "kas-t2-q23",
+      "excerpt": "Sa pagmamasid ng mananalaysay na si Ambeth Ocampo sa gawi ng mga lokal na pinuno sa bawat pagpapalit ng administrasyon o mananakop: 'Whoever is in power, for their self-interest, they will go to that side.'",
+      "source": "Aralin 4–5 (Pag-aaral 4): Suri ni Ambeth Ocampo sa Elite",
+      "prompt": "Paano inilalarawan ng pahayag ni Ocampo ang motibasyon ng pakikiangkop ng mga elite kumpara sa masa?",
+      "choices": [
+        "Nakikiangkop ang mga elite pangunahin upang maprotektahan ang kanilang yaman at posisyon, habang nakikiangkop ang karaniwang mamamayan upang makaraos sa pang-araw-araw.",
+        "Parehong nakikiangkop ang mga elite at ang masa upang agarang ipamigay ang lahat ng pribadong ari-arian sa mga mahihirap.",
+        "Ipinapakita nito na laging tapat ang mga lokal na lider sa ideolohiya ng nasyonalismo kahit mawala ang kanilang negosyo.",
+        "Pinatutunayan nito na tumatanggi ang mga lokal na pamilya na makipag-ugnayan sa sinumang dayuhang namumuno."
+      ],
+      "answer": 0,
+      "explanation": "Nakadepende sa uri ang kahulugan ng pakikiangkop: para sa elite na tinutukoy ni Ocampo, ito ay pagpapanatili ng sariling interes at kapangyarihan."
+    },
+    {
+      "id": "kas-t2-q24",
+      "excerpt": "Sa isang bayan, nagbibigay ang makapangyarihang pamilya ng agarang tulong sa gamot, trabaho, at gastusin sa libing. Kapalit nito, inaasahan nilang iboboto at ipagtatanggol sila ng mga tinulungang pamilya tuwing may halalan o isyu sa munisipyo.",
+      "source": "Aralin 4–5 (Pag-aaral 4): Relasyong Patron–Kliyente",
+      "prompt": "Bakit nananatiling matatag ang ganitong ugnayan sa kabila ng paulit-ulit na problema sa kahirapan?",
+      "choices": [
+        "Dahil sa kakulangan ng maaasahang serbisyong pampubliko, nagiging praktikal na paraan ng pagkabuhay para sa kliyente ang pagkapit sa patron kahit pinananatili nito ang hindi pantay na sistema.",
+        "Dahil ipinagbabawal ng batas sa Pilipinas ang pagboto para sa mga kandidatong hindi nagbibigay ng direktang tulong-pinansiyal.",
+        "Dahil pantay ang kapangyarihang pampolitika at pang-ekonomiya ng patron at ng kliyente sa loob ng ganitong kasunduan.",
+        "Dahil kusang ibinibigay ng patron ang lahat ng kanyang kapangyarihan sa mga kliyente pagkatapos ng bawat halalan."
+      ],
+      "answer": 0,
+      "explanation": "Ang ugnayang patron–kliyente ay nakaugat sa materyal na pangangailangan: nagiging pragmatiko ang pagboto sa patron dahil sa agarang tulong, ngunit ang epekto nito ay pagpapanatili ng local elitism at utang na loob."
+    },
+    {
+      "id": "kas-t2-q25",
+      "excerpt": "Sa ugnayang patron–kliyente, madalas na napapalitan ang pangkalahatang pagkakaisa ng bayan ng personal na utang na loob sa iisang pamilya o politiko.",
+      "source": "Aralin 4–5 (Pag-aaral 4): Epekto sa Kamalayang Bayan",
+      "prompt": "Ano ang pangunahing panganib ng ganitong sistema sa pagbuo ng kamalayang Pilipino?",
+      "choices": [
+        "Nahahati nito ang kolektibong 'tayo' ng mamamayan at nalilihis ang pananagutan mula sa maayos na institusyon patungo sa personal na pabor.",
+        "Nagtutulak ito ng mabilis na reporma sa lupa at pagbuwag sa lahat ng mga dinastiyang pampolitika sa bansa.",
+        "Pinapalakas nito ang kritikal na pagsusuri ng mga botante sa mga pangmatagalang plataporma ng bawat partido.",
+        "Ginagawa nitong imposible ang pagkakaroon ng anumang lokal na halalan sa mga barangay at munisipyo."
+      ],
+      "answer": 0,
+      "explanation": "Kapag personal na utang na loob sa patron ang umiiral, nababasag ang kolektibong pananaw para sa kabutihan ng lahat (kaginhawahan ng Bayan) at humihina ang paghingi ng pananagutan sa estado."
+    },
+    {
+      "id": "kas-t2-q26",
+      "excerpt": "Sa ilalim ng Diktadura at Batas Militar, isinara ang mga malalayang pahayagan, ipinakulong ang mga kritiko at estudyante, at nilabag ang mga karapatang pantao. Kasabay nito, maraming lokal na elite ang nakipag-alyansa sa rehimeng nasa kapangyarihan.",
+      "source": "Aralin 4–5 (Pag-aaral 4): Diktadura at Karapatang Pantao",
+      "prompt": "Ano ang ipinapakita ng sitwasyong ito tungkol sa ugnayan ng diktadura at ng estruktura ng lipunan?",
+      "choices": [
+        "Pinatindi ng diktadura ang konsentrasyon ng kapangyarihan sa tuktok habang sinupil ang mga boses mula sa ibaba sa tulong ng pakikiangkop ng mga kaalyadong elite.",
+        "Binuwag ng Batas Militar ang lahat ng pribadong kayamanan ng mga kaalyadong pamilya upang ipamahagi sa mga manggagawa.",
+        "Ganap na nakamit ng lahat ng sektor ang kalayaan sa pamamahayag at karapatang pantao sa ilalim ng rehimeng militar.",
+        "Naging posible ang diktadura dahil walang sinumang mamamayan o kabataan ang nagtangkang tumutol sa pamahalaan."
+      ],
+      "answer": 0,
+      "explanation": "Hindi umiral ang diktadura sa kawalan: sinupil nito ang mga karapatang pantao ng mga kritiko at masa habang nakibagay at nakinabang ang mga elite na pumanig sa nasa tuktok."
+    },
+    {
+      "id": "kas-t2-q27",
+      "excerpt": "Sa isang online na talakayan, may mga post na nagsasabing 'mas payapa at walang anumang paglabag sa karapatan noong panahon ng diktadura' at pinalalabas na pawang gawa-gawa lamang ang mga ulat ng mga biktima at dokumento ng hukuman.",
+      "source": "Aralin 4–5 (Koda): Historical Distortion",
+      "prompt": "Aling pagsusuri ang pinakatumpak tungkol sa tawag at layunin ng ganitong gawain sa kasaysayan?",
+      "choices": [
+        "Ito ay historical distortion—ang sadyang pagbaluktot o pagbabago ng naratibo upang pagtakpan ang mga ebidensiya at pumabor sa interes ng mga nasa kapangyarihan.",
+        "Ito ay karaniwang historical revisionism na nakabatay sa mga bagong natuklasang primaryang batis at arkibo ng korte.",
+        "Ito ay halimbawa ng obhetibong pagtitimbang ng mga saksi katulad ng pagkakaiba sa petsa ng Sigaw ng 1896.",
+        "Ito ay isang lehitimong paraan ng pagpapaunlad ng kamalayang pangkasaysayan sa pamamagitan ng paglimot sa mga primaryang batis."
+      ],
+      "answer": 0,
+      "explanation": "Ang sadyang pagtatanggi sa mga dokumentadong ebidensiya para sa pampolitikang interes ay historical distortion, iba sa lehitimong historical revisionism na nakasandig sa bagong ebidensiya."
+    },
+    {
+      "id": "kas-t2-q28",
+      "excerpt": "Sa kaniyang habilin sa kabataan noong 1928, isinulat ni Gregoria de Jesus: 'Matakot sa kasaysayan pagka't walang lihim na di nahahayag.'",
+      "source": "Aralin 4–5 (Koda): Habilin ni Gregoria de Jesus",
+      "prompt": "Paano nauugnay ang paalalang ito sa responsibilidad ng mamamayan sa harap ng maling impormasyon ngayon?",
+      "choices": [
+        "Binibigyang-diin nito na mananaig ang katotohanan mula sa mga primaryang batis at tala ng karanasan laban sa anumang pagtatangkang pagtakpan ang nakaraan.",
+        "Ipinapayo nito na umiwas sa pagbabasa ng kasaysayan upang hindi matakot ang mga mamamayan sa nakaraang digmaan.",
+        "Sinusuportahan nito ang ideya na dapat itago ang mga lihim na kasulatan ng pamahalaan mula sa publiko.",
+        "Sinasabi nitong awtomatikong malilimutan ng susunod na henerasyon ang mga pagkakamali ng nakaraan."
+      ],
+      "answer": 0,
+      "explanation": "Ang paalala ni Ka Oriang ay panawagan para sa pananagutan: hindi mabubura ng propaganda ang mga dokumento, saksi, at ebidensiyang pangkasaysayan."
+    },
+    {
+      "id": "kas-t2-q29",
+      "excerpt": "Ayon kay Ambeth Ocampo, 'it is not history that repeats itself… it is us.' Sa isang banda naman, ipinapaalala ng Pantayong Pananaw na ang pananahimik at kawalan ng tindig sa gitna ng kawalang-katarungan ay isa ring uri ng paninindigan.",
+      "source": "Aralin 4–5 (Koda): Kasalukuyang Anyo ng Pakikibaka",
+      "prompt": "Ano ang pangunahing hamon ng dalawang kaisipang ito para sa isang mag-aaral sa kasalukuyan?",
+      "choices": [
+        "Ang pagiging walang pakialam ay nakakatulong sa pagpapatuloy ng mga lumang pagkakamali; kailangan ang kritikal na kamalayan at aktibong paninindigan para sa kapakanan ng bayan.",
+        "Walang magagawa ang mga karaniwang mamamayan sa takbo ng lipunan dahil nakatakda nang maulit ang kasaysayan nang walang pagbabago.",
+        "Mas mabuting manahimik sa mga isyung panlipunan upang manatiling patas at hindi masangkot sa anumang debate.",
+        "Ang pag-aaral ng kasaysayan ay para lamang sa pagsasaulo ng mga petsa at pangalan ng mga bayani para sa pagsusulit."
+      ],
+      "answer": 0,
+      "explanation": "Parehong itinuturo nina Ocampo at ng Pantayong Pananaw na may ahensiya ang tao: ang kawalan ng aksiyon ay pagpapanatili ng umiiral na kaayusan, kaya mahalaga ang mapanuring pagkilos."
+    },
+    {
+      "id": "kas-t2-q30",
+      "excerpt": "Kung ihahambing ang tatlong panahon—1896 hanggang Malolos, Kolonyang Amerikano at Hapon, at ang Pagsasarili matapos ang 1946—mapapansing nagpalit-palit ang mga dayuhan o pambansang pinuno sa tuktok, ngunit nanatiling nasa ibaba ang nakararaming magsasaka at manggagawa.",
+      "source": "Sintesis: Ang Tatsulok ng Kapangyarihan sa Kasaysayan",
+      "prompt": "Aling pangkalahatang aral ang pinakaangkop na buod ng buong Ikalawang Markahan batay sa sipi?",
+      "choices": [
+        "Ang tunay na pagbabagong panlipunan ay hindi natatapos sa pagpapalit ng watawat o lider sa tuktok; nangangailangan ito ng pagbuwag sa hindi pantay na estruktura ng kapangyarihan para sa ginhawa ng nasa ibaba.",
+        "Walang naging kabuluhan ang lahat ng pakikibaka ng mga Pilipino dahil hindi kailanman umalis ang mga Espanyol sa pamahalaan.",
+        "Sapat nang magkaroon ng pormal na konstitusyon upang awtomatikong mawala ang kahirapan at dinastiyang politikal sa bansa.",
+        "Ang pinakamabisang paraan upang umunlad ang masa ay ang pagpapanatili ng ugnayang patron–kliyente sa bawat lalawigan."
+      ],
+      "answer": 0,
+      "explanation": "Ito ang sentral na tesis ng Term 2: mula Espanyol hanggang Pagsasarili, nagbago ang nasa tuktok ng tatsulok ngunit ang hamon ng pagkamit ng tunay na ginhawa at pagkakapantay-pantay para sa nakararami ay nagpapatuloy."
     }
   ]
 }
