@@ -5,6 +5,7 @@ subject: general-math
 subjectName: General Mathematics
 title: Piecewise Functions
 type: module
+term: T2
 author: JV Rejuso
 tags: module, general-math, piecewise-functions, functions, domain, real-life-application
 formulas:
