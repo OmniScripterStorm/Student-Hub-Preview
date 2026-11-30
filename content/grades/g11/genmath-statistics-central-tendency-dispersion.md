@@ -5,6 +5,7 @@ subject: general-math
 subjectName: General Mathematics
 title: Measures of Central Tendency & Dispersion (Ungrouped & Grouped Data)
 type: module
+term: T2
 author: JV Rejuso
 tags: module, general-math, statistics, mean, median, mode, standard-deviation, variance, grouped-data
 formulas:
