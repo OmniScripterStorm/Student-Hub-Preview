@@ -5,7 +5,7 @@ subject: finite-math
 subjectName: Finite Mathematics
 title: Permutation and Combination
 type: module
-quarter: Q2
+term: T2
 author: JV Rejuso and John Joshua Ramos
 tags: module, finite-math, permutation, combination, circular-permutation, week-2
 formulas:
