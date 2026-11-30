@@ -5,6 +5,7 @@ subject: effective-communication
 subjectName: Effective Communication
 title: Academic and Technical Communication
 type: module
+term: T2
 author: JV Rejuso
 tags: module, effective-communication, formal-communication, academic-communication, technical-communication
 ---
