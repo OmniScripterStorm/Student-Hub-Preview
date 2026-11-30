@@ -810,6 +810,168 @@ a {
   }
 }
 
+/* MCQ Test System */
+.mcq-prompt {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 1.22rem;
+  line-height: 1.38;
+  margin: 8px 0 16px;
+  white-space: pre-line;
+}
+
+.mcq-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.mcq-choice {
+  width: 100%;
+  min-height: 48px;
+  text-align: left;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 10px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.mcq-choice:hover:not(:disabled) {
+  border-color: var(--forest);
+}
+
+.mcq-choice:disabled {
+  cursor: default;
+}
+
+.mcq-key {
+  min-width: 26px;
+  height: 26px;
+  border-radius: 4px;
+  border: 1px solid var(--rule);
+  background: var(--card);
+  display: grid;
+  place-items: center;
+  font-size: 0.74rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.mcq-choice.selected {
+  border-color: var(--forest);
+  background: color-mix(in srgb, var(--forest) 10%, var(--card));
+}
+
+.mcq-choice.selected .mcq-key {
+  background: var(--forest);
+  color: var(--forest-ink);
+  border-color: var(--forest);
+}
+
+.mcq-choice.correct {
+  border-color: var(--forest);
+  background: color-mix(in srgb, var(--forest) 14%, var(--card));
+}
+
+.mcq-choice.correct .mcq-key {
+  background: var(--forest);
+  color: var(--forest-ink);
+  border-color: var(--forest);
+}
+
+.mcq-choice.wrong {
+  border-color: var(--danger);
+  background: color-mix(in srgb, var(--danger-bg) 45%, var(--card));
+}
+
+.mcq-choice.wrong .mcq-key {
+  background: var(--danger);
+  color: #fff;
+  border-color: var(--danger);
+}
+
+.mcq-explain {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 6px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--gold);
+  font-size: 0.86rem;
+}
+
+.mcq-stage-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+  flex-wrap: wrap;
+}
+
+.mcq-nav-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+  gap: 6px;
+  margin: 12px 0;
+  padding: 12px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+}
+
+.mcq-nav-dot {
+  height: 34px;
+  border: 1px solid var(--rule);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border-radius: 5px;
+  cursor: pointer;
+  position: relative;
+}
+
+.mcq-nav-dot.current {
+  border: 2px solid var(--ink);
+}
+
+.mcq-nav-dot.answered {
+  background: color-mix(in srgb, var(--forest) 15%, var(--card));
+  color: var(--forest);
+  border-color: var(--forest);
+}
+
+.mcq-nav-dot.flagged::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.mcq-review-item {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.mcq-review-item:last-child {
+  border-bottom: 0;
+}
+
 /* Guidebook Folio & Committees */
 .guidebook-toolbar {
   display: flex;
