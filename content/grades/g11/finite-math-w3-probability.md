@@ -5,7 +5,7 @@ subject: finite-math
 subjectName: Finite Mathematics
 title: Probability of Events
 type: module
-quarter: Q2
+term: T2
 author: JV Rejuso and John Joshua Ramos
 tags: module, finite-math, probability, sample-space, mutually-exclusive, complement, week-3
 formulas:
