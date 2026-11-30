@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 310" role="img" aria-labelledby="tri-title tri-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 326" role="img" aria-labelledby="tri-title tri-desc">
   <title id="tri-title">Ang Tatsulok ng Lipunan: 1896, Kolonyang Amerikano, at 1946</title>
   <desc id="tri-desc">Tatlong tatsulok na naghahambing ng estruktura ng kapangyarihan noong 1896-1899, Kolonyang Amerikano (1898-1945), at Pagsasarili (1946).</desc>
   <defs>
@@ -7,48 +7,52 @@
       .title { font: 700 16px system-ui, -apple-system, sans-serif; fill: #17211c; }
       .sub { font: 500 12px system-ui, -apple-system, sans-serif; fill: #5c6660; }
       .hdr { font: 700 13px system-ui, -apple-system, sans-serif; fill: #17211c; text-anchor: middle; }
-      .tier { font: 700 11px system-ui, -apple-system, sans-serif; fill: #17211c; text-anchor: middle; }
+      .tier { font: 700 10.5px system-ui, -apple-system, sans-serif; fill: #17211c; text-anchor: middle; }
+      .tier-sm { font: 700 10px system-ui, -apple-system, sans-serif; fill: #17211c; text-anchor: middle; }
       .note { font: 500 10.5px system-ui, -apple-system, sans-serif; fill: #5c6660; text-anchor: middle; }
     </style>
   </defs>
 
-  <rect class="bg" width="680" height="310" rx="8" />
-  <text class="title" x="24" y="32">Ang Tatsulok ng Kapangyarihan sa Kasaysayan</text>
-  <text class="sub" x="24" y="52">Nagpalit ang nasa tuktok, ngunit nanatili ang mga elite at ang nakararaming masa sa ibaba.</text>
+  <rect class="bg" width="840" height="326" rx="8" />
+  <text class="title" x="20" y="32">Ang Tatsulok ng Kapangyarihan sa Kasaysayan</text>
+  <text class="sub" x="20" y="52">Nagpalit ang nasa tuktok, ngunit nanatili ang mga elite at ang nakararaming masa sa ibaba.</text>
 
-  <!-- Card 1: 1896-1899 -->
-  <rect x="24" y="70" width="200" height="220" rx="8" fill="#ffffff" stroke="#e4dfd5" stroke-width="1.5" />
-  <text class="hdr" x="124" y="94">1. Malolos (1896&#x2013;1899)</text>
-  <polygon points="124,104 34,242 214,242" fill="#f6f3ec" stroke="#d6cfc2" stroke-width="1" />
-  <rect x="50" y="114" width="148" height="34" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5" />
-  <text class="tier" x="124" y="135">Itaas: Elite / Ilustrado</text>
-  <rect x="41" y="156" width="166" height="34" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" />
-  <text class="tier" x="124" y="177">Gitna: Principalia / Klerk</text>
-  <rect x="32" y="198" width="184" height="34" rx="6" fill="#e6f0eb" stroke="#123c27" stroke-width="1.5" />
-  <text class="tier" x="124" y="219">Ibaba: Masa (Magsasaka)</text>
-  <text class="note" x="124" y="268">Labas: Moro at Kordilyera</text>
+  <!-- Card 1: 1896-1899 (center x=150) -->
+  <rect x="20" y="70" width="260" height="236" rx="8" fill="#ffffff" stroke="#e4dfd5" stroke-width="1.5" />
+  <text class="hdr" x="150" y="94">1. Malolos (1896&#x2013;1899)</text>
+  <polygon points="150,104 101,170 199,170" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.6" />
+  <text class="tier-sm" x="150" y="146">Itaas:</text>
+  <text class="tier-sm" x="150" y="160">Ilustrado</text>
+  <polygon points="98,174 202,174 235,218 65,218" fill="#fef3c7" stroke="#b45309" stroke-width="1.6" />
+  <text class="tier" x="150" y="193">Gitna: Principalia</text>
+  <text class="tier" x="150" y="207">at mga Klerk</text>
+  <polygon points="62,222 238,222 272,268 28,268" fill="#e6f0eb" stroke="#123c27" stroke-width="1.6" />
+  <text class="tier" x="150" y="250">Ibaba: Masa (Magsasaka)</text>
+  <text class="note" x="150" y="290">Labas: Moro at Kordilyera</text>
 
-  <!-- Card 2: Amerikano/Hapon -->
-  <rect x="240" y="70" width="200" height="220" rx="8" fill="#ffffff" stroke="#e4dfd5" stroke-width="1.5" />
-  <text class="hdr" x="340" y="94">2. Kolonyal (1898&#x2013;1945)</text>
-  <polygon points="340,104 250,242 430,242" fill="#f6f3ec" stroke="#d6cfc2" stroke-width="1" />
-  <rect x="266" y="114" width="148" height="34" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5" />
-  <text class="tier" x="340" y="135">Tuktok: US / Hapon</text>
-  <rect x="257" y="156" width="166" height="34" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" />
-  <text class="tier" x="340" y="177">Pilipinong Elite &amp; Gitna</text>
-  <rect x="248" y="198" width="184" height="34" rx="6" fill="#e6f0eb" stroke="#123c27" stroke-width="1.5" />
-  <text class="tier" x="340" y="219">Ibaba: Masa (Sakdal / Huk)</text>
-  <text class="note" x="340" y="268">Unti-unting ipinasok ang Timog</text>
+  <!-- Card 2: Amerikano/Hapon (center x=420) -->
+  <rect x="290" y="70" width="260" height="236" rx="8" fill="#ffffff" stroke="#e4dfd5" stroke-width="1.5" />
+  <text class="hdr" x="420" y="94">2. Kolonyal (1898&#x2013;1945)</text>
+  <polygon points="420,104 371,170 469,170" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.6" />
+  <text class="tier-sm" x="420" y="146">Tuktok:</text>
+  <text class="tier-sm" x="420" y="160">US / Hapon</text>
+  <polygon points="368,174 472,174 505,218 335,218" fill="#fef3c7" stroke="#b45309" stroke-width="1.6" />
+  <text class="tier" x="420" y="193">Gitna: Pilipinong</text>
+  <text class="tier" x="420" y="207">Elite at Propesyonal</text>
+  <polygon points="332,222 508,222 542,268 298,268" fill="#e6f0eb" stroke="#123c27" stroke-width="1.6" />
+  <text class="tier" x="420" y="250">Ibaba: Masa (Sakdal / Huk)</text>
+  <text class="note" x="420" y="290">Unti-unting ipinasok ang Timog</text>
 
-  <!-- Card 3: Pagsasarili 1946 -->
-  <rect x="456" y="70" width="200" height="220" rx="8" fill="#ffffff" stroke="#e4dfd5" stroke-width="1.5" />
-  <text class="hdr" x="556" y="94">3. Pagsasarili (1946+)</text>
-  <polygon points="556,104 466,242 646,242" fill="#f6f3ec" stroke="#d6cfc2" stroke-width="1" />
-  <rect x="482" y="114" width="148" height="34" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5" />
-  <text class="tier" x="556" y="135">Pambansang Elite (+US)</text>
-  <rect x="473" y="156" width="166" height="34" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" />
-  <text class="tier" x="556" y="177">Lokal na Elite (Patron)</text>
-  <rect x="464" y="198" width="184" height="34" rx="6" fill="#e6f0eb" stroke="#123c27" stroke-width="1.5" />
-  <text class="tier" x="556" y="219">Ibaba: Masa (Kliyente)</text>
-  <text class="note" x="556" y="268">Moro: ganap nang mamamayan</text>
+  <!-- Card 3: Pagsasarili 1946 (center x=690) -->
+  <rect x="560" y="70" width="260" height="236" rx="8" fill="#ffffff" stroke="#e4dfd5" stroke-width="1.5" />
+  <text class="hdr" x="690" y="94">3. Pagsasarili (1946+)</text>
+  <polygon points="690,104 641,170 739,170" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.6" />
+  <text class="tier-sm" x="690" y="146">Itaas:</text>
+  <text class="tier-sm" x="690" y="160">Elite (+US)</text>
+  <polygon points="638,174 742,174 775,218 605,218" fill="#fef3c7" stroke="#b45309" stroke-width="1.6" />
+  <text class="tier" x="690" y="193">Gitna: Lokal na</text>
+  <text class="tier" x="690" y="207">Elite (Patron)</text>
+  <polygon points="602,222 778,222 812,268 568,268" fill="#e6f0eb" stroke="#123c27" stroke-width="1.6" />
+  <text class="tier" x="690" y="250">Ibaba: Masa (Kliyente)</text>
+  <text class="note" x="690" y="290">Moro: ganap nang mamamayan</text>
 </svg>
