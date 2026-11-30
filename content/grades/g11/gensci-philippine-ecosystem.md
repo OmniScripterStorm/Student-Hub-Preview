@@ -5,6 +5,7 @@ subject: general-science
 subjectName: General Science
 title: Philippine Ecosystems, Climate Change & Conservation
 type: module
+term: T2
 author: JV Rejuso
 tags: module, general-science, biology, philippine-ecosystems, biodiversity, climate-change, overpopulation, conservation
 ---
