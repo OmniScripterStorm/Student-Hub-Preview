@@ -472,9 +472,11 @@ def compile_grades(search_index: list[dict]) -> dict[str, dict]:
 
             for json_file in sorted(grade_dir.glob("*.json")):
                 deck = json.loads(json_file.read_text(encoding="utf-8"))
-                for req in ("id", "grade", "subject", "subjectName", "title", "cards"):
+                for req in ("id", "grade", "subject", "subjectName", "title"):
                     if req not in deck:
-                        raise ValueError(f"{json_file}: Missing required deck field '{req}'")
+                        raise ValueError(f"{json_file}: Missing required test/deck field '{req}'")
+                if "questions" not in deck and "cards" not in deck:
+                    raise ValueError(f"{json_file}: Must contain 'questions' or 'cards'")
                 decks.append(deck)
 
                 subj = subjects_map.setdefault(
@@ -489,14 +491,16 @@ def compile_grades(search_index: list[dict]) -> dict[str, dict]:
                 )
                 subj["deckCount"] += 1
 
+                is_mcq = "questions" in deck
+                count = len(deck["questions"]) if is_mcq else len(deck["cards"])
                 search_index.append({
                     "id": deck["id"],
-                    "type": "deck",
+                    "type": "test" if is_mcq else "deck",
                     "grade": deck["grade"],
                     "subject": deck["subjectName"],
                     "title": deck["title"],
-                    "tags": ["flashcards", deck["subject"]],
-                    "excerpt": f"{len(deck['cards'])} active recall cards",
+                    "tags": ["test" if is_mcq else "flashcards", deck["subject"]],
+                    "excerpt": f"{count} multiple-choice questions" if is_mcq else f"{count} active recall cards",
                     "route": f"#/practice/{deck['grade']}/{deck['id']}",
                 })
 

@@ -263,7 +263,14 @@ export async function openAdminStudio({ sslgData, gradeData, onClose }) {
         subject: d.subject || '',
         subjectName: d.subjectName || '',
         title: d.title || '',
-        cards: (d.cards || []).map((c) => ({ ...c })),
+        minutes: d.minutes || 5,
+        questions: (d.questions || []).map((q) => ({
+          id: q.id,
+          prompt: q.prompt || '',
+          choices: [...(q.choices || ['', '', '', ''])],
+          answer: Number(q.answer) || 0,
+          explanation: q.explanation || '',
+        })),
         _rawLoaded: true,
         dirty: false,
         isNew: false,
@@ -388,7 +395,7 @@ export async function openAdminStudio({ sslgData, gradeData, onClose }) {
               <div class="admin-cat-tabs">
                 <button type="button" data-cat="vault" class="admin-cat-btn ${activeCat === 'vault' ? 'active' : ''}"><span>Study Vault</span><span>${db.vault.length}</span></button>
                 <button type="button" data-cat="announcements" class="admin-cat-btn ${activeCat === 'announcements' ? 'active' : ''}"><span>Bulletins</span><span>${db.announcements.length}</span></button>
-                <button type="button" data-cat="flashcards" class="admin-cat-btn ${activeCat === 'flashcards' ? 'active' : ''}"><span>Flashcards</span><span>${db.flashcards.length}</span></button>
+                <button type="button" data-cat="flashcards" class="admin-cat-btn ${activeCat === 'flashcards' ? 'active' : ''}"><span>Tests (MCQ)</span><span>${db.flashcards.length}</span></button>
                 <button type="button" data-cat="calendar" class="admin-cat-btn ${activeCat === 'calendar' ? 'active' : ''}"><span>Calendar</span><span>${db.calendar.length}</span></button>
               </div>
               <button class="btn-outline" style="margin-top:0;width:100%;" type="button" id="adm-new">+ New Item</button>
@@ -540,28 +547,50 @@ export async function openAdminStudio({ sslgData, gradeData, onClose }) {
           </div>
         `;
       } else if (activeCat === 'flashcards') {
+        const letters = ['A', 'B', 'C', 'D'];
         pane.innerHTML = `
           <div class="admin-section-title">
-            <span>Edit Flashcard Deck</span>
+            <span>Edit MCQ Test</span>
             <button class="btn-ghost" style="color:var(--danger);" type="button" id="adm-delete">Delete</button>
           </div>
           <div class="admin-grid-2">
             <div class="admin-field"><label>Subject Name</label><input data-bind="subjectName" value="${esc(item.subjectName)}" /></div>
-            <div class="admin-field"><label>Deck Title</label><input data-bind="title" value="${esc(item.title)}" /></div>
+            <div class="admin-field"><label>Test Title</label><input data-bind="title" value="${esc(item.title)}" /></div>
           </div>
-          <div class="admin-field"><label>Deck ID (slug)</label><input id="adm-slug-id" value="${esc(item.id)}" ${item.isNew ? '' : 'readonly'} /></div>
+          <div class="admin-grid-2">
+            <div class="admin-field"><label>Test ID (slug)</label><input id="adm-slug-id" value="${esc(item.id)}" ${item.isNew ? '' : 'readonly'} /></div>
+            <div class="admin-field"><label>Exam Time (minutes)</label><input type="number" min="1" data-bind="minutes" value="${esc(item.minutes || 5)}" /></div>
+          </div>
           <div class="admin-sub-box">
             <div class="admin-sub-head">
-              <span>Cards (${item.cards.length})</span>
-              <button class="ctrl-btn" type="button" id="adm-add-card">+ Add Card</button>
+              <span>Questions (${item.questions.length})</span>
+              <button class="ctrl-btn" type="button" id="adm-add-card">+ Add Question</button>
             </div>
-            ${item.cards
+            ${item.questions
               .map(
-                (c, i) => `
-              <div class="admin-builder-row">
-                <input placeholder="Front (Prompt)" data-c-front="${i}" value="${esc(c.front)}" />
-                <input placeholder="Back (Answer)" data-c-back="${i}" value="${esc(c.back)}" />
-                <button class="ctrl-btn" style="color:var(--danger);" type="button" data-c-del="${i}">&times;</button>
+                (q, i) => `
+              <div class="admin-sub-box" style="margin-bottom:10px;background:var(--paper);">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                  <span class="section-kicker" style="margin:0;">Question ${i + 1}</span>
+                  <button class="ctrl-btn" style="color:var(--danger);" type="button" data-c-del="${i}">Delete Q</button>
+                </div>
+                <div class="admin-field"><label>Prompt</label><input data-q-prompt="${i}" value="${esc(q.prompt)}" placeholder="Question prompt (supports LaTeX $...$)…" /></div>
+                <div class="admin-grid-2">
+                  ${[0, 1, 2, 3]
+                    .map(
+                      (ci) => `
+                    <div class="admin-field"><label>Choice ${letters[ci]}</label><input data-q-choice="${i}:${ci}" value="${esc(q.choices[ci] || '')}" /></div>`
+                    )
+                    .join('')}
+                </div>
+                <div class="admin-grid-2">
+                  <div class="admin-field"><label>Correct Answer</label>
+                    <select data-q-ans="${i}">
+                      ${[0, 1, 2, 3].map((ci) => `<option value="${ci}" ${q.answer === ci ? 'selected' : ''}>Choice ${letters[ci]}</option>`).join('')}
+                    </select>
+                  </div>
+                  <div class="admin-field"><label>Explanation</label><input data-q-exp="${i}" value="${esc(q.explanation || '')}" placeholder="Why is this correct?" /></div>
+                </div>
               </div>`
               )
               .join('')}
@@ -642,16 +671,23 @@ export async function openAdminStudio({ sslgData, gradeData, onClose }) {
           <div class="prose">${bodyHtml}</div>
         `;
       } else if (activeCat === 'flashcards') {
+        const letters = ['A', 'B', 'C', 'D'];
         preview.innerHTML = `
-          <div class="section-kicker">${esc(item.subjectName)} • ${item.cards.length} Cards</div>
+          <div class="section-kicker">${esc(item.subjectName)} • ${item.questions.length} Questions • ${esc(item.minutes || 5)} min</div>
           <h1>${esc(item.title)}</h1>
-          ${item.cards
+          ${item.questions
             .map(
-              (c, i) => `
+              (q, i) => `
             <div class="formula-box" style="margin:10px 0;">
-              <div class="section-kicker">Card ${i + 1}</div>
-              <div><strong>Q:</strong> ${renderMathInHtml(esc(c.front))}</div>
-              <div class="muted-sm" style="margin-top:4px;"><strong>A:</strong> ${renderMathInHtml(esc(c.back))}</div>
+              <div class="section-kicker">Question ${i + 1}</div>
+              <div style="font-weight:600;margin-bottom:6px;">${renderMathInHtml(esc(q.prompt))}</div>
+              ${q.choices
+                .map(
+                  (ch, ci) =>
+                    `<div class="muted-sm" style="${ci === q.answer ? 'color:var(--forest);font-weight:700;' : ''}">${letters[ci]}. ${renderMathInHtml(esc(ch))}${ci === q.answer ? ' ✓' : ''}</div>`
+                )
+                .join('')}
+              ${q.explanation ? `<div class="muted-xs" style="margin-top:6px;"><em>Explanation:</em> ${renderMathInHtml(esc(q.explanation))}</div>` : ''}
             </div>`
             )
             .join('')}
@@ -764,25 +800,44 @@ export async function openAdminStudio({ sslgData, gradeData, onClose }) {
       });
 
       pane.querySelector('#adm-add-card')?.addEventListener('click', () => {
-        item.cards.push({ id: `card-${Date.now().toString().slice(-4)}`, front: '', back: '' });
+        item.questions.push({
+          id: `q-${Date.now().toString().slice(-4)}`,
+          prompt: '',
+          choices: ['', '', '', ''],
+          answer: 0,
+          explanation: '',
+        });
         item.dirty = true;
         render();
       });
-      pane.querySelectorAll('[data-c-front]').forEach((el) => {
+      pane.querySelectorAll('[data-q-prompt]').forEach((el) => {
         el.addEventListener('input', () => {
-          item.cards[Number(el.dataset.cFront)].front = el.value;
+          item.questions[Number(el.dataset.qPrompt)].prompt = el.value;
           markItemDirty(item);
         });
       });
-      pane.querySelectorAll('[data-c-back]').forEach((el) => {
+      pane.querySelectorAll('[data-q-choice]').forEach((el) => {
         el.addEventListener('input', () => {
-          item.cards[Number(el.dataset.cBack)].back = el.value;
+          const [qi, ci] = el.dataset.qChoice.split(':').map(Number);
+          item.questions[qi].choices[ci] = el.value;
+          markItemDirty(item);
+        });
+      });
+      pane.querySelectorAll('[data-q-ans]').forEach((el) => {
+        el.addEventListener('change', () => {
+          item.questions[Number(el.dataset.qAns)].answer = Number(el.value);
+          markItemDirty(item);
+        });
+      });
+      pane.querySelectorAll('[data-q-exp]').forEach((el) => {
+        el.addEventListener('input', () => {
+          item.questions[Number(el.dataset.qExp)].explanation = el.value;
           markItemDirty(item);
         });
       });
       pane.querySelectorAll('[data-c-del]').forEach((el) => {
         el.addEventListener('click', () => {
-          item.cards.splice(Number(el.dataset.cDel), 1);
+          item.questions.splice(Number(el.dataset.cDel), 1);
           item.dirty = true;
           render();
         });
@@ -871,8 +926,17 @@ export async function openAdminStudio({ sslgData, gradeData, onClose }) {
             grade: 'G11',
             subject: 'general-chemistry',
             subjectName: 'General Chemistry',
-            title: 'New Deck',
-            cards: [{ id: `${id}-1`, front: 'Prompt?', back: 'Answer.' }],
+            title: 'New MCQ Test',
+            minutes: 5,
+            questions: [
+              {
+                id: `${id}-1`,
+                prompt: 'Sample question?',
+                choices: ['Option A', 'Option B', 'Option C', 'Option D'],
+                answer: 0,
+                explanation: 'Option A is correct.',
+              },
+            ],
             _rawLoaded: true,
             dirty: true,
             isNew: true,

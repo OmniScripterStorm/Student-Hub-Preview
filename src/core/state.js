@@ -124,3 +124,27 @@ export function getDeckStats(deck) {
   }
   return { total: (deck.cards || []).length, mastered, due };
 }
+
+export function getTestResults() {
+  return readJSON(STORAGE_KEYS.testResults, {});
+}
+
+export function getTestStats(testId) {
+  return getTestResults()[testId] || null;
+}
+
+export function saveTestResult(testId, { score, total, pct, missedIds = [] }) {
+  const all = getTestResults();
+  const prev = all[testId] || { bestPct: 0, lastPct: 0, attempts: 0, missedIds: [] };
+  all[testId] = {
+    bestPct: Math.max(prev.bestPct, pct),
+    lastPct: pct,
+    lastScore: score,
+    total,
+    attempts: prev.attempts + 1,
+    missedIds,
+    updatedAt: Date.now(),
+  };
+  writeJSON(STORAGE_KEYS.testResults, all);
+  return all[testId];
+}

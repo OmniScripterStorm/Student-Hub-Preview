@@ -17,6 +17,7 @@ export const STORAGE_KEYS = {
   bookmarks: 'tsh_bookmarks',
   completedEvents: 'tsh_completed_events',
   srsProgress: 'tsh_srs_progress',
+  testResults: 'tsh_test_results',
   adminToken: 'tsh_admin_token',
 };
 
