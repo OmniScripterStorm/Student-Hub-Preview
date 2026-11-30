@@ -5,6 +5,7 @@ subject: general-math
 subjectName: General Mathematics
 title: Statistical Variables, Data, & Scales of Measurement
 type: module
+term: T2
 author: JV Rejuso
 tags: module, general-math, statistics, variables, discrete, continuous, noir, scales-of-measurement
 ---
