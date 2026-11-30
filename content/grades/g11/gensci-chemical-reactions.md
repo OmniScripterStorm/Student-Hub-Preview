@@ -5,6 +5,7 @@ subject: general-science
 subjectName: General Science
 title: Chemical Reactions
 type: module
+term: T2
 author: JV Rejuso
 tags: module, general-science, chemical-reactions, synthesis, decomposition, replacement, combustion, acid-metal, acid-carbonate
 formulas:
