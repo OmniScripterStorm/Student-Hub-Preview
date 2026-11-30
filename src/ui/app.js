@@ -471,7 +471,10 @@ function renderVault() {
   });
 }
 
-/* -------------------- Active Recall Tab -------------------- */
+/* -------------------- Active Recall (MCQ Test System) -------------------- */
+
+const MCQ_LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
+let testTimerHandle = null;
 
 function shuffleArray(items) {
   const arr = [...items];
@@ -482,127 +485,232 @@ function shuffleArray(items) {
   return arr;
 }
 
-function startDeckDrill(deck, { cram = false, shuffle = false } = {}) {
-  const progress = state.getSrsProgress();
-  const now = Date.now();
-  const dueCards = (deck.cards || []).filter((c) => !progress[c.id] || progress[c.id].dueAt <= now);
-  const useDue = !cram && dueCards.length > 0;
-  let queue = useDue ? [...dueCards] : [...(deck.cards || [])];
-  if (shuffle) queue = shuffleArray(queue);
-
-  drillState = {
-    deck,
-    queue,
-    index: 0,
-    flipped: false,
-    reviewed: 0,
-    mode: useDue ? 'due' : 'cram',
-    history: [],
-  };
+function stopTestTimer() {
+  if (testTimerHandle) {
+    clearInterval(testTimerHandle);
+    testTimerHandle = null;
+  }
 }
 
-function rateCurrentCard(quality) {
-  if (!drillState || drillState.index >= drillState.queue.length) return;
-  const card = drillState.queue[drillState.index];
-  const prevSrs = state.getSrsProgress()[card.id] || null;
-  let requeuedAt = null;
+function formatClock(sec) {
+  const m = String(Math.floor(sec / 60)).padStart(2, '0');
+  const s = String(sec % 60).padStart(2, '0');
+  return `${m}:${s}`;
+}
 
-  state.reviewCard(card.id, quality);
-
-  // Re-queue missed cards a few steps ahead so the student recalls them before finishing
-  if (quality < 3) {
-    const insertAt = Math.min(drillState.index + 3, drillState.queue.length);
-    drillState.queue.splice(insertAt, 0, card);
-    requeuedAt = insertAt;
+function normalizeTestQuestions(test) {
+  if (Array.isArray(test.questions) && test.questions.length) {
+    return test.questions;
   }
+  // Graceful fallback for legacy flashcard decks
+  const cards = test.cards || [];
+  return cards.map((c, idx) => {
+    const distractors = cards
+      .filter((other) => other.id !== c.id)
+      .map((other) => other.back)
+      .slice(0, 3);
+    const choices = [c.back, ...distractors];
+    return {
+      id: c.id || `q-${idx + 1}`,
+      prompt: c.front,
+      choices,
+      answer: 0,
+      explanation: c.back,
+    };
+  });
+}
 
-  drillState.history.push({
-    cardId: card.id,
-    prevSrs,
-    prevIndex: drillState.index,
-    requeuedAt,
+function startTestSession(test, { mode = 'practice', shuffleQ = true, shuffleC = true, onlyIds = null } = {}) {
+  stopTestTimer();
+  const baseQuestions = normalizeTestQuestions(test);
+  let qs = onlyIds ? baseQuestions.filter((q) => onlyIds.includes(q.id)) : [...baseQuestions];
+  if (shuffleQ) qs = shuffleArray(qs);
+
+  const prepared = qs.map((q) => {
+    const indexed = (q.choices || []).map((text, idx) => ({ text, isCorrect: idx === q.answer }));
+    const finalChoices = shuffleC ? shuffleArray(indexed) : indexed;
+    return {
+      ...q,
+      choices: finalChoices.map((c) => c.text),
+      answer: finalChoices.findIndex((c) => c.isCorrect),
+    };
   });
 
-  drillState.index += 1;
-  drillState.flipped = false;
-  drillState.reviewed += 1;
+  const minutes = Number(test.minutes) || Math.max(3, Math.ceil(prepared.length * 1.5));
+  drillState = {
+    test,
+    mode,
+    questions: prepared,
+    index: 0,
+    answers: {},
+    flagged: new Set(),
+    showNav: false,
+    submitted: false,
+    reviewFilter: 'all',
+    startedAt: Date.now(),
+    secondsLeft: mode === 'exam' ? minutes * 60 : 0,
+    elapsedSec: 0,
+  };
+
+  if (mode === 'exam') {
+    testTimerHandle = setInterval(() => {
+      if (!drillState || drillState.submitted) return stopTestTimer();
+      drillState.secondsLeft = Math.max(0, drillState.secondsLeft - 1);
+      const timerEl = document.getElementById('mcq-timer');
+      if (timerEl) timerEl.textContent = formatClock(drillState.secondsLeft);
+      if (drillState.secondsLeft === 0) submitTestSession();
+    }, 1000);
+  }
+}
+
+function selectMcqChoice(choiceIdx) {
+  if (!drillState || drillState.submitted) return;
+  const q = drillState.questions[drillState.index];
+  if (!q) return;
+  if (drillState.mode === 'practice' && drillState.answers[q.id] !== undefined) return;
+  drillState.answers[q.id] = choiceIdx;
   renderFlashcards();
 }
 
-function undoLastRating() {
-  if (!drillState || !drillState.history.length) return;
-  const last = drillState.history.pop();
-  state.restoreCardSrs(last.cardId, last.prevSrs);
-  if (last.requeuedAt !== null) {
-    drillState.queue.splice(last.requeuedAt, 1);
+function submitTestSession() {
+  if (!drillState || drillState.submitted) return;
+  stopTestTimer();
+  drillState.submitted = true;
+  drillState.elapsedSec = Math.round((Date.now() - drillState.startedAt) / 1000);
+
+  const total = drillState.questions.length;
+  const missedIds = [];
+  let correct = 0;
+  for (const q of drillState.questions) {
+    if (drillState.answers[q.id] === q.answer) correct += 1;
+    else missedIds.push(q.id);
   }
-  drillState.index = last.prevIndex;
-  drillState.flipped = true;
-  drillState.reviewed = Math.max(0, drillState.reviewed - 1);
+  const pct = Math.round((correct / Math.max(1, total)) * 100);
+  state.saveTestResult(drillState.test.id, { score: correct, total, pct, missedIds });
   renderFlashcards();
+}
+
+function renderMcqExcerpt(q) {
+  if (!q || !q.excerpt) return '';
+  return `
+    <blockquote class="mcq-excerpt">
+      <div class="mcq-excerpt-body">${renderMathInHtml(esc(q.excerpt))}</div>
+      ${q.source ? `<cite class="mcq-excerpt-source">${esc(q.source)}</cite>` : ''}
+    </blockquote>`;
 }
 
 function renderFlashcards() {
   const container = $('#tab-flashcards');
   if (!container) return;
 
-  const decks = gradeData?.flashcardDecks || [];
+  const tests = gradeData?.flashcardDecks || [];
   const subjects = gradeData?.subjects || [];
 
   if (activeDeckId) {
-    const deck = decks.find((d) => d.id === activeDeckId);
-    if (!deck) {
+    const test = tests.find((d) => d.id === activeDeckId);
+    if (!test) {
+      stopTestTimer();
       activeDeckId = null;
       drillState = null;
     } else {
-      if (!drillState || drillState.deck.id !== deck.id) {
-        startDeckDrill(deck);
+      if (!drillState || drillState.test.id !== test.id) {
+        startTestSession(test, { mode: 'practice' });
       }
 
-      if (drillState.index >= drillState.queue.length) {
-        const stats = state.getDeckStats(deck);
+      // 1. Results & Review Screen
+      if (drillState.submitted) {
+        const total = drillState.questions.length;
+        const correct = drillState.questions.filter((q) => drillState.answers[q.id] === q.answer).length;
+        const pct = Math.round((correct / Math.max(1, total)) * 100);
+        const missedIds = drillState.questions
+          .filter((q) => drillState.answers[q.id] !== q.answer)
+          .map((q) => q.id);
+        const reviewList =
+          drillState.reviewFilter === 'wrong'
+            ? drillState.questions.filter((q) => drillState.answers[q.id] !== q.answer)
+            : drillState.questions;
+        const stats = state.getTestStats(test.id);
+
         container.innerHTML = `
-          <div class="flashcard-stage">
-            <div class="flashcard-progress"><div class="flashcard-progress-fill" style="width:100%;"></div></div>
-            <div class="section-kicker">${esc(deck.subjectName)} • Session Complete</div>
-            <h1 style="font-family:'Newsreader',Georgia,serif;margin-bottom:8px;">Nice work!</h1>
+          <div class="flashcard-stage" style="margin-bottom:16px;">
+            <div class="flashcard-progress"><div class="flashcard-progress-fill" style="width:${pct}%;"></div></div>
+            <div class="section-kicker">${esc(test.subjectName)} • Results</div>
+            <h1 style="font-family:'Newsreader',Georgia,serif;margin-bottom:6px;">${correct} / ${total} (${pct}%)</h1>
             <p class="muted-sm" style="margin-bottom:16px;">
-              You completed ${drillState.reviewed} review(s) in <strong>${esc(deck.title)}</strong>.
-              Mastered: ${stats.mastered}/${stats.total} • Due now: ${stats.due}.
+              Mode: ${drillState.mode === 'exam' ? 'Exam' : 'Practice'} • Time: ${formatClock(drillState.elapsedSec)}${stats ? ` • Best: ${stats.bestPct}%` : ''}
             </p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button class="btn-outline" type="button" id="btn-drill-again">Cram All Cards</button>
-              <button class="btn-ghost" type="button" id="btn-drill-shuffle">Shuffle &amp; Cram</button>
-              <button class="btn-ghost" type="button" id="btn-reset-deck">Reset Progress</button>
-              <button class="btn-ghost" type="button" id="btn-back-decks">Back to Decks</button>
+              ${missedIds.length ? `<button class="btn-outline" style="margin-top:0;" type="button" id="btn-retry-missed">Retry Missed (${missedIds.length})</button>` : ''}
+              <button class="btn-ghost" type="button" id="btn-retake-test">Retake Full Test</button>
+              <button class="btn-ghost" type="button" id="btn-back-tests">Back to Tests</button>
             </div>
+          </div>
+
+          <div class="filter-bar">
+            <button class="pill ${drillState.reviewFilter === 'all' ? 'active' : ''}" type="button" data-rev-filter="all">All (${total})</button>
+            <button class="pill ${drillState.reviewFilter === 'wrong' ? 'active' : ''}" type="button" data-rev-filter="wrong">Incorrect (${missedIds.length})</button>
+          </div>
+
+          <div class="flashcard-stage">
+            ${
+              reviewList.length
+                ? reviewList
+                    .map((q, idx) => {
+                      const chosen = drillState.answers[q.id];
+                      const isRight = chosen === q.answer;
+                      return `
+                      <div class="mcq-review-item">
+                        <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:6px;">
+                          <span class="section-kicker" style="margin-bottom:0;">Question ${idx + 1}</span>
+                          <span class="tag ${isRight ? 'tag-forest' : ''}">${isRight ? 'Correct' : chosen === undefined ? 'Unanswered' : 'Incorrect'}</span>
+                        </div>
+                        ${renderMcqExcerpt(q)}
+                        <p style="font-weight:600;margin-bottom:8px;">${renderMathInHtml(esc(q.prompt))}</p>
+                        ${
+                          chosen !== undefined && !isRight
+                            ? `<p class="muted-sm" style="color:var(--danger);">Your answer: ${MCQ_LETTERS[chosen]}. ${renderMathInHtml(esc(q.choices[chosen]))}</p>`
+                            : ''
+                        }
+                        <p class="muted-sm" style="color:var(--forest);font-weight:600;">Correct answer: ${MCQ_LETTERS[q.answer]}. ${renderMathInHtml(esc(q.choices[q.answer]))}</p>
+                        ${q.explanation ? `<div class="mcq-explain"><strong>Explanation:</strong> ${renderMathInHtml(esc(q.explanation))}</div>` : ''}
+                      </div>`;
+                    })
+                    .join('')
+                : '<p class="muted-sm">Perfect score — no incorrect answers to review!</p>'
+            }
           </div>`;
 
-        $('#btn-drill-again').addEventListener('click', () => {
-          startDeckDrill(deck, { cram: true });
+        $('#btn-retry-missed')?.addEventListener('click', () => {
+          startTestSession(test, { mode: 'practice', onlyIds: missedIds });
           renderFlashcards();
         });
-        $('#btn-drill-shuffle').addEventListener('click', () => {
-          startDeckDrill(deck, { cram: true, shuffle: true });
+        $('#btn-retake-test')?.addEventListener('click', () => {
+          startTestSession(test, { mode: drillState.mode });
           renderFlashcards();
         });
-        $('#btn-reset-deck').addEventListener('click', () => {
-          state.resetDeckProgress(deck);
-          startDeckDrill(deck);
-          renderFlashcards();
-        });
-        $('#btn-back-decks').addEventListener('click', () => {
+        $('#btn-back-tests')?.addEventListener('click', () => {
+          stopTestTimer();
           activeDeckId = null;
           drillState = null;
           router.navigate('#/flashcards');
         });
+        container.querySelectorAll('[data-rev-filter]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            drillState.reviewFilter = btn.dataset.revFilter;
+            renderFlashcards();
+          });
+        });
         return;
       }
 
-      const card = drillState.queue[drillState.index];
-      const pct = Math.round((drillState.index / Math.max(1, drillState.queue.length)) * 100);
-      const nextDays = state.previewReviewInterval(card.id, 4);
-      const nextLabel = nextDays === 1 ? '1 day' : `${nextDays} days`;
+      // 2. Active Question Stage
+      const q = drillState.questions[drillState.index];
+      const chosen = drillState.answers[q.id];
+      const hasAnswered = chosen !== undefined;
+      const showFeedback = drillState.mode === 'practice' && hasAnswered;
+      const pct = Math.round(((drillState.index + 1) / Math.max(1, drillState.questions.length)) * 100);
+      const answeredCount = Object.keys(drillState.answers).length;
+      const isLast = drillState.index === drillState.questions.length - 1;
 
       container.innerHTML = `
         <div class="flashcard-stage">
@@ -610,84 +718,127 @@ function renderFlashcards() {
             <div class="flashcard-progress-fill" style="width:${pct}%;"></div>
           </div>
           <div class="reader-top">
-            <button class="btn-ghost" type="button" id="btn-back-decks">&larr; Decks</button>
+            <button class="btn-ghost" type="button" id="btn-back-tests">&larr; Tests</button>
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-              <button class="ctrl-btn" type="button" id="btn-undo-card" ${drillState.history.length ? '' : 'disabled'} title="Undo last rating (Z)">Undo</button>
-              <button class="ctrl-btn" type="button" id="btn-shuffle-deck" title="Shuffle remaining cards">Shuffle</button>
-              <span class="muted-xs">${drillState.index + 1} / ${drillState.queue.length}</span>
+              ${
+                drillState.mode === 'exam'
+                  ? `<span class="tag" id="mcq-timer">${formatClock(drillState.secondsLeft)}</span>`
+                  : `<span class="tag tag-forest">Practice</span>`
+              }
+              <button class="ctrl-btn" type="button" id="btn-flag-q">${drillState.flagged.has(q.id) ? 'Flagged ★' : 'Flag'}</button>
+              <button class="ctrl-btn" type="button" id="btn-toggle-nav">Grid (${answeredCount}/${drillState.questions.length})</button>
             </div>
-          </div>
-          <div class="section-kicker">${esc(deck.subjectName)} • ${esc(deck.title)}</div>
-
-          <div class="flashcard-face" id="flashcard-face" role="button" tabindex="0" aria-label="Flip flashcard">
-            <span class="muted-xs" style="margin-bottom:8px;">${drillState.flipped ? 'ANSWER' : 'PROMPT • Tap to flip'}</span>
-            <h2>${renderMathInHtml(esc(drillState.flipped ? card.back : card.front))}</h2>
           </div>
 
           ${
-            drillState.flipped
+            drillState.showNav
               ? `
-            <div class="srs-actions">
-              <button class="srs-btn again" type="button" data-q="0">
-                <strong>Still Learning</strong>
-                <span>Re-queue in session</span>
-              </button>
-              <button class="srs-btn good" type="button" data-q="4">
-                <strong>Got It</strong>
-                <span>Next: ${nextLabel}</span>
-              </button>
+            <div class="mcq-nav-grid">
+              ${drillState.questions
+                .map(
+                  (item, i) => `
+                <button type="button" data-jump-q="${i}"
+                  class="mcq-nav-dot ${i === drillState.index ? 'current' : ''} ${drillState.answers[item.id] !== undefined ? 'answered' : ''} ${drillState.flagged.has(item.id) ? 'flagged' : ''}">
+                  ${i + 1}
+                </button>`
+                )
+                .join('')}
             </div>`
-              : `<button class="btn-outline" type="button" id="btn-flip-card" style="width:100%;min-height:48px;">Show Answer</button>`
+              : ''
           }
-          <div class="flashcard-hint">Space / Enter: Flip • 1: Still Learning • 2: Got It • Z: Undo</div>
+
+          <div class="section-kicker">${esc(test.subjectName)} • ${esc(test.title)} • Question ${drillState.index + 1} of ${drillState.questions.length}</div>
+          ${renderMcqExcerpt(q)}
+          <div class="mcq-prompt">${renderMathInHtml(esc(q.prompt))}</div>
+
+          <div class="mcq-choices">
+            ${q.choices
+              .map((text, idx) => {
+                let cls = '';
+                if (showFeedback) {
+                  if (idx === q.answer) cls = 'correct';
+                  else if (idx === chosen) cls = 'wrong';
+                } else if (idx === chosen) {
+                  cls = 'selected';
+                }
+                return `
+                <button class="mcq-choice ${cls}" type="button" data-choice="${idx}" ${showFeedback ? 'disabled' : ''}>
+                  <span class="mcq-key">${MCQ_LETTERS[idx] || idx + 1}</span>
+                  <span>${renderMathInHtml(esc(text))}</span>
+                </button>`;
+              })
+              .join('')}
+          </div>
+
+          ${showFeedback && q.explanation ? `<div class="mcq-explain"><strong>Explanation:</strong> ${renderMathInHtml(esc(q.explanation))}</div>` : ''}
+
+          <div class="mcq-stage-footer">
+            <button class="btn-ghost" type="button" id="btn-prev-q" ${drillState.index === 0 ? 'disabled' : ''}>&larr; Previous</button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              ${
+                !isLast
+                  ? `<button class="btn-outline" style="margin-top:0;" type="button" id="btn-next-q">Next &rarr;</button>`
+                  : `<button class="btn-outline" style="margin-top:0;" type="button" id="btn-submit-test">Submit Test</button>`
+              }
+            </div>
+          </div>
+
+          <div class="flashcard-hint">1–4 or A–D: Choose • &larr;/&rarr;: Navigate • F: Flag</div>
         </div>`;
 
-      $('#btn-back-decks').addEventListener('click', () => {
+      $('#btn-back-tests').addEventListener('click', () => {
+        stopTestTimer();
         activeDeckId = null;
         drillState = null;
         router.navigate('#/flashcards');
       });
-
-      $('#btn-undo-card')?.addEventListener('click', undoLastRating);
-      $('#btn-shuffle-deck')?.addEventListener('click', () => {
-        const done = drillState.queue.slice(0, drillState.index);
-        const rest = shuffleArray(drillState.queue.slice(drillState.index));
-        drillState.queue = [...done, ...rest];
-        drillState.flipped = false;
+      $('#btn-flag-q').addEventListener('click', () => {
+        if (drillState.flagged.has(q.id)) drillState.flagged.delete(q.id);
+        else drillState.flagged.add(q.id);
         renderFlashcards();
       });
-
-      const flip = () => {
-        drillState.flipped = !drillState.flipped;
+      $('#btn-toggle-nav').addEventListener('click', () => {
+        drillState.showNav = !drillState.showNav;
         renderFlashcards();
-      };
-      const face = $('#flashcard-face');
-      face.addEventListener('click', flip);
-      face.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.code === 'Space') {
-          e.preventDefault();
-          flip();
+      });
+      container.querySelectorAll('[data-jump-q]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          drillState.index = Number(btn.dataset.jumpQ);
+          renderFlashcards();
+        });
+      });
+      container.querySelectorAll('[data-choice]').forEach((btn) => {
+        btn.addEventListener('click', () => selectMcqChoice(Number(btn.dataset.choice)));
+      });
+      $('#btn-prev-q')?.addEventListener('click', () => {
+        if (drillState.index > 0) {
+          drillState.index -= 1;
+          renderFlashcards();
         }
       });
-      $('#btn-flip-card')?.addEventListener('click', flip);
-
-      container.querySelectorAll('[data-q]').forEach((btn) => {
-        btn.addEventListener('click', () => rateCurrentCard(Number(btn.dataset.q)));
+      $('#btn-next-q')?.addEventListener('click', () => {
+        if (drillState.index < drillState.questions.length - 1) {
+          drillState.index += 1;
+          renderFlashcards();
+        }
       });
+      $('#btn-submit-test')?.addEventListener('click', submitTestSession);
       return;
     }
   }
 
-  const filteredDecks = decks.filter(
+  // 3. Test List View
+  stopTestTimer();
+  const filteredTests = tests.filter(
     (d) => flashcardSubject === 'all' || d.subject === flashcardSubject
   );
 
   container.innerHTML = `
     <div class="lead-story">
-      <div class="section-kicker">Spaced Repetition • Grade 11</div>
-      <h1>Active Recall Decks</h1>
+      <div class="section-kicker">Practice &amp; Mock Exams • Grade 11</div>
+      <h1>Active Recall Tests</h1>
       <p class="lead-body">
-        Quick active-recall drills with 2-step self-rating (Still Learning vs. Got It) and local SM-2 mastery tracking.
+        Choose <strong>Practice Mode</strong> for instant feedback and explanations, or <strong>Exam Mode</strong> for timed mock tests.
       </p>
     </div>
 
@@ -704,27 +855,28 @@ function renderFlashcards() {
 
     <div class="article-list">
       ${
-        filteredDecks.length
-          ? filteredDecks
-              .map((d) => {
-                const stats = state.getDeckStats(d);
-                const masteryPct = Math.round((stats.mastered / Math.max(1, stats.total)) * 100);
+        filteredTests.length
+          ? filteredTests
+              .map((t) => {
+                const qCount = normalizeTestQuestions(t).length;
+                const mins = Number(t.minutes) || Math.max(3, Math.ceil(qCount * 1.5));
+                const stats = state.getTestStats(t.id);
+                const bestPct = stats?.bestPct || 0;
                 return `
-                <div class="article-row" data-open-deck="${esc(d.id)}">
+                <div class="article-row" style="cursor:default;">
                   <div>
-                    <h3>${esc(d.title)}</h3>
-                    <p>${esc(d.subjectName)} • ${stats.total} cards • ${stats.mastered} mastered</p>
+                    <h3>${esc(t.title)}</h3>
+                    <p>${esc(t.subjectName)} • ${qCount} questions • ${mins} min exam${stats ? ` • Best: ${bestPct}%` : ''}</p>
                   </div>
-                  <div class="row-meta">
-                    <div class="deck-meter" title="${masteryPct}% mastered">
-                      <div class="deck-meter-fill" style="width:${masteryPct}%;"></div>
-                    </div>
-                    <span class="tag">${stats.due} due</span>
+                  <div class="row-meta" style="flex-wrap:wrap;">
+                    ${stats ? `<div class="deck-meter" title="Best: ${bestPct}%"><div class="deck-meter-fill" style="width:${bestPct}%;"></div></div>` : ''}
+                    <button class="btn-ghost" type="button" data-start-test="${esc(t.id)}" data-mode="practice">Practice</button>
+                    <button class="btn-outline" style="margin-top:0;" type="button" data-start-test="${esc(t.id)}" data-mode="exam">Exam Mode</button>
                   </div>
                 </div>`;
               })
               .join('')
-          : '<p class="muted-sm" style="padding: 16px 0;">No Grade 11 flashcard decks available for this subject.</p>'
+          : '<p class="muted-sm" style="padding: 16px 0;">No Grade 11 tests available for this subject.</p>'
       }
     </div>`;
 
@@ -735,9 +887,12 @@ function renderFlashcards() {
     });
   });
 
-  container.querySelectorAll('[data-open-deck]').forEach((row) => {
-    row.addEventListener('click', () => {
-      router.navigate(`#/practice/${ACTIVE_GRADE}/${row.dataset.openDeck}`);
+  container.querySelectorAll('[data-start-test]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const test = tests.find((t) => t.id === btn.dataset.startTest);
+      if (!test) return;
+      startTestSession(test, { mode: btn.dataset.mode });
+      router.navigate(`#/practice/${ACTIVE_GRADE}/${test.id}`);
     });
   });
 }
@@ -1055,26 +1210,37 @@ async function boot() {
       return;
     }
 
-    // Active recall shortcuts
-    if (activeTab === 'flashcards' && activeDeckId && drillState) {
+    // Active recall MCQ shortcuts
+    if (activeTab === 'flashcards' && activeDeckId && drillState && !drillState.submitted) {
       if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
-      if (e.key.toLowerCase() === 'z' && drillState.history.length > 0) {
-        e.preventDefault();
-        undoLastRating();
-        return;
-      }
-      if (drillState.index < drillState.queue.length) {
-        if (e.code === 'Space' || e.key === 'Enter') {
-          if (e.target.closest('button')) return;
+      const k = e.key.toLowerCase();
+      const map = { '1': 0, '2': 1, '3': 2, '4': 3, a: 0, b: 1, c: 2, d: 3 };
+      if (k in map) {
+        const q = drillState.questions[drillState.index];
+        if (q && map[k] < q.choices.length) {
           e.preventDefault();
-          drillState.flipped = !drillState.flipped;
+          selectMcqChoice(map[k]);
+        }
+      } else if (e.key === 'ArrowRight' || e.key === 'Enter') {
+        if (e.target.closest('button')) return;
+        if (drillState.index < drillState.questions.length - 1) {
+          e.preventDefault();
+          drillState.index += 1;
           renderFlashcards();
-        } else if (drillState.flipped && (e.key === '1' || e.key === 'ArrowLeft')) {
+        }
+      } else if (e.key === 'ArrowLeft') {
+        if (drillState.index > 0) {
           e.preventDefault();
-          rateCurrentCard(0);
-        } else if (drillState.flipped && (e.key === '2' || e.key === 'ArrowRight')) {
+          drillState.index -= 1;
+          renderFlashcards();
+        }
+      } else if (k === 'f') {
+        const q = drillState.questions[drillState.index];
+        if (q) {
           e.preventDefault();
-          rateCurrentCard(4);
+          if (drillState.flagged.has(q.id)) drillState.flagged.delete(q.id);
+          else drillState.flagged.add(q.id);
+          renderFlashcards();
         }
       }
     }

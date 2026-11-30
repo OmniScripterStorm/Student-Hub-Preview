@@ -265,9 +265,9 @@ Use this format for all quizzes, concept checks, and mock exams.
 
 **MCQ Authoring Rules:**
 1. **Unique IDs:** Every question must have a unique `id` (e.g., `<short-slug>-q1`, `q2`, ...), used by `state.saveTestResult()` to track `missedIds` for **Retry Missed**.
-2. **4 Choices (`A–D`):** Always provide **4** choices (`choices` array of length 4; `answer` is the 0-based integer index `0`–`3`).
-3. **Shuffle-Safe Choices:** `app.js` shuffles `choices` by default. **Never** use `"All of the above"`, `"None of the above"`, or `"Both A and B"`.
-4. **Misconception-Driven Distractors:** Each wrong choice should represent a realistic mistake (e.g., flipped ratio, wrong sign, unit mismatch, or swapped definition) and match the correct answer in length and grammatical form.
+2. **Optional `excerpt` & `source` (Passage/Source Analysis):** For reading-comprehension or historical-analysis questions, include `"excerpt"` (2–4 sentences; newlines `\n` preserved) and `"source"` (attribution). Rendered as a blockquote card above `prompt`.
+3. **4 Choices (`A–D`):** Always provide **4** choices (`choices` array of length 4; `answer` is the 0-based integer index `0`–`3`).
+4. **Shuffle-Safe, Anti-Elimination Choices:** `app.js` shuffles `choices` by default. **Never** use `"All of the above"`, `"None of the above"`, or `"Both A and B"`. Keep all 4 choices parallel in length and tone, and make distractors logical and plausible (partial truths, common misconceptions, or inverted causality) so students must evaluate each option.
 5. **Required `explanation`:** Always include a concise 1–3 sentence `explanation` stating *why* the correct answer works (and briefly flagging the common trap).
 6. **Recommended Sizing:**
    - **Topic Practice Quiz:** 10–15 questions (`minutes`: 15–20).
