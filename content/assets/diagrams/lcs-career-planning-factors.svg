@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 310" role="img" aria-labelledby="cp-title cp-desc">
+  <title id="cp-title">Four Factors Shaping a Career Action Plan</title>
+  <desc id="cp-desc">Four boxes surrounding a central Career Action Plan pill: Skills/Interests/Talents, Academic &amp; Skill Requirements, External Influences, and Opportunities &amp; Scholarships.</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf8f4; }
+      .title { font: 700 16px system-ui, -apple-system, sans-serif; fill: #17211c; }
+      .sub { font: 500 12px system-ui, -apple-system, sans-serif; fill: #5c6660; }
+      .hdr { font: 700 12.5px system-ui, -apple-system, sans-serif; text-anchor: middle; }
+      .txt { font: 500 11px system-ui, -apple-system, sans-serif; fill: #17211c; text-anchor: middle; }
+      .core { font: 700 13px system-ui, -apple-system, sans-serif; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="680" height="310" rx="8" />
+  <text class="title" x="24" y="32">Factors Affecting Your Career Action Plan</text>
+  <text class="sub" x="24" y="52">Effective career planning balances internal strengths with external realities and opportunities.</text>
+
+  <!-- Top-Left: Internal -->
+  <rect x="24" y="72" width="240" height="90" rx="8" fill="#e6f0eb" stroke="#123c27" stroke-width="1.8" />
+  <text class="hdr" x="144" y="96" fill="#123c27">1. Skills, Interests &amp; Values</text>
+  <text class="txt" x="144" y="120">What you enjoy, excel at,</text>
+  <text class="txt" x="144" y="138">and care about (RIASEC / Ikigai)</text>
+
+  <!-- Top-Right: Requirements -->
+  <rect x="416" y="72" width="240" height="90" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.8" />
+  <text class="hdr" x="536" y="96" fill="#b45309">2. Academic &amp; Skill Needs</text>
+  <text class="txt" x="536" y="120">SHS strand, college degree,</text>
+  <text class="txt" x="536" y="138">TESDA certs &amp; soft skills</text>
+
+  <!-- Bottom-Left: External Influences -->
+  <rect x="24" y="198" width="240" height="90" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.8" />
+  <text class="hdr" x="144" y="222" fill="#b91c1c">3. External Influences</text>
+  <text class="txt" x="144" y="246">Family expectations, finances,</text>
+  <text class="txt" x="144" y="264">and in-demand job markets</text>
+
+  <!-- Bottom-Right: Opportunities -->
+  <rect x="416" y="198" width="240" height="90" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.8" />
+  <text class="hdr" x="536" y="222" fill="#0f766e">4. Opportunities</text>
+  <text class="txt" x="536" y="246">Scholarships (DOST, CHED),</text>
+  <text class="txt" x="536" y="264">internships &amp; mentorship</text>
+
+  <!-- Center Hub -->
+  <rect x="276" y="150" width="128" height="60" rx="12" fill="#123c27" />
+  <text class="core" x="340" y="176">Career Action</text>
+  <text class="core" x="340" y="195">Plan</text>
+</svg>
