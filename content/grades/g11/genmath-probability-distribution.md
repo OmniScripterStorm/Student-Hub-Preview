@@ -5,6 +5,7 @@ subject: general-math
 subjectName: General Mathematics
 title: Probability Distributions & Random Variables
 type: module
+term: T2
 author: John Joshua Ramos
 tags: module, general-math, statistics, probability-distribution, random-variable, expected-value, normal-distribution, z-score
 formulas:
