@@ -5,7 +5,7 @@ subject: finite-math
 subjectName: Finite Mathematics
 title: Conditional Probability, Independence & Bayes' Rule
 type: module
-quarter: Q2
+term: T2
 author: JV Rejuso and John Joshua Ramos
 tags: module, finite-math, conditional-probability, independent-events, bayes-rule, week-4
 formulas:
