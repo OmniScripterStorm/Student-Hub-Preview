@@ -5,7 +5,7 @@ subject: finite-math
 subjectName: Finite Mathematics
 title: Counting Techniques & Sets
 type: module
-quarter: Q2
+term: T2
 author: JV Rejuso and John Joshua Ramos
 tags: module, finite-math, sets, venn-diagram, counting-principles, week-1
 formulas:
