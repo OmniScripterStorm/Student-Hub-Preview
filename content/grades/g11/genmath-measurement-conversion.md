@@ -5,6 +5,7 @@ subject: general-math
 subjectName: General Mathematics
 title: Measurement, Unit Conversion & 3D Solids
 type: module
+term: T2
 author: JV Rejuso
 tags: module, general-math, measurement, unit-conversion, surface-area, volume, scale, currency, temperature, time
 formulas:
