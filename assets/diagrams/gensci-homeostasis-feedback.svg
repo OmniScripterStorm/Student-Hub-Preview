@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 310" role="img" aria-labelledby="hom-title hom-desc">
+  <title id="hom-title">Thermoregulation Negative Feedback Loop</title>
+  <desc id="hom-desc">Editorial diagram showing how the hypothalamus reverses high or low body temperature back to the 37 degree Celsius set point.</desc>
+  <defs>
+    <style>
+      .paper { fill: #faf8f4; }
+      .kicker { font: 700 10px system-ui, -apple-system, sans-serif; letter-spacing: 0.1em; fill: #5c6660; }
+      .fig-title { font: 700 17px Georgia, 'Times New Roman', serif; fill: #17211c; }
+      .lbl { font: 700 12.5px system-ui, -apple-system, sans-serif; fill: #17211c; }
+      .sub { font: 500 11px system-ui, -apple-system, sans-serif; fill: #5c6660; }
+      .setpoint { font: 700 22px Georgia, 'Times New Roman', serif; fill: #123c27; text-anchor: middle; }
+      .rule { stroke: #d8d1c5; stroke-width: 1; }
+    </style>
+    <marker id="arr-hot" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309" />
+    </marker>
+    <marker id="arr-cold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e" />
+    </marker>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#123c27" />
+    </marker>
+  </defs>
+
+  <rect class="paper" width="680" height="310" rx="6" />
+  <text class="kicker" x="28" y="28">FIG. 1 &#x2022; NEGATIVE FEEDBACK</text>
+  <text class="fig-title" x="28" y="48">Thermoregulation Around the 37&#x00B0;C Set Point</text>
+  <line class="rule" x1="28" y1="60" x2="652" y2="60" />
+
+  <line x1="340" y1="74" x2="340" y2="132" stroke="#d8d1c5" stroke-width="1.2" stroke-dasharray="4 4" />
+
+  <!-- Center Set Point Medallion -->
+  <circle cx="340" cy="176" r="44" fill="#e6f0eb" stroke="#123c27" stroke-width="2.2" />
+  <text class="setpoint" x="340" y="175">37&#x00B0;C</text>
+  <text class="sub" x="340" y="193" text-anchor="middle" style="fill:#123c27;font-weight:700;">SET POINT</text>
+  <text class="sub" x="340" y="236" text-anchor="middle">Hypothalamus</text>
+  <text class="sub" x="340" y="250" text-anchor="middle">(Control Center)</text>
+
+  <!-- LEFT LOOP: Too Hot (> 37°C) -->
+  <path d="M 296 158 C 248 106 106 106 106 162" fill="none" stroke="#b45309" stroke-width="2" marker-end="url(#arr-hot)" />
+  <path d="M 106 206 C 106 250 248 250 296 194" fill="none" stroke="#123c27" stroke-width="2" marker-end="url(#arr-ink)" />
+
+  <text class="lbl" x="190" y="102" text-anchor="middle" style="fill:#b45309;">Too Hot (&gt; 37&#x00B0;C)</text>
+  <text class="lbl" x="106" y="180" text-anchor="middle">Effectors</text>
+  <text class="sub" x="106" y="196" text-anchor="middle">Sweat glands &#x2022; Vasodilation</text>
+  <text class="sub" x="196" y="254" text-anchor="middle" style="fill:#123c27;font-weight:700;">Heat lost &#x2192; Temp drops</text>
+
+  <!-- RIGHT LOOP: Too Cold (< 37°C) -->
+  <path d="M 384 158 C 432 106 574 106 574 162" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#arr-cold)" />
+  <path d="M 574 206 C 574 250 432 250 384 194" fill="none" stroke="#123c27" stroke-width="2" marker-end="url(#arr-ink)" />
+
+  <text class="lbl" x="490" y="102" text-anchor="middle" style="fill:#0f766e;">Too Cold (&lt; 37&#x00B0;C)</text>
+  <text class="lbl" x="574" y="180" text-anchor="middle">Effectors</text>
+  <text class="sub" x="574" y="196" text-anchor="middle">Shivering &#x2022; Vasoconstriction</text>
+  <text class="sub" x="484" y="254" text-anchor="middle" style="fill:#123c27;font-weight:700;">Heat kept &#x2192; Temp rises</text>
+
+  <text class="sub" x="340" y="294" text-anchor="middle">Negative feedback opposes any deviation and stops automatically once 37&#x00B0;C is restored.</text>
+</svg>

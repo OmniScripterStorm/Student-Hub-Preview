@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 270" role="img" aria-labelledby="skew-title skew-desc">
+  <title id="skew-title">Distribution Skewness: Mean, Median, and Mode</title>
+  <desc id="skew-desc">Three distribution curves showing Left-Skewed (Mean less than Median less than Mode), Symmetrical (Mean equals Median equals Mode), and Right-Skewed (Mode less than Median less than Mean).</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf8f4; }
+      .panel { fill: #ffffff; stroke: #e4dfd5; stroke-width: 1.5; }
+      .title { font: 700 16px system-ui, -apple-system, sans-serif; fill: #17211c; }
+      .sub { font: 500 12px system-ui, -apple-system, sans-serif; fill: #5c6660; }
+      .hdr { font: 700 13px system-ui, -apple-system, sans-serif; fill: #17211c; text-anchor: middle; }
+      .rel { font: 700 11.5px system-ui, -apple-system, sans-serif; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="680" height="270" rx="8" />
+  <text class="title" x="24" y="32">Distribution Skewness: Mean vs. Median vs. Mode</text>
+  <text class="sub" x="24" y="52">Outliers pull the Mean toward the long tail; the Median stays resistant near the center.</text>
+
+  <!-- Panel 1: Left-Skewed -->
+  <rect class="panel" x="24" y="68" width="200" height="180" rx="8" />
+  <text class="hdr" x="124" y="92">Negatively Skewed</text>
+  <line x1="40" y1="192" x2="208" y2="192" stroke="#17211c" stroke-width="1.5" />
+  <path d="M 42 192 C 85 190, 130 110, 162 110 C 184 110, 196 160, 206 192" fill="#fee2e2" stroke="#b91c1c" stroke-width="2.5" />
+  <text class="rel" x="124" y="222" fill="#b91c1c">Mean &lt; Median &lt; Mode</text>
+
+  <!-- Panel 2: Symmetrical -->
+  <rect class="panel" x="240" y="68" width="200" height="180" rx="8" />
+  <text class="hdr" x="340" y="92">Symmetrical (Normal)</text>
+  <line x1="256" y1="192" x2="424" y2="192" stroke="#17211c" stroke-width="1.5" />
+  <path d="M 258 192 C 292 190, 312 110, 340 110 C 368 110, 388 190, 422 192" fill="#e6f0eb" stroke="#123c27" stroke-width="2.5" />
+  <text class="rel" x="340" y="222" fill="#123c27">Mean &#x2248; Median &#x2248; Mode</text>
+
+  <!-- Panel 3: Right-Skewed -->
+  <rect class="panel" x="456" y="68" width="200" height="180" rx="8" />
+  <text class="hdr" x="556" y="92">Positively Skewed</text>
+  <line x1="472" y1="192" x2="640" y2="192" stroke="#17211c" stroke-width="1.5" />
+  <path d="M 474 192 C 484 160, 496 110, 518 110 C 550 110, 595 190, 638 192" fill="#fef3c7" stroke="#b45309" stroke-width="2.5" />
+  <text class="rel" x="556" y="222" fill="#b45309">Mode &lt; Median &lt; Mean</text>
+</svg>

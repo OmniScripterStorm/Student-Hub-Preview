@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 310" role="img" aria-labelledby="ac-title ac-desc">
+  <title id="ac-title">Academic vs. Technical Communication Venn Diagram</title>
+  <desc id="ac-desc">Two overlapping circles showing Academic Communication on the left, Technical Communication on the right, and their Shared Core in the center intersection.</desc>
+  <defs>
+    <pattern id="hatch-venn" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#17211c" stroke-width="1" opacity="0.14" />
+    </pattern>
+    <clipPath id="clip-left">
+      <circle cx="272" cy="192" r="108" />
+    </clipPath>
+    <style>
+      .paper { fill: #faf8f4; }
+      .kicker { font: 700 10px system-ui, -apple-system, sans-serif; letter-spacing: 0.1em; fill: #5c6660; }
+      .fig-title { font: 700 17px Georgia, 'Times New Roman', serif; fill: #17211c; }
+      .col-hdr { font: 700 11.5px system-ui, -apple-system, sans-serif; letter-spacing: 0.05em; text-anchor: middle; }
+      .item { font: 500 11px system-ui, -apple-system, sans-serif; fill: #17211c; text-anchor: middle; }
+      .core { font: 700 10.5px system-ui, -apple-system, sans-serif; fill: #17211c; text-anchor: middle; }
+      .rule { stroke: #d8d1c5; stroke-width: 1; }
+    </style>
+  </defs>
+
+  <rect class="paper" width="680" height="310" rx="6" />
+  <text class="kicker" x="28" y="28">FIG. 1 &#x2022; EFFECTIVE COMMUNICATION</text>
+  <text class="fig-title" x="28" y="48">Shared Core of Academic &amp; Technical Writing</text>
+  <line class="rule" x1="28" y1="60" x2="652" y2="60" />
+
+  <!-- Circle headers cleanly above the circles -->
+  <text class="col-hdr" x="224" y="78" style="fill:#123c27;">ACADEMIC</text>
+  <text class="col-hdr" x="340" y="78" style="fill:#17211c;">SHARED CORE</text>
+  <text class="col-hdr" x="456" y="78" style="fill:#b45309;">TECHNICAL</text>
+
+  <!-- Subtle hatched intersection lens (x: 300..380) -->
+  <circle cx="408" cy="192" r="108" fill="url(#hatch-venn)" clip-path="url(#clip-left)" />
+
+  <!-- Two Venn circles (r=108, cx=272 & 408 -> 96px overlap) -->
+  <circle cx="272" cy="192" r="108" fill="#123c27" fill-opacity="0.05" stroke="#123c27" stroke-width="2" />
+  <circle cx="408" cy="192" r="108" fill="#b45309" fill-opacity="0.05" stroke="#b45309" stroke-width="2" />
+
+  <!-- Left: Academic only (center x=226) -->
+  <text class="item" x="226" y="160">Build knowledge</text>
+  <text class="item" x="226" y="182">Research focus</text>
+  <text class="item" x="226" y="204">Explain &amp; analyze</text>
+  <text class="item" x="226" y="226">IMRaD &amp; cited</text>
+
+  <!-- Center: Shared Core (center x=340, widest at cy=192) -->
+  <text class="core" x="340" y="156">Formal</text>
+  <text class="core" x="340" y="176">Audience-fit</text>
+  <text class="core" x="340" y="196">Evidence-based</text>
+  <text class="core" x="340" y="216">Organized</text>
+
+  <!-- Right: Technical only (center x=454) -->
+  <text class="item" x="454" y="160">Solve &amp; guide</text>
+  <text class="item" x="454" y="182">Task-focused</text>
+  <text class="item" x="454" y="204">Direct &amp; concise</text>
+  <text class="item" x="454" y="226">Manuals &amp; SOPs</text>
+</svg>

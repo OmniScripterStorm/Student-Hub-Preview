@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" role="img" aria-labelledby="stew-title stew-desc">
+  <title id="stew-title">Three Pillars of Workplace Resource Stewardship</title>
+  <desc id="stew-desc">Three connected pillars: 1. Prioritization (What and Why), 2. Allocation (Where and How Much), and 3. Optimization (How to Do It Better).</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf8f4; }
+      .title { font: 700 16px system-ui, -apple-system, sans-serif; fill: #17211c; }
+      .sub { font: 500 12px system-ui, -apple-system, sans-serif; fill: #5c6660; }
+      .hdr { font: 700 13.5px system-ui, -apple-system, sans-serif; text-anchor: middle; }
+      .tag { font: 700 11.5px system-ui, -apple-system, sans-serif; fill: #17211c; text-anchor: middle; }
+      .txt { font: 500 11.5px system-ui, -apple-system, sans-serif; fill: #5c6660; text-anchor: middle; }
+      .arr { stroke: #17211c; stroke-width: 2; fill: none; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="680" height="300" rx="8" />
+  <text class="title" x="24" y="32">Three Pillars of Workplace Resource Stewardship</text>
+  <text class="sub" x="24" y="52">Responsible management of Human, Financial, Technological, and Physical resources.</text>
+
+  <!-- Pillar 1 -->
+  <rect x="24" y="72" width="196" height="206" rx="8" fill="#e6f0eb" stroke="#123c27" stroke-width="1.8" />
+  <text class="hdr" x="122" y="100" fill="#123c27">1. Prioritization</text>
+  <text class="tag" x="122" y="122">("What and Why")</text>
+  <text class="txt" x="122" y="156">Rank needs &amp; projects</text>
+  <text class="txt" x="122" y="174">by urgency, impact, and</text>
+  <text class="txt" x="122" y="192">strategic alignment.</text>
+  <text class="tag" x="122" y="242" fill="#123c27">Sets strategic direction</text>
+
+  <line class="arr" x1="220" y1="175" x2="240" y2="175" />
+
+  <!-- Pillar 2 -->
+  <rect x="242" y="72" width="196" height="206" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.8" />
+  <text class="hdr" x="340" y="100" fill="#b45309">2. Allocation</text>
+  <text class="tag" x="340" y="122">("Where and How Much")</text>
+  <text class="txt" x="340" y="156">Distribute capital, time,</text>
+  <text class="txt" x="340" y="174">talent, and materials</text>
+  <text class="txt" x="340" y="192">to top priorities.</text>
+  <text class="tag" x="340" y="242" fill="#b45309">Deploys assets wisely</text>
+
+  <line class="arr" x1="438" y1="175" x2="458" y2="175" />
+
+  <!-- Pillar 3 -->
+  <rect x="460" y="72" width="196" height="206" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.8" />
+  <text class="hdr" x="558" y="100" fill="#0f766e">3. Optimization</text>
+  <text class="tag" x="558" y="122">("How to Do It Better")</text>
+  <text class="txt" x="558" y="156">Continuously refine</text>
+  <text class="txt" x="558" y="174">workflows to cut waste</text>
+  <text class="txt" x="558" y="192">and boost output.</text>
+  <text class="tag" x="558" y="242" fill="#0f766e">Sustains long-term value</text>
+</svg>

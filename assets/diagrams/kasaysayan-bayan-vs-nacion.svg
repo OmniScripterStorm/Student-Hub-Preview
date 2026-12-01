@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 310" role="img" aria-labelledby="bn-title bn-desc">
+  <title id="bn-title">Proyektong Inang Bayan vs. Proyektong Nacion</title>
+  <desc id="bn-desc">Editorial diagram contrasting the communal radiating structure of Inang Bayan with the top-down hierarchical state of Nacion.</desc>
+  <defs>
+    <style>
+      .paper { fill: #faf8f4; }
+      .kicker { font: 700 10px system-ui, -apple-system, sans-serif; letter-spacing: 0.1em; fill: #5c6660; }
+      .fig-title { font: 700 17px Georgia, 'Times New Roman', serif; fill: #17211c; }
+      .sec-label { font: 700 11.5px system-ui, -apple-system, sans-serif; letter-spacing: 0.05em; }
+      .lbl { font: 700 11.5px system-ui, -apple-system, sans-serif; fill: #17211c; text-anchor: middle; }
+      .sub { font: 500 10.5px system-ui, -apple-system, sans-serif; fill: #5c6660; text-anchor: middle; }
+      .rule { stroke: #d8d1c5; stroke-width: 1; }
+    </style>
+  </defs>
+
+  <rect class="paper" width="680" height="310" rx="6" />
+  <text class="kicker" x="28" y="28">FIG. 2 &#x2022; SALAZAR: DALAWANG PROYEKTO NG KALAYAAN</text>
+  <text class="fig-title" x="28" y="48">Inang Bayan vs. Proyektong Naci&#x00F3;n</text>
+  <line class="rule" x1="28" y1="60" x2="652" y2="60" />
+  <line class="rule" x1="340" y1="74" x2="340" y2="288" />
+
+  <!-- LEFT: Inang Bayan (Communal Concentric Rings) -->
+  <text class="sec-label" x="174" y="84" text-anchor="middle" style="fill:#123c27;">1. INANG BAYAN (BONIFACIO)</text>
+
+  <circle cx="174" cy="186" r="62" fill="none" stroke="#123c27" stroke-width="1.4" stroke-dasharray="4 3" />
+  <circle cx="174" cy="186" r="42" fill="#e6f0eb" stroke="#123c27" stroke-width="2" />
+  <text class="lbl" x="174" y="183" style="fill:#123c27;">Kaginhawahan</text>
+  <text class="sub" x="174" y="198">at Damayan</text>
+
+  <!-- 3 radiating nodes placed cleanly outside the outer ring -->
+  <circle cx="174" cy="124" r="3" fill="#123c27" />
+  <text class="lbl" x="174" y="114">Masa &amp; Manggagawa</text>
+
+  <circle cx="120" cy="217" r="3" fill="#123c27" />
+  <text class="sub" x="74" y="232">Wika ng Pasyon</text>
+
+  <circle cx="228" cy="217" r="3" fill="#123c27" />
+  <text class="sub" x="272" y="232">Mula sa Ibaba</text>
+
+  <text class="sub" x="174" y="276" style="fill:#123c27;font-weight:700;">Layon: Panlipunang pagkakapantay</text>
+
+  <!-- RIGHT: Proyecto Nacion (Wide Top-Down State Pyramid) -->
+  <text class="sec-label" x="506" y="84" text-anchor="middle" style="fill:#b45309;">2. NACI&#x00D3;N (ELITE / MALOLOS)</text>
+
+  <polygon points="506,106 446,162 566,162" fill="#fef3c7" stroke="#b45309" stroke-width="2" />
+  <text class="lbl" x="506" y="152" style="fill:#b45309;">Ilustrado</text>
+
+  <polygon points="442,166 570,166 602,206 410,206" fill="#faf8f4" stroke="#17211c" stroke-width="1.6" />
+  <text class="lbl" x="506" y="190">Kongreso &amp; Batas</text>
+
+  <polygon points="406,210 606,210 638,248 374,248" fill="#ebe5d8" stroke="#17211c" stroke-width="1.6" />
+  <text class="sub" x="506" y="233">Masa (tagasunod ng estado)</text>
+
+  <text class="sub" x="506" y="276" style="fill:#b45309;font-weight:700;">Layon: Estadong kinikilala ng Europa</text>
+</svg>

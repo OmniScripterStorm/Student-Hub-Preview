@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 310" role="img" aria-labelledby="bal-title bal-desc">
+  <title id="bal-title">Coefficients vs. Subscripts and Conservation of Atoms</title>
+  <desc id="bal-desc">Editorial chemistry illustration showing coefficient vs. subscript callouts on 2 H2O and molecular atom conservation for 2 H2 + O2 -> 2 H2O.</desc>
+  <defs>
+    <pattern id="hatch" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#123c27" stroke-width="1" opacity="0.22" />
+    </pattern>
+    <style>
+      .paper { fill: #faf8f4; }
+      .kicker { font: 700 10px system-ui, -apple-system, sans-serif; letter-spacing: 0.1em; fill: #5c6660; }
+      .fig-title { font: 700 17px Georgia, 'Times New Roman', serif; fill: #17211c; }
+      .sec-label { font: 700 11px system-ui, -apple-system, sans-serif; letter-spacing: 0.06em; fill: #5c6660; }
+      .formula { font: 700 38px Georgia, 'Times New Roman', serif; fill: #17211c; }
+      .callout-title { font: 700 12px system-ui, -apple-system, sans-serif; fill: #17211c; }
+      .callout-sub { font: 500 11px system-ui, -apple-system, sans-serif; fill: #5c6660; }
+      .atom-label { font: 700 10px system-ui, -apple-system, sans-serif; fill: #17211c; text-anchor: middle; }
+      .tally { font: 600 12px system-ui, -apple-system, sans-serif; fill: #17211c; text-anchor: middle; }
+      .rule { stroke: #d8d1c5; stroke-width: 1; }
+      .leader { stroke: #5c6660; stroke-width: 1.1; fill: none; }
+    </style>
+  </defs>
+
+  <!-- Open editorial paper -->
+  <rect class="paper" width="680" height="310" rx="6" />
+
+  <!-- Editorial Figure Header -->
+  <text class="kicker" x="28" y="28">FIG. 1 &#x2022; LAW OF CONSERVATION OF MASS</text>
+  <text class="fig-title" x="28" y="48">Change Coefficients, Never Subscripts</text>
+  <line class="rule" x1="28" y1="60" x2="652" y2="60" />
+
+  <!-- Vertical editorial divider -->
+  <line class="rule" x1="308" y1="74" x2="308" y2="284" />
+
+  <!-- LEFT: Anatomy of 2 H2O with leader lines & dot anchors -->
+  <text class="sec-label" x="28" y="88">ANATOMY OF A FORMULA</text>
+
+  <!-- Large typographic 2 H2O -->
+  <text class="formula" x="150" y="182">
+    <tspan fill="#123c27">2</tspan><tspan fill="#17211c"> H</tspan><tspan dy="8" font-size="24" fill="#b91c1c">2</tspan><tspan dy="-8" fill="#17211c">O</tspan>
+  </text>
+
+  <!-- Leader 1: Coefficient 2 (top-left, routed right & down without crossing text) -->
+  <circle cx="160" cy="148" r="2.5" fill="#123c27" />
+  <polyline class="leader" points="160,148 160,108 134,108" style="stroke:#123c27;" />
+  <text class="callout-title" x="36" y="112" style="fill:#123c27;">Coefficient (2)</text>
+  <text class="callout-sub" x="36" y="129">2 molecules (4 H, 2 O)</text>
+  <text class="callout-sub" x="36" y="144" style="fill:#123c27;font-weight:700;">Adjust to balance</text>
+
+  <!-- Leader 2: Subscript 2 (bottom-right) -->
+  <circle cx="233" cy="196" r="2.5" fill="#b91c1c" />
+  <polyline class="leader" points="233,196 233,232 142,232" style="stroke:#b91c1c;" />
+  <text class="callout-title" x="36" y="236" style="fill:#b91c1c;">Subscript (2)</text>
+  <text class="callout-sub" x="36" y="252">Fixed ratio in water</text>
+  <text class="callout-sub" x="36" y="266" style="fill:#b91c1c;font-weight:700;">Never alter</text>
+
+  <!-- RIGHT: Molecular Conservation 2 H2 + O2 -> 2 H2O -->
+  <text class="sec-label" x="332" y="88">CONSERVATION OF ATOMS</text>
+
+  <!-- Reactant Molecules: 2 H2 + O2 -->
+  <!-- H2 #1 -->
+  <circle cx="352" cy="134" r="9" fill="#faf8f4" stroke="#17211c" stroke-width="1.8" />
+  <circle cx="370" cy="134" r="9" fill="#faf8f4" stroke="#17211c" stroke-width="1.8" />
+  <text class="atom-label" x="352" y="137">H</text>
+  <text class="atom-label" x="370" y="137">H</text>
+  <!-- H2 #2 -->
+  <circle cx="352" cy="162" r="9" fill="#faf8f4" stroke="#17211c" stroke-width="1.8" />
+  <circle cx="370" cy="162" r="9" fill="#faf8f4" stroke="#17211c" stroke-width="1.8" />
+  <text class="atom-label" x="352" y="165">H</text>
+  <text class="atom-label" x="370" y="165">H</text>
+
+  <text class="callout-title" x="394" y="152">+</text>
+
+  <!-- O2 molecule (hatched green accent) -->
+  <circle cx="424" cy="148" r="12" fill="url(#hatch)" stroke="#123c27" stroke-width="2" />
+  <circle cx="448" cy="148" r="12" fill="url(#hatch)" stroke="#123c27" stroke-width="2" />
+  <text class="atom-label" x="424" y="152">O</text>
+  <text class="atom-label" x="448" y="152">O</text>
+
+  <!-- Reaction Arrow -->
+  <line x1="474" y1="148" x2="508" y2="148" stroke="#17211c" stroke-width="2" />
+  <polyline points="502,143 510,148 502,153" fill="none" stroke="#17211c" stroke-width="2" />
+
+  <!-- Product Molecules: 2 H2O (bent geometry, opaque paper under hatch) -->
+  <!-- H2O #1 -->
+  <line x1="538" y1="132" x2="554" y2="124" stroke="#17211c" stroke-width="1.8" />
+  <line x1="554" y1="124" x2="570" y2="132" stroke="#17211c" stroke-width="1.8" />
+  <circle cx="554" cy="124" r="12" fill="#faf8f4" />
+  <circle cx="554" cy="124" r="12" fill="url(#hatch)" stroke="#123c27" stroke-width="2" />
+  <circle cx="536" cy="134" r="8.5" fill="#faf8f4" stroke="#17211c" stroke-width="1.8" />
+  <circle cx="572" cy="134" r="8.5" fill="#faf8f4" stroke="#17211c" stroke-width="1.8" />
+  <text class="atom-label" x="554" y="128">O</text>
+  <text class="atom-label" x="536" y="137">H</text>
+  <text class="atom-label" x="572" y="137">H</text>
+
+  <!-- H2O #2 -->
+  <line x1="600" y1="168" x2="616" y2="160" stroke="#17211c" stroke-width="1.8" />
+  <line x1="616" y1="160" x2="632" y2="168" stroke="#17211c" stroke-width="1.8" />
+  <circle cx="616" cy="160" r="12" fill="#faf8f4" />
+  <circle cx="616" cy="160" r="12" fill="url(#hatch)" stroke="#123c27" stroke-width="2" />
+  <circle cx="598" cy="170" r="8.5" fill="#faf8f4" stroke="#17211c" stroke-width="1.8" />
+  <circle cx="634" cy="170" r="8.5" fill="#faf8f4" stroke="#17211c" stroke-width="1.8" />
+  <text class="atom-label" x="616" y="164">O</text>
+  <text class="atom-label" x="598" y="173">H</text>
+  <text class="atom-label" x="634" y="173">H</text>
+
+  <!-- Balance Beam / Fulcrum Summary -->
+  <line x1="344" y1="216" x2="638" y2="216" stroke="#17211c" stroke-width="2.2" />
+  <polygon points="491,218 481,234 501,234" fill="#17211c" />
+  <line class="rule" x1="450" y1="234" x2="532" y2="234" />
+
+  <text class="tally" x="404" y="206">2 H&#x2082; + O&#x2082;</text>
+  <text class="tally" x="580" y="206">2 H&#x2082;O</text>
+
+  <text class="callout-sub" x="404" y="256" text-anchor="middle">4 H atoms &#x2022; 2 O atoms</text>
+  <text class="callout-sub" x="580" y="256" text-anchor="middle">4 H atoms &#x2022; 2 O atoms</text>
+  <text class="callout-title" x="491" y="280" text-anchor="middle" style="fill:#123c27;">Balanced: Equal atoms on both sides</text>
+</svg>

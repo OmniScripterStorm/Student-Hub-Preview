@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" role="img" aria-labelledby="pasteur-title pasteur-desc">
+  <title id="pasteur-title">Louis Pasteur's Swan-Neck Flask Experiment</title>
+  <desc id="pasteur-desc">Three-step diagram of Pasteur's Swan-Neck Flask experiment: Step 1 boiled broth stays sterile with microbes trapped in the S-curve; Step 2 tilting broth into the curve or breaking the neck exposes it to microbes; Step 3 microbial growth appears.</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf8f4; }
+      .card { fill: #ffffff; stroke: #e4dfd5; stroke-width: 1.5; }
+      .title { font: 700 16px system-ui, -apple-system, sans-serif; fill: #17211c; }
+      .sub { font: 500 12px system-ui, -apple-system, sans-serif; fill: #5c6660; }
+      .hdr { font: 700 13px system-ui, -apple-system, sans-serif; text-anchor: middle; }
+      .cap { font: 500 11.5px system-ui, -apple-system, sans-serif; fill: #17211c; text-anchor: middle; }
+      .glass { fill: none; stroke: #17211c; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="680" height="320" rx="8" />
+  <text class="title" x="24" y="32">Pasteur's Swan-Neck Flask Experiment (Disproving Spontaneous Generation)</text>
+  <text class="sub" x="24" y="52">Air can enter freely, but dust-borne microbes get trapped in the curved neck unless the neck is broken or tilted.</text>
+
+  <!-- Step 1: Boiled & Sterile -->
+  <rect class="card" x="24" y="68" width="200" height="232" rx="8" />
+  <text class="hdr" x="124" y="92" fill="#123c27">1. Boiled &amp; Left Upright</text>
+  <!-- Broth -->
+  <path d="M 76 184 A 34 34 0 1 0 144 184 Z" fill="#fef3c7" />
+  <!-- Flask + S-neck -->
+  <path class="glass" d="M 102 152 A 34 34 0 1 0 118 152 L 118 134 C 118 118, 146 118, 146 134 C 146 146, 174 146, 174 128" />
+  <path class="glass" d="M 102 152 L 102 132 C 102 108, 158 108, 158 132 C 158 138, 166 138, 166 128" />
+  <!-- Trapped microbes in curve -->
+  <circle cx="152" cy="140" r="2.5" fill="#b91c1c" />
+  <circle cx="158" cy="141" r="2" fill="#b91c1c" />
+  <text class="cap" x="124" y="246">Microbes trapped in curve.</text>
+  <text class="cap" x="124" y="264" fill="#123c27">Broth stays clear (sterile).</text>
+
+  <!-- Step 2: Neck Broken -->
+  <rect class="card" x="240" y="68" width="200" height="232" rx="8" />
+  <text class="hdr" x="340" y="92" fill="#b45309">2. Neck Broken / Tilted</text>
+  <!-- Broth -->
+  <path d="M 306 184 A 34 34 0 1 0 374 184 Z" fill="#fef3c7" />
+  <!-- Broken open flask -->
+  <path class="glass" d="M 332 152 A 34 34 0 1 0 348 152 L 348 132" />
+  <line class="glass" x1="332" y1="152" x2="332" y2="132" />
+  <!-- Microbes falling in -->
+  <circle cx="340" cy="118" r="2.5" fill="#b91c1c" />
+  <circle cx="337" cy="134" r="2.5" fill="#b91c1c" />
+  <circle cx="343" cy="148" r="2.5" fill="#b91c1c" />
+  <text class="cap" x="340" y="246">Airborne microbes fall</text>
+  <text class="cap" x="340" y="264">directly into the broth.</text>
+
+  <!-- Step 3: Microbial Growth -->
+  <rect class="card" x="456" y="68" width="200" height="232" rx="8" />
+  <text class="hdr" x="556" y="92" fill="#b91c1c">3. Microbial Growth</text>
+  <!-- Cloudy broth -->
+  <path d="M 522 184 A 34 34 0 1 0 590 184 Z" fill="#fee2e2" />
+  <path class="glass" d="M 548 152 A 34 34 0 1 0 564 152 L 564 132" />
+  <line class="glass" x1="548" y1="152" x2="548" y2="132" />
+  <!-- Colonies inside broth -->
+  <circle cx="542" cy="192" r="3" fill="#b91c1c" />
+  <circle cx="556" cy="202" r="3.5" fill="#b91c1c" />
+  <circle cx="568" cy="189" r="2.8" fill="#b91c1c" />
+  <circle cx="550" cy="184" r="2.5" fill="#b91c1c" />
+  <text class="cap" x="556" y="246">Broth turns cloudy.</text>
+  <text class="cap" x="556" y="264" fill="#b91c1c">Life comes from microbes!</text>
+</svg>

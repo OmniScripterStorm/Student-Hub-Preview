@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 310" role="img" aria-labelledby="pos-title pos-desc">
+  <title id="pos-title">Positive Feedback Amplification Loops</title>
+  <desc id="pos-desc">Two self-amplifying positive feedback cycles: childbirth oxytocin contractions on the left and the blood clotting cascade on the right, each ending at a stopping event.</desc>
+  <defs>
+    <style>
+      .paper { fill: #faf8f4; }
+      .kicker { font: 700 10px system-ui, -apple-system, sans-serif; letter-spacing: 0.1em; fill: #5c6660; }
+      .fig-title { font: 700 17px Georgia, 'Times New Roman', serif; fill: #17211c; }
+      .sec-label { font: 700 11px system-ui, -apple-system, sans-serif; letter-spacing: 0.06em; fill: #5c6660; }
+      .lbl { font: 700 12px system-ui, -apple-system, sans-serif; fill: #17211c; text-anchor: middle; }
+      .sub { font: 500 10.5px system-ui, -apple-system, sans-serif; fill: #5c6660; text-anchor: middle; }
+      .stop { font: 700 11px system-ui, -apple-system, sans-serif; fill: #b91c1c; text-anchor: middle; }
+      .rule { stroke: #d8d1c5; stroke-width: 1; }
+    </style>
+    <marker id="arr-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309" />
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c" />
+    </marker>
+  </defs>
+
+  <rect class="paper" width="680" height="310" rx="6" />
+  <text class="kicker" x="28" y="28">FIG. 2 &#x2022; POSITIVE FEEDBACK</text>
+  <text class="fig-title" x="28" y="48">Self-Amplifying Loops Until Completion</text>
+  <line class="rule" x1="28" y1="60" x2="652" y2="60" />
+  <line class="rule" x1="340" y1="74" x2="340" y2="288" />
+
+  <!-- LEFT: Childbirth Oxytocin Loop -->
+  <text class="sec-label" x="174" y="88" text-anchor="middle">1. CHILDBIRTH (OXYTOCIN)</text>
+
+  <!-- Circular amplification arcs around (174, 174), r=56 -->
+  <path d="M 174 118 A 56 56 0 0 1 228 164" fill="none" stroke="#b45309" stroke-width="2" marker-end="url(#arr-gold)" />
+  <path d="M 224 192 A 56 56 0 0 1 182 230" fill="none" stroke="#b45309" stroke-width="2.4" marker-end="url(#arr-gold)" />
+  <path d="M 164 230 A 56 56 0 0 1 118 184" fill="none" stroke="#b45309" stroke-width="2.8" marker-end="url(#arr-gold)" />
+  <path d="M 120 162 A 56 56 0 0 1 164 118" fill="none" stroke="#b45309" stroke-width="3.2" marker-end="url(#arr-gold)" />
+
+  <text class="lbl" x="174" y="168">Amplifies</text>
+  <text class="sub" x="174" y="183">each cycle</text>
+
+  <text class="lbl" x="174" y="108">Cervix Stretch</text>
+  <text class="lbl" x="266" y="178">Brain Signal</text>
+  <text class="lbl" x="174" y="250">Oxytocin Release</text>
+  <text class="lbl" x="76" y="178">Stronger</text>
+  <text class="sub" x="76" y="192">Contractions</text>
+
+  <circle cx="174" cy="264" r="2.5" fill="#b91c1c" />
+  <text class="stop" x="174" y="282">STOPS AT: Delivery of Baby</text>
+
+  <!-- RIGHT: Blood Clotting Cascade -->
+  <text class="sec-label" x="506" y="88" text-anchor="middle">2. BLOOD CLOTTING CASCADE</text>
+
+  <path d="M 506 118 A 56 56 0 0 1 560 164" fill="none" stroke="#b91c1c" stroke-width="2" marker-end="url(#arr-red)" />
+  <path d="M 556 192 A 56 56 0 0 1 514 230" fill="none" stroke="#b91c1c" stroke-width="2.4" marker-end="url(#arr-red)" />
+  <path d="M 496 230 A 56 56 0 0 1 450 184" fill="none" stroke="#b91c1c" stroke-width="2.8" marker-end="url(#arr-red)" />
+  <path d="M 452 162 A 56 56 0 0 1 496 118" fill="none" stroke="#b91c1c" stroke-width="3.2" marker-end="url(#arr-red)" />
+
+  <text class="lbl" x="506" y="168">Cascades</text>
+  <text class="sub" x="506" y="183">faster</text>
+
+  <text class="lbl" x="506" y="108">Vessel Tear</text>
+  <text class="lbl" x="602" y="178">Platelets Stick</text>
+  <text class="lbl" x="506" y="250">Chemical Signals</text>
+  <text class="lbl" x="404" y="178">More Platelets</text>
+  <text class="sub" x="404" y="192">+ Fibrin Mesh</text>
+
+  <circle cx="506" cy="264" r="2.5" fill="#b91c1c" />
+  <text class="stop" x="506" y="282">STOPS AT: Wound Sealed</text>
+</svg>

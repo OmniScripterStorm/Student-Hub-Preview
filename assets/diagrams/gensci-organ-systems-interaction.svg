@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" role="img" aria-labelledby="org-title org-desc">
+  <title id="org-title">Organ System Interactions: Plants, Torn ACL, and Asthma</title>
+  <desc id="org-desc">Three panels showing Plant Transport (Roots/Xylem and Leaves/Phloem), Torn ACL (Skeletal ligament injury affecting Muscular stability), and Asthma Attack (Respiratory airway narrowing straining Circulatory oxygen delivery).</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf8f4; }
+      .card { fill: #ffffff; stroke: #e4dfd5; stroke-width: 1.5; }
+      .title { font: 700 16px system-ui, -apple-system, sans-serif; fill: #17211c; }
+      .sub { font: 500 12px system-ui, -apple-system, sans-serif; fill: #5c6660; }
+      .hdr { font: 700 13px system-ui, -apple-system, sans-serif; text-anchor: middle; }
+      .box-t { font: 700 11.5px system-ui, -apple-system, sans-serif; fill: #17211c; text-anchor: middle; }
+      .note { font: 500 11px system-ui, -apple-system, sans-serif; fill: #5c6660; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="680" height="300" rx="8" />
+  <text class="title" x="24" y="32">How Organ Systems Work Together (And Affect Each Other)</text>
+  <text class="sub" x="24" y="52">A change or injury in one system immediately impacts its partner systems.</text>
+
+  <!-- Panel 1: Plant Transport -->
+  <rect class="card" x="24" y="70" width="200" height="210" rx="8" />
+  <text class="hdr" x="124" y="96" fill="#123c27">1. Plant Transport</text>
+  <rect x="44" y="114" width="160" height="36" rx="6" fill="#e6f0eb" stroke="#123c27" stroke-width="1.5" />
+  <text class="box-t" x="124" y="136">Leaves (Phloem &#x2193;)</text>
+  <text class="note" x="124" y="168">Sugars down | Water up</text>
+  <rect x="44" y="182" width="160" height="36" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" />
+  <text class="box-t" x="124" y="204">Roots (Xylem &#x2191;)</text>
+  <text class="note" x="124" y="246">Shoot + Root systems</text>
+  <text class="note" x="124" y="263">exchange water &amp; food.</text>
+
+  <!-- Panel 2: Torn ACL -->
+  <rect class="card" x="240" y="70" width="200" height="210" rx="8" />
+  <text class="hdr" x="340" y="96" fill="#b45309">2. Torn ACL (Knee)</text>
+  <rect x="260" y="114" width="160" height="36" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5" />
+  <text class="box-t" x="340" y="136">Skeletal (Ligament Tear)</text>
+  <text class="note" x="340" y="168">&#x2193; Joint becomes unstable</text>
+  <rect x="260" y="182" width="160" height="36" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" />
+  <text class="box-t" x="340" y="204">Muscular (Overworked)</text>
+  <text class="note" x="340" y="246">Muscles strain &amp; stiffen</text>
+  <text class="note" x="340" y="263">to stabilize the knee.</text>
+
+  <!-- Panel 3: Asthma Attack -->
+  <rect class="card" x="456" y="70" width="200" height="210" rx="8" />
+  <text class="hdr" x="556" y="96" fill="#b91c1c">3. Asthma Attack</text>
+  <rect x="476" y="114" width="160" height="36" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5" />
+  <text class="box-t" x="556" y="136">Respiratory (Airways)</text>
+  <text class="note" x="556" y="168">&#x2193; Less O&#x2082; enters blood</text>
+  <rect x="476" y="182" width="160" height="36" rx="6" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5" />
+  <text class="box-t" x="556" y="204">Circulatory (Heart)</text>
+  <text class="note" x="556" y="246">Heart beats faster to</text>
+  <text class="note" x="556" y="263">deliver scarce oxygen.</text>
+</svg>

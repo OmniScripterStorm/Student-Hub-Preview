@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" role="img" aria-labelledby="wld-title wld-desc">
+  <title id="wld-title">Five Models of Work-Life Dynamics</title>
+  <desc id="wld-desc">Five cards comparing Work-Life Balance, Integration, Harmony, Fit, and Negotiation.</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf8f4; }
+      .title { font: 700 16px system-ui, -apple-system, sans-serif; fill: #17211c; }
+      .sub { font: 500 12px system-ui, -apple-system, sans-serif; fill: #5c6660; }
+      .hdr { font: 700 12.5px system-ui, -apple-system, sans-serif; text-anchor: middle; }
+      .txt { font: 500 11px system-ui, -apple-system, sans-serif; fill: #17211c; text-anchor: middle; }
+      .th { font: 700 10px system-ui, -apple-system, sans-serif; fill: #5c6660; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="680" height="300" rx="8" />
+  <text class="title" x="24" y="32">Five Models of Work-Life Dynamics</text>
+  <text class="sub" x="24" y="52">Different strategies for managing time, energy, and boundaries between career and personal life.</text>
+
+  <!-- 1. Balance -->
+  <rect x="24" y="70" width="120" height="210" rx="8" fill="#e6f0eb" stroke="#123c27" stroke-width="1.8" />
+  <text class="hdr" x="84" y="96" fill="#123c27">1. Balance</text>
+  <text class="txt" x="84" y="128">Clear boundaries</text>
+  <text class="txt" x="84" y="146">between work</text>
+  <text class="txt" x="84" y="164">&amp; personal time</text>
+  <text class="th" x="84" y="218">Border Theory</text>
+  <text class="th" x="84" y="234">Work-Family Conflict</text>
+
+  <!-- 2. Integration -->
+  <rect x="152" y="70" width="120" height="210" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.8" />
+  <text class="hdr" x="212" y="96" fill="#b45309">2. Integration</text>
+  <text class="txt" x="212" y="128">Blends work &amp; life</text>
+  <text class="txt" x="212" y="146">into one flexible</text>
+  <text class="txt" x="212" y="164">daily routine</text>
+  <text class="th" x="212" y="218">Spillover Theory</text>
+  <text class="th" x="212" y="234">Role Enrichment</text>
+
+  <!-- 3. Harmony -->
+  <rect x="280" y="70" width="120" height="210" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.8" />
+  <text class="hdr" x="340" y="96" fill="#0f766e">3. Harmony</text>
+  <text class="txt" x="340" y="128">Work &amp; life</text>
+  <text class="txt" x="340" y="146">reinforce each</text>
+  <text class="txt" x="340" y="164">other as a whole</text>
+  <text class="th" x="340" y="218">COR Theory</text>
+  <text class="th" x="340" y="234">Self-Determination</text>
+
+  <!-- 4. Fit -->
+  <rect x="408" y="70" width="120" height="210" rx="8" fill="#ffffff" stroke="#17211c" stroke-width="1.6" />
+  <text class="hdr" x="468" y="96" fill="#17211c">4. Fit</text>
+  <text class="txt" x="468" y="128">Customizes</text>
+  <text class="txt" x="468" y="146">schedule to match</text>
+  <text class="txt" x="468" y="164">current life stage</text>
+  <text class="th" x="468" y="218">P-E Fit Theory</text>
+  <text class="th" x="468" y="234">Boundary Theory</text>
+
+  <!-- 5. Negotiation -->
+  <rect x="536" y="70" width="120" height="210" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.8" />
+  <text class="hdr" x="596" y="96" fill="#b91c1c">5. Negotiation</text>
+  <text class="txt" x="596" y="128">Actively bargains</text>
+  <text class="txt" x="596" y="146">external &amp; internal</text>
+  <text class="txt" x="596" y="164">boundaries</text>
+  <text class="th" x="596" y="218">Role Transition</text>
+  <text class="th" x="596" y="234">Theory</text>
+</svg>

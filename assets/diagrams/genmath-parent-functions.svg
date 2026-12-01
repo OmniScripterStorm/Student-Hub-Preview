@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" role="img" aria-labelledby="fn-title fn-desc">
+  <title id="fn-title">Five Parent Functions and Their Graphs</title>
+  <desc id="fn-desc">Five panels showing the graphs of Linear f(x)=x, Absolute Value f(x)=|x|, Quadratic f(x)=x^2, Square Root f(x)=sqrt(x), and Cube Root f(x)=cbrt(x).</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf8f4; }
+      .card { fill: #ffffff; stroke: #e4dfd5; stroke-width: 1.5; }
+      .title { font: 700 16px system-ui, -apple-system, sans-serif; fill: #17211c; }
+      .sub { font: 500 12px system-ui, -apple-system, sans-serif; fill: #5c6660; }
+      .hdr { font: 700 12.5px system-ui, -apple-system, sans-serif; fill: #17211c; text-anchor: middle; }
+      .eq { font: 700 12px system-ui, -apple-system, sans-serif; text-anchor: middle; }
+      .axis { stroke: #9aa69e; stroke-width: 1.2; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="680" height="300" rx="8" />
+  <text class="title" x="24" y="32">Five Parent Functions &amp; Graph Shapes</text>
+  <text class="sub" x="24" y="52">Each family has a distinct signature shape, domain, and range.</text>
+
+  <!-- 1. Linear: center (84, 168), box x=34..134, y=118..218 -->
+  <rect class="card" x="24" y="68" width="120" height="210" rx="8" />
+  <text class="hdr" x="84" y="92">1. Linear</text>
+  <line class="axis" x1="36" y1="168" x2="132" y2="168" />
+  <line class="axis" x1="84" y1="120" x2="84" y2="216" />
+  <line x1="42" y1="210" x2="126" y2="126" stroke="#123c27" stroke-width="2.6" stroke-linecap="round" />
+  <text class="eq" x="84" y="252" fill="#123c27">f(x) = x</text>
+
+  <!-- 2. Absolute Value -->
+  <rect class="card" x="152" y="68" width="120" height="210" rx="8" />
+  <text class="hdr" x="212" y="92">2. Abs. Value</text>
+  <line class="axis" x1="164" y1="188" x2="260" y2="188" />
+  <line class="axis" x1="212" y1="120" x2="212" y2="216" />
+  <polyline points="170,130 212,188 254,130" fill="none" stroke="#b45309" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+  <text class="eq" x="212" y="252" fill="#b45309">f(x) = |x|</text>
+
+  <!-- 3. Quadratic -->
+  <rect class="card" x="280" y="68" width="120" height="210" rx="8" />
+  <text class="hdr" x="340" y="92">3. Quadratic</text>
+  <line class="axis" x1="292" y1="194" x2="388" y2="194" />
+  <line class="axis" x1="340" y1="120" x2="340" y2="216" />
+  <path d="M 300 126 Q 340 262 380 126" fill="none" stroke="#0f766e" stroke-width="2.6" stroke-linecap="round" />
+  <text class="eq" x="340" y="252" fill="#0f766e">f(x) = x&#x00B2;</text>
+
+  <!-- 4. Square Root -->
+  <rect class="card" x="408" y="68" width="120" height="210" rx="8" />
+  <text class="hdr" x="468" y="92">4. Square Root</text>
+  <line class="axis" x1="420" y1="192" x2="516" y2="192" />
+  <line class="axis" x1="444" y1="120" x2="444" y2="216" />
+  <path d="M 444 192 Q 456 146 512 134" fill="none" stroke="#b91c1c" stroke-width="2.6" stroke-linecap="round" />
+  <circle cx="444" cy="192" r="3.5" fill="#b91c1c" />
+  <text class="eq" x="468" y="252" fill="#b91c1c">f(x) = &#x221A;x</text>
+
+  <!-- 5. Cube Root -->
+  <rect class="card" x="536" y="68" width="120" height="210" rx="8" />
+  <text class="hdr" x="596" y="92">5. Cube Root</text>
+  <line class="axis" x1="548" y1="168" x2="644" y2="168" />
+  <line class="axis" x1="596" y1="120" x2="596" y2="216" />
+  <path d="M 552 196 C 578 194, 592 184, 596 168 C 600 152, 614 142, 640 140" fill="none" stroke="#123c27" stroke-width="2.6" stroke-linecap="round" />
+  <text class="eq" x="596" y="252" fill="#123c27">f(x) = &#x221B;x</text>
+</svg>

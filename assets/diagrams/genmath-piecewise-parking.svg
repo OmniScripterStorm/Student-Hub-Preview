@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" role="img" aria-labelledby="pw-park-title pw-park-desc">
+  <title id="pw-park-title">Parking Garage Fee Step Function</title>
+  <desc id="pw-park-desc">Step graph showing 40 pesos for 0 to 2 hours, 70 pesos for 2 to 5 hours, and 100 pesos for over 5 hours.</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf8f4; }
+      .panel { fill: #ffffff; stroke: #e4dfd5; stroke-width: 1.5; }
+      .title { font: 700 16px system-ui, -apple-system, sans-serif; fill: #17211c; }
+      .sub { font: 500 12px system-ui, -apple-system, sans-serif; fill: #5c6660; }
+      .grid { stroke: #e4dfd5; stroke-width: 1; }
+      .axis { stroke: #17211c; stroke-width: 1.8; }
+      .tick { font: 500 11px system-ui, -apple-system, sans-serif; fill: #5c6660; }
+      .lbl { font: 700 12px system-ui, -apple-system, sans-serif; fill: #123c27; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="680" height="340" rx="8" />
+  <text class="title" x="24" y="32">Application: Parking Garage Fee Step Function</text>
+  <text class="sub" x="24" y="52">Flat rates jump at x = 2 hours (&#x20B1;40 &#x2192; &#x20B1;70) and x = 5 hours (&#x20B1;70 &#x2192; &#x20B1;100).</text>
+
+  <rect class="panel" x="24" y="68" width="632" height="252" rx="8" />
+
+  <!-- Plot: x in [0, 8] -> px = 110 + x*60; y in [0, 120] -> py = 286 - y*1.6 -->
+  <line class="axis" x1="110" y1="88" x2="110" y2="286" />
+  <line class="axis" x1="110" y1="286" x2="590" y2="286" />
+
+  <!-- Horizontal gridlines y = 40, 70, 100 -->
+  <line class="grid" x1="110" y1="222" x2="590" y2="222" />
+  <line class="grid" x1="110" y1="174" x2="590" y2="174" />
+  <line class="grid" x1="110" y1="126" x2="590" y2="126" />
+
+  <!-- Vertical guides x = 2, 5 -->
+  <line class="grid" x1="230" y1="88" x2="230" y2="286" />
+  <line class="grid" x1="410" y1="88" x2="410" y2="286" />
+
+  <!-- Axis ticks -->
+  <text class="tick" x="110" y="304" text-anchor="middle">0</text>
+  <text class="tick" x="230" y="304" text-anchor="middle">2 hr</text>
+  <text class="tick" x="350" y="304" text-anchor="middle">4 hr</text>
+  <text class="tick" x="410" y="304" text-anchor="middle">5 hr</text>
+  <text class="tick" x="530" y="304" text-anchor="middle">7 hr</text>
+
+  <text class="tick" x="100" y="226" text-anchor="end">&#x20B1;40</text>
+  <text class="tick" x="100" y="178" text-anchor="end">&#x20B1;70</text>
+  <text class="tick" x="100" y="130" text-anchor="end">&#x20B1;100</text>
+
+  <!-- Step 1: (0,40) open to (2,40) closed -->
+  <line x1="110" y1="222" x2="230" y2="222" stroke="#123c27" stroke-width="3.2" />
+  <circle cx="110" cy="222" r="5" fill="#ffffff" stroke="#123c27" stroke-width="2.5" />
+  <circle cx="230" cy="222" r="5.5" fill="#123c27" />
+  <text class="lbl" x="170" y="210" text-anchor="middle">&#x20B1;40 (0 &lt; x &#x2264; 2)</text>
+
+  <!-- Step 2: (2,70) open to (5,70) closed -->
+  <line x1="230" y1="174" x2="410" y2="174" stroke="#b45309" stroke-width="3.2" />
+  <circle cx="230" cy="174" r="5" fill="#ffffff" stroke="#b45309" stroke-width="2.5" />
+  <circle cx="410" cy="174" r="5.5" fill="#b45309" />
+  <text class="lbl" x="320" y="162" text-anchor="middle" fill="#b45309">&#x20B1;70 (2 &lt; x &#x2264; 5)</text>
+
+  <!-- Step 3: (5,100) open to (8,100) arrow -->
+  <line x1="410" y1="126" x2="582" y2="126" stroke="#0f766e" stroke-width="3.2" />
+  <circle cx="410" cy="126" r="5" fill="#ffffff" stroke="#0f766e" stroke-width="2.5" />
+  <text class="lbl" x="495" y="114" text-anchor="middle" fill="#0f766e">&#x20B1;100 (x &gt; 5)</text>
+</svg>

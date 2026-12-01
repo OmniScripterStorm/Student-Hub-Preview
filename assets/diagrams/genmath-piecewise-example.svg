@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" role="img" aria-labelledby="pw-ex-title pw-ex-desc">
+  <title id="pw-ex-title">Piecewise Function Graph: f(x) = 2x + 1 and x + 4</title>
+  <desc id="pw-ex-desc">Cartesian graph on x from -2 to 6 and y from -1 to 10 showing y=2x+1 from (0,1) open to (3,7) closed, and y=x+4 for x greater than 3.</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf8f4; }
+      .panel { fill: #ffffff; stroke: #e4dfd5; stroke-width: 1.5; }
+      .title { font: 700 16px system-ui, -apple-system, sans-serif; fill: #17211c; }
+      .sub { font: 500 12px system-ui, -apple-system, sans-serif; fill: #5c6660; }
+      .grid { stroke: #e4dfd5; stroke-width: 1; }
+      .axis { stroke: #17211c; stroke-width: 1.8; }
+      .tick { font: 500 11px system-ui, -apple-system, sans-serif; fill: #5c6660; }
+      .lbl { font: 700 12.5px system-ui, -apple-system, sans-serif; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="680" height="340" rx="8" />
+  <text class="title" x="24" y="32">Piecewise Graph: f(x) = 2x + 1 (0 &lt; x &#x2264; 3) and x + 4 (x &gt; 3)</text>
+  <text class="sub" x="24" y="52">Open circle at (0, 1) excludes x = 0; closed dot at (3, 7) includes x = 3.</text>
+
+  <rect class="panel" x="24" y="68" width="632" height="252" rx="8" />
+
+  <!-- Plot: x in [-2, 7] -> px = 110 + (x+2)*54; y in [0, 10] -> py = 292 - y*20 -->
+  <!-- Vertical gridlines x = -1..6 -->
+  <line class="grid" x1="164" y1="86" x2="164" y2="292" />
+  <line class="axis" x1="218" y1="86" x2="218" y2="296" />
+  <line class="grid" x1="272" y1="86" x2="272" y2="292" />
+  <line class="grid" x1="326" y1="86" x2="326" y2="292" />
+  <line class="grid" x1="380" y1="86" x2="380" y2="292" />
+  <line class="grid" x1="434" y1="86" x2="434" y2="292" />
+  <line class="grid" x1="488" y1="86" x2="488" y2="292" />
+  <line class="grid" x1="542" y1="86" x2="542" y2="292" />
+
+  <!-- Horizontal gridlines y = 0,2,4,6,8,10 -->
+  <line class="axis" x1="110" y1="292" x2="596" y2="292" />
+  <line class="grid" x1="110" y1="252" x2="596" y2="252" />
+  <line class="grid" x1="110" y1="212" x2="596" y2="212" />
+  <line class="grid" x1="110" y1="172" x2="596" y2="172" />
+  <line class="grid" x1="110" y1="132" x2="596" y2="132" />
+  <line class="grid" x1="110" y1="92" x2="596" y2="92" />
+
+  <!-- Ticks -->
+  <text class="tick" x="272" y="308" text-anchor="middle">1</text>
+  <text class="tick" x="326" y="308" text-anchor="middle">2</text>
+  <text class="tick" x="380" y="308" text-anchor="middle">3</text>
+  <text class="tick" x="434" y="308" text-anchor="middle">4</text>
+  <text class="tick" x="488" y="308" text-anchor="middle">5</text>
+  <text class="tick" x="542" y="308" text-anchor="middle">6</text>
+
+  <text class="tick" x="208" y="256" text-anchor="end">2</text>
+  <text class="tick" x="208" y="216" text-anchor="end">4</text>
+  <text class="tick" x="208" y="176" text-anchor="end">6</text>
+  <text class="tick" x="208" y="136" text-anchor="end">8</text>
+  <text class="tick" x="208" y="96" text-anchor="end">10</text>
+
+  <!-- Piece 1: y = 2x + 1 from (0,1)->(218,272) to (3,7)->(380,152) -->
+  <line x1="218" y1="272" x2="380" y2="152" stroke="#123c27" stroke-width="3" />
+  <!-- Piece 2: y = x + 4 from (3,7)->(380,152) to (6,10)->(542,92) -->
+  <line x1="380" y1="152" x2="542" y2="92" stroke="#b45309" stroke-width="3" />
+
+  <!-- Endpoints -->
+  <circle cx="218" cy="272" r="5" fill="#ffffff" stroke="#123c27" stroke-width="2.5" />
+  <circle cx="380" cy="152" r="5.5" fill="#123c27" />
+
+  <!-- Labels -->
+  <rect x="292" y="228" width="154" height="22" rx="4" fill="#ffffff" fill-opacity="0.92" />
+  <text class="lbl" x="298" y="243" fill="#123c27">y = 2x + 1 (0 &lt; x &#x2264; 3)</text>
+  <rect x="444" y="136" width="132" height="22" rx="4" fill="#ffffff" fill-opacity="0.92" />
+  <text class="lbl" x="450" y="151" fill="#b45309">y = x + 4 (x &gt; 3)</text>
+  <text class="tick" x="380" y="138" text-anchor="middle" fill="#17211c">(3, 7)</text>
+</svg>

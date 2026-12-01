@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 556" role="img" aria-labelledby="rxn-title rxn-desc">
+  <title id="rxn-title">Seven Common Types of Chemical Reactions</title>
+  <desc id="rxn-desc">Seven visual rows illustrating Synthesis, Decomposition, Single Replacement, Double Replacement, Combustion, Acid plus Metal, and Acid plus Carbonate.</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf8f4; }
+      .row { fill: #ffffff; stroke: #e4dfd5; stroke-width: 1.5; }
+      .title { font: 700 16px system-ui, -apple-system, sans-serif; fill: #17211c; }
+      .sub { font: 500 12px system-ui, -apple-system, sans-serif; fill: #5c6660; }
+      .rtype { font: 700 13px system-ui, -apple-system, sans-serif; fill: #17211c; }
+      .rex { font: 500 11.5px system-ui, -apple-system, sans-serif; fill: #5c6660; }
+      .tok { font: 700 12px system-ui, -apple-system, sans-serif; text-anchor: middle; dominant-baseline: central; }
+      .op { font: 700 15px system-ui, -apple-system, sans-serif; fill: #17211c; text-anchor: middle; dominant-baseline: central; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="680" height="556" rx="8" />
+  <text class="title" x="24" y="32">Types of Chemical Reactions (Including Acid Reactions)</text>
+  <text class="sub" x="24" y="52">Visual patterns showing how atoms, ions, and gases rearrange from reactants to products.</text>
+
+  <!-- Row 1: Synthesis -->
+  <rect class="row" x="24" y="68" width="632" height="60" rx="8" />
+  <text class="rtype" x="40" y="94">1. Synthesis</text>
+  <text class="rex" x="40" y="112">2H&#x2082; + O&#x2082; &#x2192; 2H&#x2082;O</text>
+  <circle cx="290" cy="98" r="15" fill="#e6f0eb" stroke="#123c27" stroke-width="2" />
+  <text class="tok" x="290" y="98" fill="#123c27">A</text>
+  <text class="op" x="322" y="98">+</text>
+  <circle cx="354" cy="98" r="15" fill="#fef3c7" stroke="#b45309" stroke-width="2" />
+  <text class="tok" x="354" y="98" fill="#b45309">B</text>
+  <text class="op" x="394" y="98">&#x2192;</text>
+  <rect x="424" y="83" width="62" height="30" rx="15" fill="#e6f0eb" stroke="#123c27" stroke-width="2" />
+  <text class="tok" x="455" y="98" fill="#123c27">AB</text>
+
+  <!-- Row 2: Decomposition -->
+  <rect class="row" x="24" y="136" width="632" height="60" rx="8" />
+  <text class="rtype" x="40" y="162">2. Decomposition</text>
+  <text class="rex" x="40" y="180">2H&#x2082;O &#x2192; 2H&#x2082; + O&#x2082;</text>
+  <rect x="275" y="151" width="62" height="30" rx="15" fill="#ccfbf1" stroke="#0f766e" stroke-width="2" />
+  <text class="tok" x="306" y="166" fill="#0f766e">AB</text>
+  <text class="op" x="364" y="166">&#x2192;</text>
+  <circle cx="404" cy="166" r="15" fill="#e6f0eb" stroke="#123c27" stroke-width="2" />
+  <text class="tok" x="404" y="166" fill="#123c27">A</text>
+  <text class="op" x="436" y="166">+</text>
+  <circle cx="468" cy="166" r="15" fill="#fef3c7" stroke="#b45309" stroke-width="2" />
+  <text class="tok" x="468" y="166" fill="#b45309">B</text>
+
+  <!-- Row 3: Single Replacement -->
+  <rect class="row" x="24" y="204" width="632" height="60" rx="8" />
+  <text class="rtype" x="40" y="230">3. Single Replacement</text>
+  <text class="rex" x="40" y="248">Fe + CuSO&#x2084; &#x2192; FeSO&#x2084; + Cu</text>
+  <circle cx="282" cy="234" r="15" fill="#e6f0eb" stroke="#123c27" stroke-width="2" />
+  <text class="tok" x="282" y="234" fill="#123c27">A</text>
+  <text class="op" x="312" y="234">+</text>
+  <rect x="332" y="219" width="56" height="30" rx="15" fill="#fef3c7" stroke="#b45309" stroke-width="2" />
+  <text class="tok" x="360" y="234" fill="#b45309">BC</text>
+  <text class="op" x="412" y="234">&#x2192;</text>
+  <rect x="436" y="219" width="56" height="30" rx="15" fill="#ccfbf1" stroke="#0f766e" stroke-width="2" />
+  <text class="tok" x="464" y="234" fill="#0f766e">AC</text>
+  <text class="op" x="510" y="234">+</text>
+  <circle cx="540" cy="234" r="15" fill="#fef3c7" stroke="#b45309" stroke-width="2" />
+  <text class="tok" x="540" y="234" fill="#b45309">B</text>
+
+  <!-- Row 4: Double Replacement -->
+  <rect class="row" x="24" y="272" width="632" height="60" rx="8" />
+  <text class="rtype" x="40" y="298">4. Double Replacement</text>
+  <text class="rex" x="40" y="316">AgNO&#x2083; + NaCl &#x2192; AgCl + NaNO&#x2083;</text>
+  <rect x="266" y="287" width="54" height="30" rx="15" fill="#e6f0eb" stroke="#123c27" stroke-width="2" />
+  <text class="tok" x="293" y="302" fill="#123c27">AB</text>
+  <text class="op" x="336" y="302">+</text>
+  <rect x="352" y="287" width="54" height="30" rx="15" fill="#fef3c7" stroke="#b45309" stroke-width="2" />
+  <text class="tok" x="379" y="302" fill="#b45309">CD</text>
+  <text class="op" x="426" y="302">&#x2192;</text>
+  <rect x="446" y="287" width="54" height="30" rx="15" fill="#ccfbf1" stroke="#0f766e" stroke-width="2" />
+  <text class="tok" x="473" y="302" fill="#0f766e">AD</text>
+  <text class="op" x="516" y="302">+</text>
+  <rect x="532" y="287" width="54" height="30" rx="15" fill="#fee2e2" stroke="#b91c1c" stroke-width="2" />
+  <text class="tok" x="559" y="302" fill="#b91c1c">CB</text>
+
+  <!-- Row 5: Combustion -->
+  <rect class="row" x="24" y="340" width="632" height="60" rx="8" />
+  <text class="rtype" x="40" y="366">5. Combustion</text>
+  <text class="rex" x="40" y="384">CH&#x2084; + 2O&#x2082; &#x2192; CO&#x2082; + 2H&#x2082;O</text>
+  <rect x="266" y="355" width="58" height="30" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="2" />
+  <text class="tok" x="295" y="370" fill="#b91c1c">Fuel</text>
+  <text class="op" x="340" y="370">+</text>
+  <circle cx="372" cy="370" r="15" fill="#ccfbf1" stroke="#0f766e" stroke-width="2" />
+  <text class="tok" x="372" y="370" fill="#0f766e">O&#x2082;</text>
+  <text class="op" x="408" y="370">&#x2192;</text>
+  <rect x="430" y="355" width="150" height="30" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2" />
+  <text class="tok" x="505" y="370" fill="#b45309">CO&#x2082; + H&#x2082;O + Heat</text>
+
+  <!-- Row 6: Acid + Metal -->
+  <rect class="row" x="24" y="408" width="632" height="60" rx="8" />
+  <text class="rtype" x="40" y="434">6. Acid + Metal</text>
+  <text class="rex" x="40" y="452">Zn + 2HCl &#x2192; ZnCl&#x2082; + H&#x2082;&#x2191;</text>
+  <rect x="266" y="423" width="58" height="30" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="2" />
+  <text class="tok" x="295" y="438" fill="#b91c1c">Acid</text>
+  <text class="op" x="340" y="438">+</text>
+  <rect x="356" y="423" width="62" height="30" rx="8" fill="#e6f0eb" stroke="#123c27" stroke-width="2" />
+  <text class="tok" x="387" y="438" fill="#123c27">Metal</text>
+  <text class="op" x="436" y="438">&#x2192;</text>
+  <rect x="454" y="423" width="54" height="30" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="2" />
+  <text class="tok" x="481" y="438" fill="#0f766e">Salt</text>
+  <text class="op" x="524" y="438">+</text>
+  <rect x="540" y="423" width="56" height="30" rx="15" fill="#fef3c7" stroke="#b45309" stroke-width="2" />
+  <text class="tok" x="568" y="438" fill="#b45309">H&#x2082;&#x2191;</text>
+
+  <!-- Row 7: Acid + Carbonate -->
+  <rect class="row" x="24" y="476" width="632" height="60" rx="8" />
+  <text class="rtype" x="40" y="502">7. Acid + Carbonate</text>
+  <text class="rex" x="40" y="520">CaCO&#x2083; + 2HCl &#x2192; CaCl&#x2082; + H&#x2082;O + CO&#x2082;&#x2191;</text>
+  <rect x="266" y="491" width="56" height="30" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="2" />
+  <text class="tok" x="294" y="506" fill="#b91c1c">Acid</text>
+  <text class="op" x="336" y="506">+</text>
+  <rect x="350" y="491" width="84" height="30" rx="8" fill="#e6f0eb" stroke="#123c27" stroke-width="2" />
+  <text class="tok" x="392" y="506" fill="#123c27">Carbonate</text>
+  <text class="op" x="450" y="506">&#x2192;</text>
+  <rect x="466" y="491" width="166" height="30" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="2" />
+  <text class="tok" x="549" y="506" fill="#0f766e">Salt + H&#x2082;O + CO&#x2082;&#x2191;</text>
+</svg>

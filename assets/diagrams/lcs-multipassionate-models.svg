@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" role="img" aria-labelledby="mp-title mp-desc">
+  <title id="mp-title">Four Multi-Passionate Career Models</title>
+  <desc id="mp-desc">Four cards comparing Group Hug, Slash Career, Einstein Approach, and Phoenix Approach for multi-passionate individuals.</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf8f4; }
+      .title { font: 700 16px system-ui, -apple-system, sans-serif; fill: #17211c; }
+      .sub { font: 500 12px system-ui, -apple-system, sans-serif; fill: #5c6660; }
+      .hdr { font: 700 13px system-ui, -apple-system, sans-serif; text-anchor: middle; }
+      .txt { font: 500 11px system-ui, -apple-system, sans-serif; fill: #17211c; text-anchor: middle; }
+      .ex { font: 600 10.5px system-ui, -apple-system, sans-serif; fill: #5c6660; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="680" height="300" rx="8" />
+  <text class="title" x="24" y="32">Four Multi-Passionate (Multipotentialite) Career Models</text>
+  <text class="sub" x="24" y="52">Ways to combine multiple interests into a sustainable career without burning out.</text>
+
+  <!-- 1. Group Hug -->
+  <rect x="24" y="70" width="150" height="210" rx="8" fill="#e6f0eb" stroke="#123c27" stroke-width="1.8" />
+  <text class="hdr" x="99" y="96" fill="#123c27">1. Group Hug</text>
+  <text class="txt" x="99" y="128">One multifaceted job</text>
+  <text class="txt" x="99" y="146">that blends several</text>
+  <text class="txt" x="99" y="164">passions at once.</text>
+  <text class="ex" x="99" y="218">Ex: UX Designer</text>
+  <text class="ex" x="99" y="234">(Art + Psych + Tech)</text>
+
+  <!-- 2. Slash Career -->
+  <rect x="184" y="70" width="150" height="210" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.8" />
+  <text class="hdr" x="259" y="96" fill="#b45309">2. Slash Career</text>
+  <text class="txt" x="259" y="128">Two or more part-time</text>
+  <text class="txt" x="259" y="146">roles or gigs pursued</text>
+  <text class="txt" x="259" y="164">side by side.</text>
+  <text class="ex" x="259" y="218">Ex: Nurse / Baker /</text>
+  <text class="ex" x="259" y="234">Fitness Coach</text>
+
+  <!-- 3. Einstein -->
+  <rect x="344" y="70" width="150" height="210" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.8" />
+  <text class="hdr" x="419" y="96" fill="#0f766e">3. Einstein</text>
+  <text class="txt" x="419" y="128">One stable day job</text>
+  <text class="txt" x="419" y="146">funds passion projects</text>
+  <text class="txt" x="419" y="164">done after hours.</text>
+  <text class="ex" x="419" y="218">Ex: Accountant by day,</text>
+  <text class="ex" x="419" y="234">Indie Dev by night</text>
+
+  <!-- 4. Phoenix -->
+  <rect x="504" y="70" width="152" height="210" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.8" />
+  <text class="hdr" x="580" y="96" fill="#b91c1c">4. Phoenix</text>
+  <text class="txt" x="580" y="128">Deep dive into one</text>
+  <text class="txt" x="580" y="146">industry for years,</text>
+  <text class="txt" x="580" y="164">then pivot to a new one.</text>
+  <text class="ex" x="580" y="218">Ex: Teacher &#x2192; Data</text>
+  <text class="ex" x="580" y="234">Analyst &#x2192; Founder</text>
+</svg>

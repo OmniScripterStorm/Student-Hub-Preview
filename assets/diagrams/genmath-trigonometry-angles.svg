@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" role="img" aria-labelledby="trig-title trig-desc">
+  <title id="trig-title">Right Triangle Ratios and Angles of Elevation &amp; Depression</title>
+  <desc id="trig-desc">Two panels: left shows a right triangle labeled Opposite, Adjacent, Hypotenuse, and angle theta; right shows parallel horizontal sightlines with Angle of Depression from the top and Angle of Elevation from the bottom.</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf8f4; }
+      .panel { fill: #ffffff; stroke: #e4dfd5; stroke-width: 1.5; }
+      .title { font: 700 16px system-ui, -apple-system, sans-serif; fill: #17211c; }
+      .sub { font: 500 12px system-ui, -apple-system, sans-serif; fill: #5c6660; }
+      .hdr { font: 700 13px system-ui, -apple-system, sans-serif; fill: #17211c; text-anchor: middle; }
+      .lbl { font: 700 11.5px system-ui, -apple-system, sans-serif; }
+      .note { font: 500 11px system-ui, -apple-system, sans-serif; fill: #5c6660; text-anchor: middle; }
+      .dash { stroke: #5c6660; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="680" height="300" rx="8" />
+  <text class="title" x="24" y="32">Trigonometry Visuals: Right Triangle &amp; Sightline Angles</text>
+  <text class="sub" x="24" y="52">Reference sides depend on &#x03B8;; elevation and depression are always measured from the horizontal.</text>
+
+  <!-- Left Panel: Right Triangle -->
+  <rect class="panel" x="24" y="68" width="308" height="212" rx="8" />
+  <text class="hdr" x="178" y="92">1. Right Triangle (SOH-CAH-TOA)</text>
+
+  <polygon points="78,224 238,224 238,124" fill="#e6f0eb" stroke="#123c27" stroke-width="2.4" stroke-linejoin="round" />
+  <!-- Right angle marker -->
+  <polyline points="224,224 224,210 238,210" fill="none" stroke="#123c27" stroke-width="1.6" />
+  <!-- Angle theta arc -->
+  <path d="M 108 224 A 30 30 0 0 0 103 208" fill="none" stroke="#b45309" stroke-width="2" />
+  <text class="lbl" x="116" y="216" fill="#b45309">&#x03B8;</text>
+
+  <text class="lbl" x="158" y="242" fill="#123c27" text-anchor="middle">Adjacent</text>
+  <text class="lbl" x="246" y="178" fill="#123c27">Opposite</text>
+  <text class="lbl" x="142" y="164" fill="#b45309" text-anchor="end">Hypotenuse</text>
+  <text class="note" x="178" y="266">sin &#x03B8; = Opp/Hyp  |  cos &#x03B8; = Adj/Hyp  |  tan &#x03B8; = Opp/Adj</text>
+
+  <!-- Right Panel: Elevation & Depression -->
+  <rect class="panel" x="348" y="68" width="308" height="212" rx="8" />
+  <text class="hdr" x="502" y="92">2. Elevation &amp; Depression</text>
+
+  <!-- Top horizontal sightline -->
+  <line class="dash" x1="396" y1="126" x2="612" y2="126" />
+  <!-- Bottom horizontal sightline -->
+  <line class="dash" x1="396" y1="224" x2="612" y2="224" />
+  <!-- Line of sight -->
+  <line x1="414" y1="224" x2="594" y2="126" stroke="#b91c1c" stroke-width="2.4" />
+  <circle cx="414" cy="224" r="4" fill="#123c27" />
+  <circle cx="594" cy="126" r="4" fill="#b45309" />
+
+  <!-- Labels -->
+  <text class="lbl" x="454" y="118" fill="#b45309">Angle of Depression</text>
+  <text class="lbl" x="498" y="242" fill="#123c27">Angle of Elevation</text>
+  <text class="lbl" x="494" y="168" fill="#b91c1c" text-anchor="end">Line of Sight</text>
+  <text class="note" x="502" y="266">Alternate interior angles: Elevation = Depression</text>
+</svg>

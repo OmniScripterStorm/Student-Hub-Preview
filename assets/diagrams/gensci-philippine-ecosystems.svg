@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" role="img" aria-labelledby="eco-title eco-desc">
+  <title id="eco-title">Philippine Ridge-to-Reef Ecosystem Cross-Section</title>
+  <desc id="eco-desc">Cross-sectional illustration from upland tropical rainforest down through mangrove forests, seagrass beds, and coral reefs, showing ridge-to-reef connections.</desc>
+  <defs>
+    <pattern id="hatch-green" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#123c27" stroke-width="1" opacity="0.22" />
+    </pattern>
+    <pattern id="hatch-teal" width="6" height="6" patternTransform="rotate(-45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#0f766e" stroke-width="1" opacity="0.2" />
+    </pattern>
+    <style>
+      .paper { fill: #faf8f4; }
+      .kicker { font: 700 10px system-ui, -apple-system, sans-serif; letter-spacing: 0.1em; fill: #5c6660; }
+      .fig-title { font: 700 17px Georgia, 'Times New Roman', serif; fill: #17211c; }
+      .lbl { font: 700 12px system-ui, -apple-system, sans-serif; fill: #17211c; }
+      .sub { font: 500 10.5px system-ui, -apple-system, sans-serif; fill: #5c6660; }
+      .rule { stroke: #d8d1c5; stroke-width: 1; }
+      .leader { stroke: #5c6660; stroke-width: 1; fill: none; }
+    </style>
+  </defs>
+
+  <rect class="paper" width="680" height="320" rx="6" />
+  <text class="kicker" x="28" y="28">FIG. 1 &#x2022; PHILIPPINE BIODIVERSITY</text>
+  <text class="fig-title" x="28" y="48">Ridge-to-Reef Ecosystem Continuum</text>
+  <line class="rule" x1="28" y1="60" x2="652" y2="60" />
+
+  <!-- Sea level water fill (x: 310 to 652, y: 204 to 272) -->
+  <path d="M 310 204 Q 360 199 410 204 T 510 204 T 610 204 L 652 204 L 652 272 L 310 272 Z" fill="url(#hatch-teal)" />
+  <path d="M 310 204 Q 360 199 410 204 T 510 204 T 610 204 L 652 204" fill="none" stroke="#0f766e" stroke-width="1.5" />
+
+  <!-- Terrain profile: Mountain ridge -> valley -> coast -> seabed -->
+  <path d="M 28 272 L 28 134 C 68 118 112 126 154 166 C 194 202 246 202 310 204 C 378 206 430 232 500 244 C 562 254 612 256 652 256 L 652 272 Z" fill="#ebe5d8" stroke="#17211c" stroke-width="2" />
+
+  <!-- Rainforest canopy silhouettes (left ridge) -->
+  <path d="M 46 128 C 44 106 68 100 76 116 C 88 100 112 108 108 128 C 122 124 134 140 124 150 L 42 138 Z" fill="url(#hatch-green)" stroke="#123c27" stroke-width="1.8" />
+  <line x1="66" y1="128" x2="66" y2="142" stroke="#123c27" stroke-width="1.8" />
+  <line x1="94" y1="130" x2="94" y2="146" stroke="#123c27" stroke-width="1.8" />
+
+  <!-- River / Watershed flow arrow -->
+  <path d="M 150 170 C 186 196 232 198 286 200" fill="none" stroke="#0f766e" stroke-width="2" stroke-dasharray="4 3" />
+  <polyline points="280,196 288,200 280,204" fill="none" stroke="#0f766e" stroke-width="1.8" />
+
+  <!-- Mangrove prop roots (coastline x: 300-355) -->
+  <path d="M 306 184 C 296 164 322 154 334 168 C 348 160 364 174 352 188 Z" fill="url(#hatch-green)" stroke="#123c27" stroke-width="1.6" />
+  <path d="M 318 186 L 308 212 M 322 186 L 324 214 M 332 186 L 344 214" stroke="#123c27" stroke-width="1.5" />
+
+  <!-- Seagrass blades (x: 410-475) -->
+  <path d="M 418 232 Q 414 216 420 208 M 426 234 Q 428 216 424 206 M 440 236 Q 436 218 442 210 M 452 238 Q 456 220 450 210 M 464 240 Q 460 222 466 214" fill="none" stroke="#123c27" stroke-width="1.6" />
+
+  <!-- Coral Reef mounds (x: 530-625) -->
+  <path d="M 538 252 C 538 234 556 232 560 248 C 566 228 588 228 592 250 C 598 234 618 236 620 254" fill="none" stroke="#b45309" stroke-width="2" />
+  <circle cx="550" cy="238" r="2" fill="#b45309" />
+  <circle cx="577" cy="232" r="2" fill="#b45309" />
+  <circle cx="607" cy="239" r="2" fill="#b45309" />
+
+  <!-- Callouts with dot anchors -->
+  <!-- 1. Tropical Rainforest -->
+  <circle cx="84" cy="112" r="2.5" fill="#123c27" />
+  <line class="leader" x1="84" y1="112" x2="84" y2="98" style="stroke:#123c27;" />
+  <text class="lbl" x="28" y="82" style="fill:#123c27;text-anchor:start;">1. Tropical Rainforest</text>
+  <text class="sub" x="28" y="95" style="text-anchor:start;">Carbon sink &amp; watershed</text>
+
+  <!-- 2. Freshwater / Siltation -->
+  <circle cx="218" cy="194" r="2.5" fill="#0f766e" />
+  <line class="leader" x1="218" y1="194" x2="218" y2="146" style="stroke:#0f766e;" />
+  <text class="lbl" x="218" y="130" text-anchor="middle" style="fill:#0f766e;">2. Watershed</text>
+  <text class="sub" x="218" y="143" text-anchor="middle">Carries water &amp; silt</text>
+
+  <!-- 3. Mangrove Forest -->
+  <circle cx="334" cy="164" r="2.5" fill="#123c27" />
+  <line class="leader" x1="334" y1="164" x2="334" y2="110" style="stroke:#123c27;" />
+  <text class="lbl" x="334" y="94" text-anchor="middle">3. Mangroves</text>
+  <text class="sub" x="334" y="107" text-anchor="middle">Storm buffer &amp; nursery</text>
+
+  <!-- 4. Seagrass Bed -->
+  <circle cx="442" cy="210" r="2.5" fill="#17211c" />
+  <line class="leader" x1="442" y1="210" x2="442" y2="164" />
+  <text class="lbl" x="442" y="148" text-anchor="middle">4. Seagrass Bed</text>
+  <text class="sub" x="442" y="161" text-anchor="middle">Filters sediment</text>
+
+  <!-- 5. Coral Reef -->
+  <circle cx="578" cy="230" r="2.5" fill="#b45309" />
+  <line class="leader" x1="578" y1="230" x2="578" y2="130" style="stroke:#b45309;" />
+  <text class="lbl" x="578" y="112" text-anchor="middle" style="fill:#b45309;">5. Coral Reef</text>
+  <text class="sub" x="578" y="126" text-anchor="middle">25%+ marine life</text>
+
+  <!-- Bottom takeaway -->
+  <text class="sub" x="340" y="298" text-anchor="middle">Deforesting upland ridges washes silt downstream, smothering seagrass beds and coral reefs.</text>
+</svg>

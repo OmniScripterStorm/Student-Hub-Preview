@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" role="img" aria-labelledby="psa-title psa-desc">
+  <title id="psa-title">Philippine Household Internet Access by Region (PSA 2024)</title>
+  <desc id="psa-desc">Horizontal bar graph showing NCR at 68.7%, Central Luzon at 61.3%, National Average at 48.8%, BARMM at 27.7%, and Zamboanga Peninsula at 21.2%.</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf8f4; }
+      .panel { fill: #ffffff; stroke: #e4dfd5; stroke-width: 1.5; }
+      .title { font: 700 16px 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; fill: #17211c; }
+      .sub { font: 500 12px 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; fill: #5c6660; }
+      .reg { font: 600 13px 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; fill: #17211c; text-anchor: end; }
+      .val { font: 700 13px 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; fill: #17211c; }
+      .axis { font: 500 11px 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; fill: #5c6660; text-anchor: middle; }
+      .grid { stroke: #e4dfd5; stroke-width: 1; }
+      .ref { stroke: #b45309; stroke-width: 2; stroke-dasharray: 5 4; }
+      .ref-lbl { font: 700 11.5px 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; fill: #b45309; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="680" height="340" rx="8" />
+  <text class="title" x="24" y="32">Households with Internet Access at Home (PSA 2024)</text>
+  <text class="sub" x="24" y="52">Horizontal bar chart comparing discrete regions against the 48.8% national baseline.</text>
+
+  <rect class="panel" x="24" y="68" width="632" height="248" rx="8" />
+
+  <!-- Plot area: x=190 to x=610 (width=420px represents 0% to 80%, so 5.25px per 1%) -->
+  <!-- Gridlines: 0, 20, 40, 60, 80 -->
+  <line class="grid" x1="190" y1="90" x2="190" y2="280" />
+  <line class="grid" x1="295" y1="90" x2="295" y2="280" />
+  <line class="grid" x1="400" y1="90" x2="400" y2="280" />
+  <line class="grid" x1="505" y1="90" x2="505" y2="280" />
+  <line class="grid" x1="610" y1="90" x2="610" y2="280" />
+
+  <text class="axis" x="190" y="298">0%</text>
+  <text class="axis" x="295" y="298">20%</text>
+  <text class="axis" x="400" y="298">40%</text>
+  <text class="axis" x="505" y="298">60%</text>
+  <text class="axis" x="610" y="298">80%</text>
+
+  <!-- Bars -->
+  <!-- NCR: 68.7% -> 360.7px -->
+  <text class="reg" x="178" y="118">NCR</text>
+  <rect x="190" y="98" width="360.7" height="28" rx="4" fill="#123c27" />
+  <text class="val" x="559" y="117">68.7%</text>
+
+  <!-- Central Luzon: 61.3% -> 321.8px -->
+  <text class="reg" x="178" y="164">Central Luzon</text>
+  <rect x="190" y="144" width="321.8" height="28" rx="4" fill="#123c27" fill-opacity="0.78" />
+  <text class="val" x="520" y="163">61.3%</text>
+
+  <!-- BARMM: 27.7% -> 145.4px -->
+  <text class="reg" x="178" y="210">BARMM</text>
+  <rect x="190" y="190" width="145.4" height="28" rx="4" fill="#b91c1c" fill-opacity="0.78" />
+  <text class="val" x="344" y="209">27.7%</text>
+
+  <!-- Zamboanga Peninsula: 21.2% -> 111.3px -->
+  <text class="reg" x="178" y="256">Zamboanga Pen.</text>
+  <rect x="190" y="236" width="111.3" height="28" rx="4" fill="#b91c1c" />
+  <text class="val" x="310" y="255">21.2%</text>
+
+  <!-- National Average Reference Line: 48.8% -> 190 + 256.2 = 446.2 -->
+  <line class="ref" x1="446.2" y1="86" x2="446.2" y2="282" />
+  <text class="ref-lbl" x="452" y="95">Nat'l Avg: 48.8%</text>
+</svg>
