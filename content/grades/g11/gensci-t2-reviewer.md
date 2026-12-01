@@ -6,104 +6,79 @@ subjectName: General Science
 title: General Science — Term 2 Exam Reviewer
 type: reviewer
 term: T2
-author: SSLG Academic Committee
-tags: reviewer, general-science, term-2, chemical-reactions, balancing, product-labels, germ-theory, homeostasis, organ-systems, ecosystems
+author: JV Rejuso
+tags: reviewer, general-science, term-2, chemistry, biology, homeostasis, ecosystems
 formulas:
-  - Conservation of Mass | \text{Atoms of Each Element (Reactants)} = \text{Atoms of Each Element (Products)}
+  - Synthesis & Decomposition | A + B \to AB \quad / \quad AB \to A + B
+  - Single & Double Replacement | A + BC \to AC + B \quad / \quad AB + CD \to AD + CB
   - Hydrocarbon Combustion | \text{Fuel} + O_2 \to CO_2 + H_2O + \text{Energy}
-  - Acid + Metal | \text{Acid} + \text{Metal} \to \text{Salt} + H_2\uparrow \quad (\text{"pop" test})
-  - Acid + Carbonate | \text{Acid} + \text{Carbonate} \to \text{Salt} + H_2O + CO_2\uparrow \quad (\text{milky limewater})
+  - Acid + Metal / Carbonate | \text{Acid} + \text{Metal} \to \text{Salt} + H_2\uparrow \quad / \quad \text{Acid} + \text{Carbonate} \to \text{Salt} + H_2O + CO_2\uparrow
   - Photosynthesis | 6CO_2 + 6H_2O + \text{Light} \to C_6H_{12}O_6 + 6O_2
   - Cellular Respiration | C_6H_{12}O_6 + 6O_2 \to 6CO_2 + 6H_2O + \text{ATP}
 ---
 
 ## 1. Exam Scope & Big Picture
 
-> **Core Takeaway:** Term 2 General Science connects **matter and chemical safety** (how substances rearrange, balance, and act in everyday products) to **living systems** (how microbes cause disease, how cells/organs maintain homeostasis, and how Philippine ecosystems stay resilient).
+> **Core Takeaway:** Term 2 General Science connects **matter and chemical safety** (reactions, balancing, household labels) with **living systems** (germ theory, cellular energy, homeostasis, organ-system teamwork, and Philippine ecosystems).
 
-| Topic | Key Idea | Must-Know Rule / Distinction |
+| Topic | Key Idea | Must-Know Rule / Trap |
 | :--- | :--- | :--- |
-| **1. Chemical Reactions** | Reactants rearrange into new products | Boiling is physical; $H_2$ pops, $CO_2$ turns limewater milky |
-| **2. Balancing Equations** | Conservation of Mass | Change **coefficients** only—**never subscripts** |
-| **3. Product Labels** | Active vs. inactive ingredients + safety | **DTI** (labeling), **FDA** (safety), **DENR** (environment) |
-| **4. Germ Theory** | Pathogens cause disease & spoilage | Pasteur's swan-neck flask disproved spontaneous generation |
-| **5. Levels & Energy** | Atoms $\to$ Biosphere; form fits function | Chloroplasts make glucose; mitochondria make **ATP** |
-| **6. Homeostasis** | Internal balance ($\approx 37^\circ\text{C}$, pH $7.4$) | **Negative** reverses change; **Positive** amplifies until stop |
-| **7. Organ Systems** | Xylem/phloem; human system teamwork | ACL (skeletal+muscular), Asthma (resp+circ), Vaccines (imm+lymph) |
-| **8. PH Ecosystems** | Ridge-to-Reef & climate resilience | **Mitigation** cuts emissions; **Adaptation** builds resilience |
+| **Chemical Reactions** | Atoms rearrange into **new substances** (6 signs) | Boiling is **physical**; Acid+Metal $\to H_2$ (*pop*), Acid+Carbonate $\to CO_2$ (*milky limewater*) |
+| **Balancing Equations** | Conservation of mass: reactants = products | Change **coefficients only**—never subscripts; double odd $O$ in combustion |
+| **Product Labels** | Active vs. inactive ingredients + hazard signals | Never mix bleach ($NaOCl$) with acids/ammonia; **DTI** (labels), **FDA** (safety), **DENR** (waste) |
+| **Germ Theory** | Pathogens—not bad air or spontaneous generation—cause disease | Upright swan-neck let **air** in but trapped dust; pasteurization ($60\text{–}72^\circ\text{C}$) is not full sterilization |
+| **Organization & Energy** | Chemical $\to$ Cell $\to$ Tissue $\to$ Organ $\to$ System $\to$ Organism $\to$ Ecosystem | Structure fits function; chloroplasts make glucose, mitochondria make **ATP** |
+| **Homeostasis** | Stimulus $\to$ Receptor $\to$ Control Center $\to$ Effector $\to$ Response | **Negative** reverses change ($37^\circ\text{C}$, insulin/glucagon); **Positive** amplifies until end event (birth, clotting) |
+| **Organ Systems** | Plant transport + human system interdependence | **Xylem** (water up) vs. **Phloem** (sugar both ways); ACL, asthma, vaccines |
+| **PH Ecosystems** | Megadiversity & ridge-to-reef connections | **Mitigation** cuts emissions; **Adaptation** builds resilience (mangroves, MPAs) |
 
-## 2. High-Yield Chemistry & Consumer Safety
+## 2. High-Yield Concepts & Decision Rules
 
-### Chemical Reactions & Balancing Equations
-- **Six Signs of Chemical Change:** Unexpected color change, gas/bubbles (new substance), precipitate (solid from two liquids), temperature shift, light emission, new odor.
-- **Five Core Types:**
-  - **Synthesis:** $A + B \to AB$
-  - **Decomposition:** $AB \to A + B$
-  - **Single Replacement:** $A + BC \to AC + B$
-  - **Double Replacement:** $AB + CD \to AD + CB$
-  - **Combustion:** $\text{Fuel} + O_2 \to CO_2 + H_2O$
-- **Balancing Order:** Balance metals/other non-metals first $\to$ keep **polyatomic ions** ($SO_4^{2-}$, $NO_3^-$) together if unchanged $\to$ balance $H$ and $O$ last. Use the **even–odd doubling trick** when $O_2$ meets an odd oxygen count (e.g., $2C_2H_6 + 7O_2 \to 4CO_2 + 6H_2O$).
+### Chemistry: Reactions, Balancing & Labels
+- **Reaction Identification:**
+  - $1$ product from $2+$ reactants $\to$ **Synthesis**; $1$ reactant breaking apart $\to$ **Decomposition**.
+  - Free element + compound $\to$ **Single Replacement**; two compounds swapping partners $\to$ **Double Replacement**; fuel + $O_2 \to CO_2 + H_2O$ $\to$ **Combustion**.
+- **Balancing Order:** Metals/non-metals first $\to$ **polyatomic ions** ($SO_4^{2-}, NO_3^-$) as single units $\to$ $H$ and $O$ last.
+- **Label Safety & Agencies:**
+  - Inactive ingredients are ordered **highest to lowest by weight** (usually water first).
+  - Signal words from most to least severe: **DANGER $>$ WARNING $>$ CAUTION**.
+  - **DTI:** truthful labels & PS/ICC marks | **FDA:** cosmetic/chemical safety & registration | **DENR:** wastewater & hazardous waste disposal.
 
-### Household & Personal Care Labels
-- **Ingredient Order:** Listed from **highest to lowest by weight** (water is usually first in shampoos).
-- **Signal Words (High $\to$ Low Hazard):** **DANGER** (corrosive/toxic) $\to$ **WARNING** (moderate irritant) $\to$ **CAUTION** (mild).
-- **Key Actives & Hazards:**
-  - **Bleach ($NaOCl$):** Oxidizing disinfectant; **never mix with acids or ammonia** (releases toxic chlorine/chloramine gas).
-  - **Detergents:** Surfactants lift grease; phosphate runoff causes **eutrophication** (algal blooms).
-  - **Toothpaste ($NaF$):** Fluoride remineralizes enamel; silica is a mild abrasive.
-- **Philippine Agencies:** **DTI** (truthful labeling, PS/ICC marks), **FDA** (cosmetics & household hazardous substances), **DENR** (wastewater & hazardous waste disposal).
-
-## 3. High-Yield Biology & Ecology
-
-### Germ Theory (Louis Pasteur)
-- Overturned **Spontaneous Generation** (life from non-living matter) and **Miasma** ("bad air").
-- **Swan-Neck Flask:** Air entered, but dust/microbes stayed trapped in the S-curve $\to$ broth stayed sterile until tilted or broken.
-- **Applications:** **Pasteurization** ($60\text{–}72^\circ\text{C}$ mild heat kills pathogens, still needs refrigeration), **Antiseptic technique** (Lister), and **Attenuated vaccines** (anthrax, rabies).
-
-### Structural Organization & Cellular Energy
-- **8 Levels:** Chemical $\to$ **Cell** *(smallest living unit)* $\to$ Tissue $\to$ Organ $\to$ Organ System $\to$ Organism $\to$ Population & Community $\to$ Ecosystem & Biosphere.
-- **Structure–Function:** Biconcave RBCs (max $O_2$ surface area), thin alveoli (fast diffusion), intestinal villi (absorption), leaf stomata ($CO_2$/water regulation).
-- **Energy Cycle:** Photosynthesis (**chloroplasts**) stores solar energy in glucose; cellular respiration (**mitochondria**) converts glucose into **ATP**.
-
-### Homeostasis & Feedback Loops
-- **5 Loop Components:** Stimulus $\to$ Receptor $\to$ Control Center (e.g., hypothalamus) $\to$ Effector $\to$ Response.
-- **Negative Feedback (Stability):**
-  - *Too Hot ($> 37^\circ\text{C}$):* Sweating + **vasodilation**.
-  - *Too Cold ($< 37^\circ\text{C}$):* Shivering + **vasoconstriction** + thyroid hormones.
-  - *Blood Glucose:* **Insulin** lowers sugar; **glucagon** raises sugar.
-- **Positive Feedback (Amplifies Until Stop Event):** Childbirth contractions (**oxytocin**, stops at delivery), **blood clotting** (stops when wound seals), lactation.
+### Microbiology, Cell Energy & Homeostasis
+- **Pasteur's Breakthroughs:** **Pasteurization** (kills pathogens in milk/juice without boiling), **antiseptic technique** (Lister), **attenuated vaccines** (anthrax, rabies).
+- **Thermoregulation ($37^\circ\text{C}$, Hypothalamus):**
+  - **Too Hot:** Sweating + **vasodilation** $\to$ heat lost.
+  - **Too Cold:** Shivering + **vasoconstriction** + thyroid hormones $\to$ heat conserved/generated.
+- **Blood Glucose (Pancreas):** High sugar $\to$ **insulin** (cells absorb glucose); low sugar $\to$ **glucagon** (liver releases glucose).
+- **Positive Feedback:** **Oxytocin** during childbirth (ends at delivery) and **platelet cascade** (ends when clot seals wound).
 
 ### Organ Systems & Philippine Ecosystems
-- **Plant Transport:** **Xylem** moves water/minerals **upward**; **Phloem** moves sugars **two-way**.
-- **Human Case Studies:** Torn ACL (**skeletal + muscular**), Asthma attack (**respiratory + circulatory** — heart beats faster for scarce $O_2$), Vaccines (**immune + lymphatic** — B-cells make antibodies & memory cells).
-- **Ridge-to-Reef & Climate:** Upland deforestation causes siltation that smothers seagrass and coral reefs; warmer seas cause **coral bleaching** (loss of *zooxanthellae*).
-- **Mitigation vs. Adaptation:** **Mitigation** cuts greenhouse gases (renewables, blue carbon); **Adaptation** builds resilience (mangrove belts, MPAs like Tubbataha). Key laws: **RA 11038** (ENIPAS), **RA 9275** (Clean Water), **RA 9003** (Solid Waste).
+- **System Teamwork:**
+  - **Torn ACL:** **Skeletal** (ligament) injury forces **muscular** system to overcompensate.
+  - **Asthma Attack:** Narrowed **respiratory** airways force **circulatory** system (heart) to beat faster.
+  - **Vaccination:** **Immune** + **lymphatic** systems build antibodies and memory cells.
+- **Ridge-to-Reef & Climate Action:**
+  - Upland deforestation $\to$ soil erosion/siltation $\to$ smothers seagrass & coral reefs; warmer oceans $\to$ **coral bleaching** (loss of *zooxanthellae*).
+  - **Laws:** **RA 11038** (ENIPAS protected areas), **RA 9275** (Clean Water Act), **RA 9003** (Solid Waste Management).
 
-## 4. Watch-Out Exam Traps
-- **Boiling bubbles $\neq$ chemical reaction:** Boiling is a physical phase change; true chemical gas creates a *new* substance ($H_2$ or $CO_2$).
-- **Never change subscripts when balancing:** Changing $H_2O$ to $H_2O_2$ changes the substance completely.
-- **"Negative" $\neq$ bad:** Negative feedback simply *opposes* a deviation to restore balance.
-- **Pasteurization $\neq$ sterilization:** Mild heat preserves taste/nutrients, so pasteurized milk still spoils if unrefrigerated.
+## 3. Quick-Recall Drills
 
-## 5. Quick-Recall Drills
-- **Q1:** What gas produces a "pop" sound with a lit splint in an acid–metal reaction? Answer: ||Hydrogen gas ($H_2$)||
-- **Q2:** Which Philippine agency regulates cosmetic safety and household bleach registration? Answer: ||Food and Drug Administration (FDA)||
-- **Q3:** In Pasteur's swan-neck flask, why did the upright broth stay sterile even though air could enter? Answer: ||Airborne microbes and dust settled in the curved neck||
-- **Q4:** What is the smallest living unit in the hierarchy of biological organization? Answer: ||Cell||
-- **Q5:** Which hormone lowers high blood glucose after a meal? Answer: ||Insulin||
-- **Q6:** Why is blood clotting classified as positive feedback? Answer: ||Platelets attract more platelets, amplifying clotting until the wound seals||
-- **Q7:** Which plant vascular tissue carries sugars both upward and downward? Answer: ||Phloem||
-- **Q8:** During an asthma attack, which two organ systems are directly compensating together? Answer: ||Respiratory and circulatory systems||
-- **Q9:** What microscopic algae do corals expel during heat-induced coral bleaching? Answer: ||Zooxanthellae||
-- **Q10:** Is planting coastal *bakawan* mangroves to buffer typhoon storm surges an example of mitigation or adaptation? Answer: ||Adaptation||
+- **Q1:** Which gas turns clear limewater milky when an acid reacts with baking soda? Answer: ||Carbon dioxide ($CO_2$)||
+- **Q2:** Which Philippine agency regulates phosphate detergent runoff into rivers? Answer: ||DENR (Department of Environment and Natural Resources)||
+- **Q3:** In Pasteur's swan-neck flask, why did the upright broth stay sterile even though air could enter? Answer: ||Dust and airborne microbes were trapped in the S-shaped curve||
+- **Q4:** Which hormone lowers blood glucose after a meal? Answer: ||Insulin (from the pancreas)||
+- **Q5:** Which plant vascular tissue transports sugars in both upward and downward directions? Answer: ||Phloem||
+- **Q6:** Is planting mangrove belts to buffer typhoon storm surges an example of climate mitigation or adaptation? Answer: ||Climate adaptation (building resilience to impacts)||
 
 :::spoiler Mini Practice Check
-1. **Problem:** Balance $Fe + O_2 \to Fe_2O_3$.  
-   **Answer:** $4Fe + 3O_2 \to 2Fe_2O_3$ *(LCM of 2 and 3 O atoms is 6; 4 Fe and 6 O on both sides)*.
-2. **Problem:** On a bottle of toilet cleaner, the first ingredient is *Water* and the warning says **DANGER**. What does each tell you?  
-   **Answer:** Water is the heaviest ingredient by weight, and **DANGER** signals the highest hazard level (corrosive/toxic).
-3. **Problem:** Identify the receptor, control center, and effector when body temperature rises above $37^\circ\text{C}$.  
-   **Answer:** Receptor: thermoreceptors; Control center: hypothalamus; Effector: sweat glands and skin blood vessels (vasodilation).
-4. **Problem:** Why can upland logging kilometers away kill coastal coral reefs?  
-   **Answer:** Soil erosion washes silt downstream into coastal waters, blocking sunlight and smothering corals.
+1. **Balance:** $Fe + O_2 \to Fe_2O_3$.  
+   **Answer:** $4Fe + 3O_2 \to 2Fe_2O_3$ *(balance odd/even O using LCM 6, then balance Fe)*.
+2. **Safety:** Why should household bleach ($NaOCl$) never be mixed with an acidic toilet bowl cleaner ($HCl$)?  
+   **Answer:** It releases **toxic chlorine gas ($Cl_2$)** that damages eyes and lungs.
+3. **Homeostasis:** Identify the receptor, control center, and effector when shivering in a cold room.  
+   **Answer:** **Receptor:** skin thermoreceptors; **Control Center:** hypothalamus; **Effector:** skeletal muscles (shivering) and blood vessels (vasoconstriction).
+4. **Systems:** Why does heart rate rise during an asthma attack?  
+   **Answer:** Narrowed bronchioles reduce $O_2$ intake, so the **circulatory system** pumps faster to deliver scarce oxygen.
+5. **Ecology:** Explain why upland logging threatens coastal coral reefs.  
+   **Answer:** Eroded soil washes downstream as **sedimentation**, blocking sunlight and smothering corals.
 :::
