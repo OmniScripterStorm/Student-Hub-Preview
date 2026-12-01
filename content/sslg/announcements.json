@@ -1,20 +1,20 @@
 [
   {
-    "id": "new-announcements-7208",
+    "id": "new-announcements-4294",
     "category": "Academics",
     "priority": "normal",
     "publishedAt": "2026-12-01",
-    "title": "Student Hub",
-    "summary": "The Student Hub goes public!",
-    "body": "One place for all Scientians. A collaborative space where everyone can share their reviewers, aggregated in one place. After three months of development, the Student Hub is now online."
+    "title": "New Announcement",
+    "summary": "Summary…",
+    "body": "Test for autoupdate"
   },
   {
     "id": "new-announcements-9046",
     "category": "Academics",
     "priority": "featured",
-    "publishedAt": "2026-12-01",
+    "publishedAt": "2026-12-04",
     "title": "Term 2 Examination",
     "summary": "Term 2 Examination. Subjects and Location",
-    "body": "Reviewers have been posted about the following subjects:\n- General Science\n- Kasaysayan"
+    "body": "Reviewers have been posted about the following subjects:\n- Effective Communications\n- Mabisang Komunikasyon\n- General Science\n- General Mathematics"
   }
 ]
