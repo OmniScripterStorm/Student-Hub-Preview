@@ -184,12 +184,17 @@ Include custom SVGs whenever visual structure speeds up comprehension (Venn diag
 
 - **Location & Embedding:** Save under `content/assets/diagrams/<item-id>-<slug>.svg` and embed with `![Descriptive alt text](./assets/diagrams/<item-id>-<slug>.svg)`.
 - **Responsive Sizing:** Always include `viewBox="0 0 W H"` (e.g., `0 0 680 360`) and omit fixed pixel `width`/`height` attributes so `.md-img` scales cleanly on mobile and desktop.
-- **Theme-Safe Canvas:** Because SVGs loaded via `<img>` do not inherit the app's CSS variables or `.dark` class, always render an explicit light editorial background (`#faf8f4` or `#ffffff`) inside the `viewBox`.
+- **Theme-Safe Canvas:** Because SVGs loaded via `<img>` do not inherit the app's CSS variables or `.dark` class, always render an explicit light editorial background (`#faf8f4`) inside the `viewBox`.
+- **Editorial Textbook Craft (Avoid "AI Dashboard" SVGs):**
+  - **Draw on Open Paper:** Do **not** wrap every concept in rounded white `rx="8"` UI cards or loud pastel boxes. Draw directly on `#faf8f4` using whitespace and thin `1px` `#e4dfd5` divider rules.
+  - **Typography & Stroke Hierarchy:** Use `Georgia, serif` for figure titles (`FIG. 1 — ...`) paired with `system-ui, sans-serif` (`>= 11.5px`) for labels. Use `2px–2.4px` `#17211c` for primary figures and `1px` `#5c6660` (with `<circle r="2.5">` dot anchors) for leader/dimension lines.
+  - **Color Restraint & Hatching:** Keep `~85%` of the diagram in `#17211c` / `#5c6660` ink, using **at most 1–2 accents** (`#123c27`, `#b45309`, or `#b91c1c`) to highlight the key focal point, and prefer subtle `<pattern>` diagonal hatching over heavy solid fills.
+  - **Concise Labels & Real Geometry:** Keep SVG text to **1–4 word labels, symbols, and numbers** (leave full sentences for Markdown prose), and use smooth Bézier curves or Python-plotted coordinates for organic shapes and graphs.
 - **Hub Palette:**
-  - Background: `#faf8f4` (paper) / `#ffffff` (card)
+  - Background: `#faf8f4` (paper) / `#ffffff` (sparingly for high-contrast insets)
   - Ink & Rules: `#17211c` (primary), `#5c6660` (muted), `#e4dfd5` (borders/guides)
-  - Accents: Forest `#123c27` (fill `#e6f0eb`), Gold `#b45309` (fill `#fef3c7`), Crimson `#b91c1c` (fill `#fee2e2`), Teal `#0f766e` (fill `#ccfbf1`)
-- **Clarity:** Use `Plus Jakarta Sans, system-ui, sans-serif` at `>= 12px–14px` (for a ~680px `viewBox`), keep `24–32px` padding, and use pure vector primitives (`<rect>`, `<circle>`, `<path>`, `<line>`, `<text>`, `<marker>`) with no `<foreignObject>` or scripts.
+  - Accents: Forest `#123c27` (tint `#e6f0eb`), Gold `#b45309` (tint `#fef3c7`), Crimson `#b91c1c` (tint `#fee2e2`), Teal `#0f766e` (tint `#ccfbf1`)
+- **Clarity:** Keep `24px` outer margins and use pure vector primitives (`<rect>`, `<circle>`, `<path>`, `<line>`, `<text>`, `<pattern>`, `<marker>`) with no `<foreignObject>` or scripts.
 
 ---
 
