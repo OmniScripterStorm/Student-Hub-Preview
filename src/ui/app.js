@@ -65,6 +65,72 @@ function applyTheme(theme) {
   document.body.classList.toggle('dark', theme === 'dark');
 }
 
+/* -------------------- Subtle Web Audio UI Feedback -------------------- */
+
+let audioCtx = null;
+
+function isSoundEnabled() {
+  try {
+    return localStorage.getItem('tsh_sound') !== 'off';
+  } catch {
+    return true;
+  }
+}
+
+function applySoundUi() {
+  const btn = $('#btn-sound');
+  if (!btn) return;
+  const on = isSoundEnabled();
+  btn.classList.toggle('is-muted', !on);
+  btn.setAttribute('aria-pressed', String(on));
+  btn.title = on ? 'UI Sounds: On' : 'UI Sounds: Off';
+}
+
+function playTone(freq, duration = 0.06, type = 'sine', gainVal = 0.035, delay = 0) {
+  if (!isSoundEnabled()) return;
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    if (!audioCtx) audioCtx = new Ctx();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const now = audioCtx.currentTime + delay;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.008);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + duration + 0.01);
+  } catch {
+    // Ignore audio errors on restricted devices
+  }
+}
+
+const sfx = {
+  boot: () => {
+    // Editorial Bell (C5-E5-G5-D6) + Orbit Shimmer overtones
+    playTone(523.25, 0.24, 'sine', 0.045, 0.02);
+    playTone(659.25, 0.24, 'sine', 0.045, 0.11);
+    playTone(783.99, 0.26, 'triangle', 0.035, 0.20);
+    playTone(1174.66, 0.48, 'sine', 0.042, 0.29);
+    playTone(1567.98, 0.40, 'triangle', 0.018, 0.32);
+  },
+  flip: () => playTone(520, 0.045, 'triangle', 0.025),
+  tick: () => playTone(660, 0.035, 'sine', 0.02),
+  complete: () => {
+    playTone(587.33, 0.09, 'sine', 0.03, 0);
+    playTone(880, 0.14, 'sine', 0.035, 0.07);
+  },
+  sent: () => {
+    playTone(523.25, 0.08, 'sine', 0.03, 0);
+    playTone(783.99, 0.12, 'sine', 0.03, 0.06);
+  },
+};
+
 let statusTimer = null;
 
 function setStatusPill(offline, updatedCount = 0) {
@@ -104,13 +170,44 @@ function showTab(tabName) {
 
 /* -------------------- Mobile Strip & Sidebar -------------------- */
 
+function parseLocalDate(dateStr) {
+  if (typeof dateStr !== 'string') return null;
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(dateStr.trim());
+  if (m) {
+    return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  }
+  const d = new Date(dateStr);
+  if (Number.isNaN(d.getTime())) return null;
+  d.setHours(0, 0, 0, 0);
+  return d;
+}
+
+function getUpcomingCalendarEvents() {
+  const list = sslgData?.calendar;
+  if (!Array.isArray(list)) return [];
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const todayMs = today.getTime();
+
+  return list
+    .map((evt) => {
+      const d = parseLocalDate(evt.date);
+      const ms = d ? d.getTime() : Number.MAX_SAFE_INTEGER;
+      return { evt, ms, isToday: Boolean(d && ms === todayMs) };
+    })
+    .filter((item) => item.ms >= todayMs)
+    .sort((a, b) => a.ms - b.ms);
+}
+
 function renderMobileStrip() {
   const strip = $('#mobile-strip');
   if (!strip || !sslgData?.calendar) return;
-  strip.innerHTML = sslgData.calendar
-    .map((evt) => {
+  const upcoming = getUpcomingCalendarEvents();
+  strip.style.display = upcoming.length ? '' : 'none';
+  strip.innerHTML = upcoming
+    .map(({ evt, isToday }) => {
       const { mon, day } = formatDateBox(evt.date);
-      return `<div class="strip-chip"><span class="strip-date">${esc(mon)} ${esc(day)}</span><span>${esc(evt.title)}</span></div>`;
+      return `<div class="strip-chip${isToday ? ' is-today' : ''}"><span class="strip-date">${esc(mon)} ${esc(day)}</span><span>${esc(evt.title)}</span></div>`;
     })
     .join('');
 }
@@ -118,27 +215,26 @@ function renderMobileStrip() {
 function renderSidebarCalendar() {
   const container = $('#sidebar-calendar');
   if (!container || !sslgData?.calendar) return;
-  const completed = getCompletedEvents();
+  const upcoming = getUpcomingCalendarEvents();
 
-  container.innerHTML = sslgData.calendar
-    .map((evt) => {
+  if (!upcoming.length) {
+    container.innerHTML = '<p class="muted-sm">No upcoming events.</p>';
+    return;
+  }
+
+  container.innerHTML = upcoming
+    .map(({ evt, isToday }) => {
       const { mon, day } = formatDateBox(evt.date);
-      const isDone = completed.has(evt.id);
       return `
-        <div class="deadline ${isDone ? 'done' : ''}">
+        <div class="deadline${isToday ? ' is-today' : ''}">
           <div class="date-box">${esc(mon)}<br/>${esc(day)}</div>
           <div style="flex:1">
-            <strong>${esc(evt.title)}</strong>
+            <strong>${esc(evt.title)}${isToday ? ' <span class="today-badge">Today</span>' : ''}</strong>
             <div class="deadline-meta">${esc(evt.time || '')}${evt.location ? ` • ${esc(evt.location)}` : ''}</div>
           </div>
-          <input type="checkbox" ${isDone ? 'checked' : ''} data-evt-id="${esc(evt.id)}" title="Mark complete" aria-label="Mark ${esc(evt.title)} complete" />
         </div>`;
     })
     .join('');
-
-  container.querySelectorAll('input[data-evt-id]').forEach((cb) => {
-    cb.addEventListener('change', () => toggleCompletedEvent(cb.dataset.evtId));
-  });
 }
 
 /* -------------------- Bulletin Tab -------------------- */
@@ -181,10 +277,13 @@ function renderBulletin() {
 
   const leadHtml = featured
     ? `
-      <article class="lead-story">
-        <div class="section-kicker">Featured Dispatch • ${esc(featured.category || 'SSLG')}</div>
+      <article class="lead-story dispatch-memo">
+        <div class="dispatch-memo-bar">
+          <span>${esc(featured.category || 'SSLG')}</span>
+          ${(featured.publishedAt || featured.author) ? `<span class="dispatch-memo-meta">${esc([featured.author, featured.publishedAt].filter(Boolean).join(' • '))}</span>` : ''}
+        </div>
         <h1>${esc(featured.title)}</h1>
-        <p class="lead-body">${esc(featured.summary || '')}</p>
+        ${featured.summary ? `<p class="lead-body">${esc(featured.summary)}</p>` : ''}
         <div class="prose">${renderMathInHtml(featured.bodyHtml || '')}</div>
         <div class="lead-actions">
           <button class="btn-outline" type="button" data-nav="#/vault">Study Vault &rarr;</button>
@@ -192,15 +291,10 @@ function renderBulletin() {
         </div>
       </article>`
     : `
-      <article class="lead-story">
-        <div class="section-kicker">Grade 11 Academic Companion</div>
-        <h1>Welcome to The TagSci Student Hub</h1>
-        <p class="lead-body">No campus announcements right now. Jump straight into your Grade 11 reviewers or active recall decks.</p>
-        <div class="lead-actions">
-          <button class="btn-outline" type="button" data-nav="#/vault">Study Vault &rarr;</button>
-          <button class="btn-ghost" type="button" data-nav="#/flashcards">Active Recall</button>
-        </div>
-      </article>`;
+      <div class="page-header">
+        <h1>The TagSci Student Hub</h1>
+        <p class="page-sub">No announcements right now.</p>
+      </div>`;
 
   const dispatchesHtml = otherAnnouncements.length
     ? `
@@ -372,12 +466,9 @@ function renderVault() {
   });
 
   container.innerHTML = `
-    <div class="lead-story">
-      <div class="section-kicker">Grade 11 Archive</div>
+    <div class="page-header">
       <h1>Study Vault</h1>
-      <p class="lead-body">
-        Filter by resource type and subject to read Grade 11 reviewers, modules, and formula sheets in one distraction-free reader.
-      </p>
+      <p class="page-sub">Reviewers, modules, and formula sheets.</p>
     </div>
 
     <div class="filter-bar filter-bar-upper" aria-label="Resource Type Filter">
@@ -548,6 +639,7 @@ function rateCurrentCard(quality) {
   drillState.flipped = false;
   drillState.reviewed += 1;
   renderFlashcards();
+  scrollPageTop();
 }
 
 function undoLastRating() {
@@ -613,6 +705,7 @@ function selectMcqChoice(choiceIdx) {
   if (!q) return;
   if (drillState.mode === 'practice' && drillState.answers[q.id] !== undefined) return;
   drillState.answers[q.id] = choiceIdx;
+  sfx.tick();
   renderFlashcards();
 }
 
@@ -631,7 +724,9 @@ function submitTestSession() {
   }
   const pct = Math.round((correct / Math.max(1, total)) * 100);
   state.saveTestResult(drillState.test.id, { score: correct, total, pct, missedIds });
+  sfx.complete();
   renderFlashcards();
+  scrollPageTop();
 }
 
 function renderMcqExcerpt(q) {
@@ -708,7 +803,7 @@ function renderFlashcardDeckStage(container, deck) {
       </div>
       <div class="section-kicker">${esc(deck.subjectName)} • ${esc(deck.title)}</div>
 
-      <div class="flashcard-face" id="flashcard-face" role="button" tabindex="0" aria-label="Flip flashcard">
+      <div class="flashcard-face${drillState.flipped ? ' is-flipped' : ''}" id="flashcard-face" role="button" tabindex="0" aria-label="Flip flashcard">
         <span class="muted-xs" style="margin-bottom:8px;">${drillState.flipped ? 'ANSWER' : 'PROMPT • Tap to flip'}</span>
         <h2>${renderMathInHtml(esc(drillState.flipped ? card.back : card.front))}</h2>
       </div>
@@ -748,6 +843,7 @@ function renderFlashcardDeckStage(container, deck) {
 
   const flip = () => {
     drillState.flipped = !drillState.flipped;
+    sfx.flip();
     renderFlashcards();
   };
 
@@ -973,6 +1069,7 @@ function renderFlashcards() {
         btn.addEventListener('click', () => {
           drillState.index = Number(btn.dataset.jumpQ);
           renderFlashcards();
+          scrollPageTop();
         });
       });
       container.querySelectorAll('[data-choice]').forEach((btn) => {
@@ -982,12 +1079,14 @@ function renderFlashcards() {
         if (drillState.index > 0) {
           drillState.index -= 1;
           renderFlashcards();
+          scrollPageTop();
         }
       });
       $('#btn-next-q')?.addEventListener('click', () => {
         if (drillState.index < drillState.questions.length - 1) {
           drillState.index += 1;
           renderFlashcards();
+          scrollPageTop();
         }
       });
       $('#btn-submit-test')?.addEventListener('click', submitTestSession);
@@ -1002,12 +1101,9 @@ function renderFlashcards() {
   );
 
   container.innerHTML = `
-    <div class="lead-story">
-      <div class="section-kicker">Spaced Repetition &amp; Mock Exams • Grade 11</div>
+    <div class="page-header">
       <h1>Active Recall</h1>
-      <p class="lead-body">
-        Review <strong>Flashcard Decks</strong> with SM-2 spaced repetition, or take <strong>MCQ Tests</strong> in Practice or timed Exam Mode.
-      </p>
+      <p class="page-sub">Flashcard decks and MCQ practice tests.</p>
     </div>
 
     <div class="filter-bar">
@@ -1194,11 +1290,8 @@ function renderSSLG() {
 
   container.innerHTML = `
     <section class="lead-story hotline-card">
-      <div class="section-kicker">Direct Line • Grade 11</div>
       <h1>Representative Hotline</h1>
-      <p class="lead-body">
-        Reach your Grade 11 SSLG Representatives for classroom concerns, exam schedules, or student welfare support. Anonymous submissions are supported.
-      </p>
+      <p class="lead-body">Message your Grade 11 SSLG reps.</p>
 
       <div class="filter-bar" style="margin-bottom:12px;" role="group" aria-label="Hotline Category">
         ${categories
@@ -1214,7 +1307,6 @@ function renderSSLG() {
           <input type="checkbox" id="hl-anon" />
           <span>Send anonymously</span>
         </label>
-        <span class="muted-xs">Delivered directly to SSLG</span>
       </div>
 
       <div class="hotline-grid-2" id="hl-sender-wrap">
@@ -1329,6 +1421,7 @@ function renderSSLG() {
 
       localStorage.setItem('tsh_hotline_until', String(Date.now() + 60_000));
       if (msgEl) msgEl.value = '';
+      sfx.sent();
       if (statusEl) {
         statusEl.className = 'hotline-status ok';
         statusEl.textContent = 'Sent! Your Grade 11 SSLG Representative has received your message.';
@@ -1400,6 +1493,12 @@ async function handleSearchInput(query) {
 
 /* -------------------- Router -------------------- */
 
+function scrollPageTop() {
+  window.scrollTo({ top: 0, behavior: 'auto' });
+  document.documentElement.scrollTop = 0;
+  document.body.scrollTop = 0;
+}
+
 function handleRoute(route) {
   const { view, params } = route;
 
@@ -1452,6 +1551,12 @@ function handleRoute(route) {
     activeAnnouncementId = null;
     showTab('bulletin');
     renderBulletin();
+  }
+
+  const hasGuideFocus =
+    (view === 'guidebook' && params[0]) || (view === 'sslg' && params[0] === 'guidebook' && params[1]);
+  if (!hasGuideFocus) {
+    scrollPageTop();
   }
 }
 
@@ -1642,9 +1747,17 @@ async function boot() {
   // Lock persisted grade to Grade 11 while G11-only
   state.setSelectedGrade(ACTIVE_GRADE);
   applyTheme(state.getTheme());
+  applySoundUi();
   setupPwaPrompt();
 
   // Wire global controls
+  $('#btn-sound')?.addEventListener('click', () => {
+    const next = !isSoundEnabled();
+    try { localStorage.setItem('tsh_sound', next ? 'on' : 'off'); } catch {}
+    applySoundUi();
+    if (next) sfx.tick();
+  });
+
   $('#btn-theme')?.addEventListener('click', () => {
     const next = document.body.classList.contains('dark') ? 'light' : 'dark';
     state.setTheme(next);
@@ -1765,6 +1878,120 @@ async function boot() {
     }
   });
 
+  initInAppBrowserBanner();
+  const loaderStart = performance.now();
+  if (isSoundEnabled()) {
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (Ctx) {
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === 'running') {
+          sfx.function initInAppBrowserBanner() {
+  const banner = $('#iab-banner');
+  if (!banner) return;
+  try {
+    if (sessionStorage.getItem('tsh_iab_dismissed') === '1') return;
+  } catch {}
+
+  const ua = navigator.userAgent || '';
+  const isMessengerOrFB = /FBAN|FBAV|FB_IAB|FBMD|FBIOS|Messenger|Orca-Android/i.test(ua);
+  if (!isMessengerOrFB) return;
+
+  const isAndroid = /Android/i.test(ua);
+  const currentUrl = window.location.href;
+  const intentUrl = `intent://${window.location.host}${window.location.pathname}${window.location.search}${window.location.hash}#Intent;scheme=https;S.browser_fallback_url=${encodeURIComponent(currentUrl)};end`;
+
+  const message = isAndroid
+    ? '<strong>Opened in Messenger.</strong> Open in Chrome or your default browser for offline mode &amp; PWA install.'
+    : '<strong>Opened in Messenger.</strong> Tap <strong>&ctdot;</strong> &rarr; <strong>Open in External Browser</strong> (Safari) to install &amp; save offline.';
+
+  banner.innerHTML = `
+    <div class="wrap iab-banner-inner">
+      <div class="iab-banner-text">${message}</div>
+      <div class="iab-banner-actions">
+        ${isAndroid ? `<a class="btn-outline" style="margin-top:0;" href="${esc(intentUrl)}">Open in Browser</a>` : ''}
+        <button class="btn-ghost" type="button" id="iab-copy-link">Copy Link</button>
+        <button class="ctrl-btn iab-close" type="button" id="iab-dismiss" aria-label="Dismiss">&times;</button>
+      </div>
+    </div>`;
+  banner.hidden = false;
+
+  $('#iab-copy-link')?.addEventListener('click', async () => {
+    const btn = $('#iab-copy-link');
+    try {
+      await navigator.clipboard.writeText(currentUrl);
+      if (btn) btn.textContent = 'Copied!';
+    } catch {
+      if (btn) btn.textContent = 'Copy failed';
+    }
+  });
+
+  $('#iab-dismiss')?.addEventListener('click', () => {
+    banner.hidden = true;
+    try {
+      sessionStorage.setItem('tsh_iab_dismissed', '1');
+    } catch {}
+  });
+}
+
+boot();
+        } else {
+          audioCtx.resume().then(() => {
+            if (audioCtx.state === 'running' && $('#app-loader')) sfx.function initInAppBrowserBanner() {
+  const banner = $('#iab-banner');
+  if (!banner) return;
+  try {
+    if (sessionStorage.getItem('tsh_iab_dismissed') === '1') return;
+  } catch {}
+
+  const ua = navigator.userAgent || '';
+  const isMessengerOrFB = /FBAN|FBAV|FB_IAB|FBMD|FBIOS|Messenger|Orca-Android/i.test(ua);
+  if (!isMessengerOrFB) return;
+
+  const isAndroid = /Android/i.test(ua);
+  const currentUrl = window.location.href;
+  const intentUrl = `intent://${window.location.host}${window.location.pathname}${window.location.search}${window.location.hash}#Intent;scheme=https;S.browser_fallback_url=${encodeURIComponent(currentUrl)};end`;
+
+  const message = isAndroid
+    ? '<strong>Opened in Messenger.</strong> Open in Chrome or your default browser for offline mode &amp; PWA install.'
+    : '<strong>Opened in Messenger.</strong> Tap <strong>&ctdot;</strong> &rarr; <strong>Open in External Browser</strong> (Safari) to install &amp; save offline.';
+
+  banner.innerHTML = `
+    <div class="wrap iab-banner-inner">
+      <div class="iab-banner-text">${message}</div>
+      <div class="iab-banner-actions">
+        ${isAndroid ? `<a class="btn-outline" style="margin-top:0;" href="${esc(intentUrl)}">Open in Browser</a>` : ''}
+        <button class="btn-ghost" type="button" id="iab-copy-link">Copy Link</button>
+        <button class="ctrl-btn iab-close" type="button" id="iab-dismiss" aria-label="Dismiss">&times;</button>
+      </div>
+    </div>`;
+  banner.hidden = false;
+
+  $('#iab-copy-link')?.addEventListener('click', async () => {
+    const btn = $('#iab-copy-link');
+    try {
+      await navigator.clipboard.writeText(currentUrl);
+      if (btn) btn.textContent = 'Copied!';
+    } catch {
+      if (btn) btn.textContent = 'Copy failed';
+    }
+  });
+
+  $('#iab-dismiss')?.addEventListener('click', () => {
+    banner.hidden = true;
+    try {
+      sessionStorage.setItem('tsh_iab_dismissed', '1');
+    } catch {}
+  });
+}
+
+boot();
+          }).catch(() => {});
+        }
+      }
+    } catch {}
+  }
+
   try {
     const bootInfo = await hub.init();
     setStatusPill(bootInfo.offline, bootInfo.updatedShards.length);
@@ -1785,7 +2012,64 @@ async function boot() {
         <h1>Could not load Student Hub data</h1>
         <p class="lead-body">Make sure you are serving the built <code>dist/</code> folder over HTTP/HTTPS (not <code>file://</code>).</p>
       </div>`;
+  } finally {
+    const loader = $('#app-loader');
+    if (loader) {
+      const remaining = Math.max(0, 750 - (performance.now() - loaderStart));
+      setTimeout(() => {
+        loader.classList.add('is-done');
+        setTimeout(() => loader.remove(), 260);
+      }, remaining);
+    }
   }
+}
+
+function initInAppBrowserBanner() {
+  const banner = $('#iab-banner');
+  if (!banner) return;
+  try {
+    if (sessionStorage.getItem('tsh_iab_dismissed') === '1') return;
+  } catch {}
+
+  const ua = navigator.userAgent || '';
+  const isMessengerOrFB = /FBAN|FBAV|FB_IAB|FBMD|FBIOS|Messenger|Orca-Android/i.test(ua);
+  if (!isMessengerOrFB) return;
+
+  const isAndroid = /Android/i.test(ua);
+  const currentUrl = window.location.href;
+  const intentUrl = `intent://${window.location.host}${window.location.pathname}${window.location.search}${window.location.hash}#Intent;scheme=https;S.browser_fallback_url=${encodeURIComponent(currentUrl)};end`;
+
+  const message = isAndroid
+    ? '<strong>Opened in Messenger.</strong> Open in Chrome or your default browser for offline mode &amp; PWA install.'
+    : '<strong>Opened in Messenger.</strong> Tap <strong>&ctdot;</strong> &rarr; <strong>Open in External Browser</strong> (Safari) to install &amp; save offline.';
+
+  banner.innerHTML = `
+    <div class="wrap iab-banner-inner">
+      <div class="iab-banner-text">${message}</div>
+      <div class="iab-banner-actions">
+        ${isAndroid ? `<a class="btn-outline" style="margin-top:0;" href="${esc(intentUrl)}">Open in Browser</a>` : ''}
+        <button class="btn-ghost" type="button" id="iab-copy-link">Copy Link</button>
+        <button class="ctrl-btn iab-close" type="button" id="iab-dismiss" aria-label="Dismiss">&times;</button>
+      </div>
+    </div>`;
+  banner.hidden = false;
+
+  $('#iab-copy-link')?.addEventListener('click', async () => {
+    const btn = $('#iab-copy-link');
+    try {
+      await navigator.clipboard.writeText(currentUrl);
+      if (btn) btn.textContent = 'Copied!';
+    } catch {
+      if (btn) btn.textContent = 'Copy failed';
+    }
+  });
+
+  $('#iab-dismiss')?.addEventListener('click', () => {
+    banner.hidden = true;
+    try {
+      sessionStorage.setItem('tsh_iab_dismissed', '1');
+    } catch {}
+  });
 }
 
 boot();
