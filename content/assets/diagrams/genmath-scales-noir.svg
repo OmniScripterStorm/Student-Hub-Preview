@@ -1,54 +1,53 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 310" role="img" aria-labelledby="noir-title noir-desc">
-  <title id="noir-title">Stevens' Four Scales of Measurement (NOIR Hierarchy)</title>
-  <desc id="noir-desc">Four cumulative levels from Nominal to Ordinal to Interval to Ratio, showing each added mathematical property.</desc>
+  <title id="noir-title">NOIR Levels of Measurement Staircase</title>
+  <desc id="noir-desc">Ascending four-step measurement hierarchy from Nominal to Ordinal, Interval, and Ratio, showing cumulative mathematical properties.</desc>
   <defs>
+    <pattern id="hatch-noir" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#123c27" stroke-width="1" opacity="0.22" />
+    </pattern>
     <style>
-      .bg { fill: #faf8f4; }
-      .title { font: 700 16px system-ui, -apple-system, sans-serif; fill: #17211c; }
-      .sub { font: 500 12px system-ui, -apple-system, sans-serif; fill: #5c6660; }
-      .hdr { font: 700 14px system-ui, -apple-system, sans-serif; }
-      .txt { font: 600 12px system-ui, -apple-system, sans-serif; fill: #17211c; }
-      .ex { font: 500 11.5px system-ui, -apple-system, sans-serif; fill: #5c6660; }
+      .paper { fill: #faf8f4; }
+      .kicker { font: 700 10px system-ui, -apple-system, sans-serif; letter-spacing: 0.1em; fill: #5c6660; }
+      .fig-title { font: 700 17px Georgia, 'Times New Roman', serif; fill: #17211c; }
+      .step-title { font: 700 13px system-ui, -apple-system, sans-serif; fill: #17211c; }
+      .prop { font: 600 11px system-ui, -apple-system, sans-serif; fill: #123c27; }
+      .ex { font: 500 10.5px system-ui, -apple-system, sans-serif; fill: #5c6660; }
+      .rule { stroke: #d8d1c5; stroke-width: 1; }
     </style>
   </defs>
 
-  <rect class="bg" width="680" height="310" rx="8" />
-  <text class="title" x="24" y="32">Scales of Measurement: Cumulative NOIR Hierarchy</text>
-  <text class="sub" x="24" y="52">Each higher level keeps all properties below it and adds one new mathematical capability.</text>
+  <rect class="paper" width="680" height="310" rx="6" />
+  <text class="kicker" x="28" y="28">FIG. 1 &#x2022; LEVELS OF MEASUREMENT</text>
+  <text class="fig-title" x="28" y="48">The NOIR Hierarchy (Each Step Adds a Property)</text>
+  <line class="rule" x1="28" y1="60" x2="652" y2="60" />
 
-  <!-- 1. Nominal -->
-  <rect x="24" y="70" width="150" height="218" rx="8" fill="#ffffff" stroke="#e4dfd5" stroke-width="1.8" />
-  <text class="hdr" x="99" y="96" text-anchor="middle" fill="#17211c">1. Nominal</text>
-  <text class="txt" x="99" y="124" text-anchor="middle">Categories Only</text>
-  <text class="txt" x="99" y="144" text-anchor="middle">(= or &#x2260;)</text>
-  <text class="ex" x="99" y="182" text-anchor="middle">Mode, Frequencies</text>
-  <text class="ex" x="99" y="220" text-anchor="middle">Ex: Blood type,</text>
-  <text class="ex" x="99" y="238" text-anchor="middle">SHS strand, ID #</text>
+  <!-- Ascending staircase baseline (steps at y=264, 222, 180, 138) -->
+  <polyline points="32,264 184,264 184,222 336,222 336,180 488,180 488,138 648,138" fill="none" stroke="#17211c" stroke-width="2.2" />
 
-  <!-- 2. Ordinal -->
-  <rect x="184" y="70" width="150" height="218" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.8" />
-  <text class="hdr" x="259" y="96" text-anchor="middle" fill="#b45309">2. Ordinal</text>
-  <text class="txt" x="259" y="124" text-anchor="middle">+ Meaningful Order</text>
-  <text class="txt" x="259" y="144" text-anchor="middle">(&lt; or &gt;)</text>
-  <text class="ex" x="259" y="182" text-anchor="middle">Median, Percentiles</text>
-  <text class="ex" x="259" y="220" text-anchor="middle">Ex: Likert 1&#x2013;5,</text>
-  <text class="ex" x="259" y="238" text-anchor="middle">Honors rank, S/M/L</text>
+  <!-- Step 1: Nominal -->
+  <circle cx="108" cy="264" r="3" fill="#17211c" />
+  <text class="step-title" x="40" y="220">1. Nominal</text>
+  <text class="prop" x="40" y="236">+ Categories only</text>
+  <text class="ex" x="40" y="252">e.g. Hair color, ID #</text>
 
-  <!-- 3. Interval -->
-  <rect x="344" y="70" width="150" height="218" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.8" />
-  <text class="hdr" x="419" y="96" text-anchor="middle" fill="#0f766e">3. Interval</text>
-  <text class="txt" x="419" y="124" text-anchor="middle">+ Equal Intervals</text>
-  <text class="txt" x="419" y="144" text-anchor="middle">(Arbitrary Zero)</text>
-  <text class="ex" x="419" y="182" text-anchor="middle">Mean, Std. Dev.</text>
-  <text class="ex" x="419" y="220" text-anchor="middle">Ex: Temp (&#x00B0;C, &#x00B0;F),</text>
-  <text class="ex" x="419" y="238" text-anchor="middle">Calendar years, IQ</text>
+  <!-- Step 2: Ordinal -->
+  <circle cx="260" cy="222" r="3" fill="#17211c" />
+  <text class="step-title" x="192" y="178">2. Ordinal</text>
+  <text class="prop" x="192" y="194">+ Ranked order</text>
+  <text class="ex" x="192" y="210">e.g. 1st / 2nd, Likert</text>
 
-  <!-- 4. Ratio -->
-  <rect x="504" y="70" width="152" height="218" rx="8" fill="#e6f0eb" stroke="#123c27" stroke-width="2" />
-  <text class="hdr" x="580" y="96" text-anchor="middle" fill="#123c27">4. Ratio</text>
-  <text class="txt" x="580" y="124" text-anchor="middle">+ True Zero</text>
-  <text class="txt" x="580" y="144" text-anchor="middle">(Valid Ratios &#x00D7;, &#x00F7;)</text>
-  <text class="ex" x="580" y="182" text-anchor="middle">All Math Valid</text>
-  <text class="ex" x="580" y="220" text-anchor="middle">Ex: Height, Mass,</text>
-  <text class="ex" x="580" y="238" text-anchor="middle">Age, Time, Income</text>
+  <!-- Step 3: Interval -->
+  <circle cx="412" cy="180" r="3" fill="#b45309" />
+  <text class="step-title" x="344" y="136" style="fill:#b45309;">3. Interval</text>
+  <text class="prop" x="344" y="152" style="fill:#b45309;">+ Equal gaps (no 0)</text>
+  <text class="ex" x="344" y="168">e.g. &#x00B0;C, Calendar year</text>
+
+  <!-- Step 4: Ratio (hatched highlight) -->
+  <rect x="492" y="140" width="154" height="124" fill="url(#hatch-noir)" />
+  <circle cx="568" cy="138" r="3.5" fill="#123c27" />
+  <text class="step-title" x="498" y="92" style="fill:#123c27;">4. Ratio</text>
+  <text class="prop" x="498" y="109">+ True zero (ratios!)</text>
+  <text class="ex" x="498" y="125">e.g. Mass, Height, Age</text>
+
+  <text class="ex" x="340" y="294" text-anchor="middle">Only Ratio data has a true zero, allowing statements like "twice as heavy" or "half as tall."</text>
 </svg>
