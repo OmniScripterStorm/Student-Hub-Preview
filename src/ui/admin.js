@@ -151,10 +151,10 @@ export async function openAdminStudio({ sslgData, gradeData, onClose }) {
     root.innerHTML = `
       <div class="admin-login-wrap">
         <div class="admin-login-card">
-          <div class="section-kicker">TagSci SSLG • Admin</div>
+          <div class="section-kicker">TagSci • Admin</div>
           <h1>Admin Studio</h1>
           <p class="muted-sm" style="margin-bottom:14px;">
-            Enter the SSLG Admin Passcode to edit and publish Study Hub content.
+            Enter the Admin Passcode to edit and publish Study Hub content.
           </p>
           <form id="adm-login-form">
             <div class="admin-field">
@@ -232,7 +232,7 @@ export async function openAdminStudio({ sslgData, gradeData, onClose }) {
         term: r.term || (isSHS(r.grade || 'G11') ? 'T2' : ''),
         quarter: r.quarter || '',
         title: r.title || '',
-        author: r.author || 'SSLG',
+        author: r.author || 'Academic Committee',
         tags: Array.isArray(r.tags) ? r.tags.join(', ') : (r.tags || ''),
         attachment: r.attachment || '',
         formulas: (r.formulas || []).map((f) => ({ ...f })),
@@ -996,7 +996,7 @@ export async function openAdminStudio({ sslgData, gradeData, onClose }) {
             term: 'T2',
             quarter: '',
             title: 'Untitled Material',
-            author: 'SSLG',
+            author: 'Academic Committee',
             tags: '',
             attachment: '',
             formulas: [],

@@ -1,14 +1,14 @@
 [
   {
     "id": "acad-comm",
-    "name": "SSLG Academic & Student Welfare Committee",
+    "name": "Academic & Student Welfare Committee",
     "description": "Curates Grades 7-12 reviewers, organizes peer tutoring, and handles academic concerns.",
-    "feedbackUrl": "https://forms.gle/sslg-feedback-placeholder"
+    "feedbackUrl": "https://forms.gle/feedback-placeholder"
   },
   {
     "id": "tech-comm",
     "name": "Student Hub Maintainers",
     "description": "Maintains offline PWA infrastructure, content builds, and accessibility.",
-    "feedbackUrl": "https://github.com/tagsci-sslg/student-hub/issues/new"
+    "feedbackUrl": "https://github.com/OmniScripterStorm/Student-Hub/issues/new"
   }
 ]

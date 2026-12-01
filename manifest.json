@@ -1,7 +1,7 @@
 {
   "name": "TagSci Student Hub",
   "short_name": "TagSci Hub",
-  "description": "Offline-first SSLG & Grade 11 Academic Hub for Taguig Science High School.",
+  "description": "Offline-first Grade 11 Academic Hub for Taguig Science High School.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -9,9 +9,9 @@
   "theme_color": "#123c27",
   "icons": [
     {
-      "src": "./assets/tagsci-logo.png",
-      "sizes": "512x512",
-      "type": "image/png",
+      "src": "./assets/orbit-mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
       "purpose": "any maskable"
     }
   ]

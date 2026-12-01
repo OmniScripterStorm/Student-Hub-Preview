@@ -318,7 +318,7 @@ export function compileReviewerFromMd(rawMd, sourceName) {
     attachment: String(meta.attachment || meta.pdf || '').trim(),
     term: meta.term || '',
     quarter: meta.quarter || '',
-    author: meta.author || 'SSLG',
+    author: meta.author || 'Academic Committee',
     tags,
     formulas,
     body,
@@ -378,9 +378,9 @@ export function compileGuidebookFromMd(rawMd) {
       grade: 'all',
       subject: 'Guidebook',
       title,
-      tags: ['guidebook', 'sslg', 'policy'],
+      tags: ['guidebook', 'policy'],
       excerpt: stripHtml(bodyHtml).slice(0, 140),
-      route: `#/sslg/guidebook/${secId}`,
+      route: `#/guidebook/${secId}`,
     });
   }
 

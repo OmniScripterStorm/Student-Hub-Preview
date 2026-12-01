@@ -256,7 +256,7 @@ function renderBulletin() {
             <button class="btn-ghost" type="button" id="btn-back-bulletin">&larr; Back to Bulletin</button>
             <span class="tag tag-forest">${esc(ann.category || 'Notice')}</span>
           </div>
-          <div class="section-kicker">SSLG Dispatch${ann.publishedAt ? ` • ${esc(ann.publishedAt)}` : ''}</div>
+          <div class="section-kicker">Dispatch${ann.publishedAt ? ` • ${esc(ann.publishedAt)}` : ''}</div>
           <h1>${esc(ann.title)}</h1>
           ${ann.summary ? `<p class="lead-body" style="margin-top:6px;">${esc(ann.summary)}</p>` : ''}
           <div class="prose">${renderMathInHtml(ann.bodyHtml || '')}</div>
@@ -279,7 +279,7 @@ function renderBulletin() {
     ? `
       <article class="lead-story dispatch-memo">
         <div class="dispatch-memo-bar">
-          <span>${esc(featured.category || 'SSLG')}</span>
+          <span>${esc(featured.category || 'Dispatch')}</span>
           ${(featured.publishedAt || featured.author) ? `<span class="dispatch-memo-meta">${esc([featured.author, featured.publishedAt].filter(Boolean).join(' • '))}</span>` : ''}
         </div>
         <h1>${esc(featured.title)}</h1>
@@ -303,7 +303,7 @@ function renderBulletin() {
         ${otherAnnouncements
           .map(
             (a) => `
-          <div class="article-row" data-nav="#/sslg/announcement/${esc(a.id)}">
+          <div class="article-row" data-nav="#/announcement/${esc(a.id)}">
             <div>
               <h3>${esc(a.title)}</h3>
               <p>${esc(a.summary || '')}</p>
@@ -415,7 +415,7 @@ function renderVault() {
           </div>
           <div class="section-kicker">${esc(typeLabel)} • ${esc(rev.subjectName)}${(rev.term || rev.quarter) ? ` • ${esc(rev.term || rev.quarter)}` : ''} • Grade 11</div>
           <h1>${esc(rev.title)}</h1>
-          <p class="muted-xs" style="margin-bottom: 12px;">By ${esc(rev.author || 'SSLG Academic Committee')}</p>
+          <p class="muted-xs" style="margin-bottom: 12px;">By ${esc(rev.author || 'Academic Committee')}</p>
           ${attachmentHtml}
           ${formulasHtml}
           <div class="prose">${renderMathInHtml(rev.bodyHtml || '')}</div>
@@ -1223,12 +1223,23 @@ function renderGuidebook(focusSectionId = null) {
     </div>
 
     <article class="guidebook-folio">
-      <img src="./assets/tagsci-logo.png" alt="" aria-hidden="true" class="guidebook-watermark guidebook-watermark-top" />
-      <img src="./assets/tagsci-logo.png" alt="" aria-hidden="true" class="guidebook-watermark guidebook-watermark-bottom" />
-
+      <svg class="guidebook-watermark guidebook-watermark-top" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <ellipse class="orbit-e1" cx="18" cy="18" rx="12" ry="4.8" stroke="var(--forest)" stroke-width="1.3" />
+        <ellipse class="orbit-e2" cx="18" cy="18" rx="12" ry="4.8" stroke="var(--forest)" stroke-width="1.3" opacity="0.65" />
+        <circle cx="18" cy="18" r="2.2" fill="var(--gold)" />
+      </svg>
+      <svg class="guidebook-watermark guidebook-watermark-bottom" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <ellipse class="orbit-e1" cx="18" cy="18" rx="12" ry="4.8" stroke="var(--forest)" stroke-width="1.3" />
+        <ellipse class="orbit-e2" cx="18" cy="18" rx="12" ry="4.8" stroke="var(--forest)" stroke-width="1.3" opacity="0.65" />
+        <circle cx="18" cy="18" r="2.2" fill="var(--gold)" />
+      </svg>
       <header class="guidebook-folio-header">
-        <img src="./assets/tagsci-logo.png" alt="TagSci Official Crest" class="guidebook-crest" />
-        <div class="section-kicker">Taguig Science High School • SSLG</div>
+        <svg class="guidebook-crest" viewBox="0 0 36 36" fill="none" role="img" aria-label="Student Hub STEM Orbit Emblem">
+          <ellipse class="orbit-e1" cx="18" cy="18" rx="12" ry="4.8" stroke="var(--forest)" stroke-width="1.6" />
+          <ellipse class="orbit-e2" cx="18" cy="18" rx="12" ry="4.8" stroke="var(--forest)" stroke-width="1.6" opacity="0.65" />
+          <circle cx="18" cy="18" r="2.6" fill="var(--gold)" />
+        </svg>
+        <div class="section-kicker">Taguig Science High School</div>
         <h1>${esc(gb.title)}</h1>
         ${
           gb.updatedAt
@@ -1256,7 +1267,7 @@ function renderGuidebook(focusSectionId = null) {
       </div>
 
       <footer class="guidebook-folio-footer">
-        <strong>Taguig Science High School • Supreme Secondary Learner Government (SSLG)</strong>
+        <strong>Taguig Science High School</strong>
         <span>${esc(gb.title)}</span>
       </footer>
     </article>`;
@@ -1282,7 +1293,7 @@ function renderGuidebook(focusSectionId = null) {
 let hotlineCategory = 'Academic';
 
 function renderSSLG() {
-  const container = $('#tab-sslg');
+  const container = $('#tab-hotline');
   if (!container) return;
 
   const categories = ['Academic', 'Student Welfare', 'Urgent', 'ETC'];
@@ -1290,7 +1301,7 @@ function renderSSLG() {
   container.innerHTML = `
     <section class="lead-story hotline-card">
       <h1>Representative Hotline</h1>
-      <p class="lead-body">Message your Grade 11 SSLG rep.</p>
+      <p class="lead-body">Message your Grade 11 rep.</p>
 
       <div class="filter-bar" style="margin-bottom:12px;" role="group" aria-label="Hotline Category">
         ${categories
@@ -1374,7 +1385,7 @@ function renderSSLG() {
     if (submitBtn) submitBtn.disabled = true;
     if (statusEl) {
       statusEl.className = 'hotline-status';
-      statusEl.textContent = 'Sending to SSLG Hotline…';
+      statusEl.textContent = 'Sending to Representative Hotline…';
     }
 
     try {
@@ -1397,7 +1408,7 @@ function renderSSLG() {
       sfx.sent();
       if (statusEl) {
         statusEl.className = 'hotline-status ok';
-        statusEl.textContent = 'Sent! Your Grade 11 SSLG Representative has received your message.';
+        statusEl.textContent = 'Sent! Your Grade 11 Representative has received your message.';
       }
     } catch (err) {
       if (statusEl) {
@@ -1439,7 +1450,7 @@ async function handleSearchInput(query) {
 
   const hits = await hub.search(query, { grade: ACTIVE_GRADE, limit: 12 });
   if (!hits.length) {
-    resultsEl.innerHTML = '<p class="muted-sm" style="padding: 16px;">No matching Grade 11 or SSLG results.</p>';
+    resultsEl.innerHTML = '<p class="muted-sm" style="padding: 16px;">No matching Grade 11 results.</p>';
     return;
   }
 
@@ -1506,7 +1517,11 @@ function handleRoute(route) {
     activeAnnouncementId = null;
     showTab('guidebook');
     renderGuidebook(params[0] || null);
-  } else if (view === 'sslg') {
+  } else if (view === 'announcement') {
+    activeAnnouncementId = params[0] || null;
+    showTab('bulletin');
+    renderBulletin();
+  } else if (view === 'hotline' || view === 'sslg') {
     if (params[0] === 'announcement') {
       activeAnnouncementId = params[1] || null;
       showTab('bulletin');
@@ -1517,7 +1532,7 @@ function handleRoute(route) {
       renderGuidebook(params[1] || null);
     } else {
       activeAnnouncementId = null;
-      showTab('sslg');
+      showTab('hotline');
       renderSSLG();
     }
   } else {
@@ -1678,7 +1693,7 @@ function setupPdfDropbox() {
     }
 
     submitBtn.disabled = true;
-    setStatus('Uploading PDF to SSLG review inbox…');
+    setStatus('Uploading PDF to review inbox…');
     try {
       const buf = await selectedFile.arrayBuffer();
       const bytes = new Uint8Array(buf);
@@ -1707,7 +1722,7 @@ function setupPdfDropbox() {
       resetSelection();
       if (subjectEl) subjectEl.value = '';
       if (notesEl) notesEl.value = '';
-      setStatus('Sent! Your PDF is now in the SSLG review inbox.', 'ok');
+      setStatus('Sent! Your PDF is now in the review inbox.', 'ok');
     } catch (err) {
       setStatus(err.message || 'Could not upload PDF right now.', 'error');
     } finally {

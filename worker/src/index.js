@@ -384,11 +384,11 @@ async function syncChangesToKv(request, env, updates, deletes) {
           id: item.id,
           type: 'announcement',
           grade: 'all',
-          subject: item.category || 'SSLG',
+          subject: item.category || 'Notice',
           title: item.title,
-          tags: [String(item.category || 'sslg').toLowerCase()],
+          tags: [String(item.category || 'notice').toLowerCase()],
           excerpt: item.summary || '',
-          route: `#/sslg/announcement/${item.id}`,
+          route: `#/announcement/${item.id}`,
         });
       }
       sslgDirty = true;
@@ -405,7 +405,7 @@ async function syncChangesToKv(request, env, updates, deletes) {
           title: evt.title,
           tags: [evt.type || 'event', evt.date || ''],
           excerpt: `${evt.date} • ${evt.location || 'Campus'}`,
-          route: '#/sslg/calendar',
+          route: '#/bulletin',
         });
       }
       sslgDirty = true;
@@ -557,7 +557,7 @@ export default {
       const discordPayload = {
         embeds: [
           {
-            title: `SSLG Hotline • ${category}`,
+            title: `Representative Hotline • ${category}`,
             description: message,
             color: category.toLowerCase() === 'urgent' ? 0xdc2626 : 0x123c27,
             fields: [
@@ -662,7 +662,7 @@ export default {
 
         if (env.DISCORD_WEBHOOK_URL) {
           const embed = {
-            title: `SSLG Reviewer Submission • ${subject}`,
+            title: `Reviewer Submission • ${subject}`,
             color: 0x123c27,
             fields: [
               { name: 'File', value: finalName, inline: true },

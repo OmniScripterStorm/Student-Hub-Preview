@@ -26,7 +26,7 @@ Let us learn from one another, lift each other up, and lead the road to excellen
 **Hail to TagSci, the Home of Champions**
 
 **JV S. Rejuso**\
-Grade 11 Representative, SSLG
+Grade 11 Representative
 
 ## Institutional Foundation
 

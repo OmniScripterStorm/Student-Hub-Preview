@@ -335,11 +335,11 @@ def compile_sslg(search_index: list[dict]) -> dict:
             "id": item["id"],
             "type": "announcement",
             "grade": "all",
-            "subject": item.get("category", "SSLG"),
+            "subject": item.get("category", "Notice"),
             "title": item["title"],
-            "tags": [item.get("category", "sslg").lower()],
+            "tags": [item.get("category", "notice").lower()],
             "excerpt": item.get("summary", ""),
-            "route": f"#/sslg/announcement/{item['id']}",
+            "route": f"#/announcement/{item['id']}",
         })
 
     for evt in calendar:
@@ -351,7 +351,7 @@ def compile_sslg(search_index: list[dict]) -> dict:
             "title": evt["title"],
             "tags": [evt.get("type", "event"), evt.get("date", "")],
             "excerpt": f"{evt['date']} • {evt.get('location', 'Campus')}",
-            "route": "#/sslg/calendar",
+            "route": "#/bulletin",
         })
 
     gb_meta, gb_body = parse_frontmatter(
@@ -377,9 +377,9 @@ def compile_sslg(search_index: list[dict]) -> dict:
             "grade": "all",
             "subject": "Guidebook",
             "title": first_line.strip(),
-            "tags": ["guidebook", "sslg", "policy"],
+            "tags": ["guidebook", "policy"],
             "excerpt": strip_html(body_html)[:140],
-            "route": f"#/sslg/guidebook/{sec_id}",
+            "route": f"#/guidebook/{sec_id}",
         })
 
     payload = {
@@ -439,7 +439,7 @@ def compile_grades(search_index: list[dict]) -> dict[str, dict]:
                     "attachment": attachment,
                     "term": meta.get("term", ""),
                     "quarter": meta.get("quarter", ""),
-                    "author": meta.get("author", "SSLG"),
+                    "author": meta.get("author", "Academic Committee"),
                     "tags": tags,
                     "formulas": formulas,
                     "body": body,
