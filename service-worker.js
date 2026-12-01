@@ -81,17 +81,16 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-first for static app shell
+  // Network-first for app shell so UI/CSS updates appear immediately when online, with offline cache fallback
   event.respondWith(
-    caches.match(request).then((cached) => {
-      if (cached) return cached;
-      return fetch(request).then((res) => {
+    fetch(request)
+      .then((res) => {
         if (res.ok) {
           const copy = res.clone();
           caches.open(CACHE_NAME).then((c) => c.put(request, copy));
         }
         return res;
-      });
-    })
+      })
+      .catch(() => caches.match(request))
   );
 });

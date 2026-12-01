@@ -116,7 +116,7 @@ def inline_md(text: str) -> str:
     # 3. Escape HTML and apply inline Markdown + inline spoilers
     escaped = html.escape(protected, quote=False)
     escaped = re.sub(r"`([^`]+)`", r"<code>\1</code>", escaped)
-    escaped = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", escaped)
+    escaped = re.sub(r"\*\*(.+?)\*\*(?!\*)", r"<strong>\1</strong>", escaped)
     escaped = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", escaped)
     escaped = re.sub(
         r"\|\|([^|\n]+?)\|\|",
@@ -136,21 +136,22 @@ def _split_table_row(line: str) -> list[str]:
     if stripped.endswith("|"):
         stripped = stripped[:-1]
 
-    # Mask math ($...$) and inline spoilers (||...||) so '|' inside them doesn't split columns
+    # Mask escaped pipes (\|), math ($...$), and inline spoilers (||...||)
     tokens: list[str] = []
 
     def stash(m: re.Match[str]) -> str:
         idx = len(tokens)
-        tokens.append(m.group(0))
+        tok = m.group(0)
+        tokens.append("|" if tok == r"\|" else tok)
         return f"\x00CELL_{idx}\x00"
 
     masked = re.sub(
-        r"\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|(?<!\\)\$[^\$\n]+?(?<!\\)\$|\\\([\s\S]*?\\\)|\|\|[^|\n]+?\|\|",
+        r"\\\||\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|(?<!\\)\$[^\$\n]+?(?<!\\)\$|\\\([\s\S]*?\\\)|\|\|[^|\n]+?\|\|",
         stash,
         stripped,
     )
     return [
-        re.sub(r"\x00CELL_(\d+)\x00", lambda m: tokens[int(m.group(1))], cell.strip())
+        re.sub(r"\x00CELL_(\d+)\x00", lambda m: tokens[int(m.group(1))], cell.strip()).replace(r"\|", "|")
         for cell in masked.split("|")
     ]
 
@@ -316,7 +317,8 @@ def markdown_to_html(md_text: str) -> str:
 
 
 def strip_html(raw_html: str) -> str:
-    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", raw_html)).strip()
+    text = re.sub(r"<[^>]+>", " ", raw_html)
+    return re.sub(r"\s+", " ", html.unescape(text)).strip()
 
 
 def compile_sslg(search_index: list[dict]) -> dict:

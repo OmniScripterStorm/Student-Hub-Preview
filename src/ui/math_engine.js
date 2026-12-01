@@ -495,8 +495,9 @@ export function parseMathSyntax(tex) {
     return `<span class="inline-flex flex-col text-center align-middle mx-1 font-mono-math"><span class="font-bold">${cleanOp}</span><span class="text-[10px] leading-tight text-slate-500">${parseMathSyntax(sub)}</span></span>`;
   });
 
-  // 9. Modulo & Operators: \pmod{m}, \bmod
+  // 9. Modulo & Operators: \pmod{m}, \pmod m, \bmod
   s = replaceCmd1(s, /\\pmod\b/, (inner) => `&nbsp;(<span class="font-sans">mod</span>&nbsp;${parseMathSyntax(inner)})`);
+  s = s.replace(/\\pmod\s+([a-zA-Z0-9]+)/g, '&nbsp;(<span class="font-sans">mod</span>&nbsp;$1)');
   s = s.replace(/\\bmod\b/g, '&nbsp;<span class="font-sans">mod</span>&nbsp;');
 
   // 10. Overline, Underline, Overset, Underset, Stackrel, Underbrace, Overbrace
@@ -606,6 +607,24 @@ export function parseMathSyntax(tex) {
     s = s.replace(re, `<span class="font-sans font-normal mx-0.5">${fn}</span>`);
   }
 
+  // Escaped underscores, thousands separators, and escaped dollar signs
+  s = s.replace(/\\_/g, '&#95;');
+  s = s.replace(/\{,\}/g, ',');
+  s = s.replace(/\\\$/g, '$');
+
+  // Negated relations (\not\subseteq, \not\equiv, etc.)
+  s = s.replace(/\\not\s*\\subseteq\b/g, '&#x2288;');
+  s = s.replace(/\\not\s*\\subset\b/g, '&#x2284;');
+  s = s.replace(/\\not\s*\\supseteq\b/g, '&#x2289;');
+  s = s.replace(/\\not\s*\\supset\b/g, '&#x2285;');
+  s = s.replace(/\\not\s*\\equiv\b/g, '&#x2262;');
+  s = s.replace(/\\not\s*\\in\b/g, '&notin;');
+  s = s.replace(/\\not\s*\\sim\b/g, '&#x2241;');
+  s = s.replace(/\\not\s*\\approx\b/g, '&#x2249;');
+  s = s.replace(/\\not\s*\\leq?\b/g, '&#x2270;');
+  s = s.replace(/\\not\s*\\geq?\b/g, '&#x2271;');
+  s = s.replace(/\\not\s*=/g, '&ne;');
+
   // 14. Superscripts & Subscripts (with balanced braces): x^{2} / x^2, v_{0} / v_0
   s = replaceScriptBraces(s, '^', 'sup', parseMathSyntax);
   s = s.replace(/\^([0-9]+|[a-zA-Z])/g, '<sup>$1</sup>');
@@ -697,8 +716,8 @@ export function renderMathInHtml(htmlString) {
   });
 
   const mathInlines = [];
-  // Support both $...$ and \(...\)
-  text = text.replace(/(?:(?<!\\)\$([^\$\n]+?)(?<!\\)\$|\\\(([\s\S]*?)\\\))/g, (match, tex1, tex2) => {
+  // Support both $...$ (allowing escaped \$ inside) and \(...\)
+  text = text.replace(/(?:(?<!\\)\$((?:\\\$|[^$\n])+?)(?<!\\)\$|\\\(([\s\S]*?)\\\))/g, (match, tex1, tex2) => {
     const rawTex = (tex1 !== undefined ? tex1 : tex2) || '';
     const cleanTex = rawTex.replace(/<br\s*\/?>/gi, ' ').trim();
     const idx = mathInlines.length;
@@ -723,6 +742,9 @@ export function renderMathInHtml(htmlString) {
     const rendered = parseMathSyntax(tex);
     return `<span class="math-inline font-mono-math">${rendered}</span>`;
   });
+
+  // Unescape literal \$ outside math blocks
+  text = text.replace(/\\\$/g, '$');
 
   return text;
 }

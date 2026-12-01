@@ -1232,7 +1232,7 @@ function renderGuidebook(focusSectionId = null) {
         <h1>${esc(gb.title)}</h1>
         ${
           gb.updatedAt
-            ? `<p class="guidebook-meta">Official Handbook • Updated ${esc(gb.updatedAt)}</p>`
+            ? `<p class="guidebook-meta">Updated ${esc(gb.updatedAt)}</p>`
             : ''
         }
       </header>
@@ -1285,13 +1285,12 @@ function renderSSLG() {
   const container = $('#tab-sslg');
   if (!container) return;
 
-  const committees = sslgData?.committees || [];
-  const categories = ['Academic', 'Student Wellfare', 'Urgent', 'ETC'];
+  const categories = ['Academic', 'Student Welfare', 'Urgent', 'ETC'];
 
   container.innerHTML = `
     <section class="lead-story hotline-card">
       <h1>Representative Hotline</h1>
-      <p class="lead-body">Message your Grade 11 SSLG reps.</p>
+      <p class="lead-body">Message your Grade 11 SSLG rep.</p>
 
       <div class="filter-bar" style="margin-bottom:12px;" role="group" aria-label="Hotline Category">
         ${categories
@@ -1329,33 +1328,7 @@ function renderSSLG() {
         <button class="btn-outline" style="margin-top:0;" type="button" id="hl-submit">Send to Hotline</button>
       </div>
       <div id="hl-status" class="hotline-status" aria-live="polite"></div>
-    </section>
-
-    <div class="section-kicker">Committees &amp; Feedback</div>
-    <div class="article-list">
-      ${
-        committees.length
-          ? committees
-              .map(
-                (c) => `
-              <div class="article-row" style="cursor:default;">
-                <div>
-                  <h3>${esc(c.name)}</h3>
-                  <p>${esc(c.description)}</p>
-                </div>
-                <div class="row-meta">
-                  ${
-                    c.feedbackUrl
-                      ? `<a class="btn-outline" style="margin-top:0;" href="${esc(c.feedbackUrl)}" target="_blank" rel="noopener noreferrer">Open Form &rarr;</a>`
-                      : ''
-                  }
-                </div>
-              </div>`
-              )
-              .join('')
-          : '<p class="muted-sm" style="padding: 16px 0;">No committees listed yet.</p>'
-      }
-    </div>`;
+    </section>`;
 
   container.querySelectorAll('[data-hl-cat]').forEach((btn) => {
     btn.addEventListener('click', () => {

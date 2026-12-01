@@ -18,7 +18,7 @@ tags: reviewer, kasaysayan, term-2, pakikibaka, pakikiangkop, himagsikan, local-
 | :--- | :--- | :--- |
 | **Pakikibaka vs. Pakikiangkop** | Tutol sa pang-aapi vs. estratehikong pakikibagay | Hindi laging pagsuko ang pakikiangkop; suriin kung **para mabuhay (masa)** o **para sa pribilehiyo (elite)** |
 | **Kolonyalismong Espanyol** | Merkantilismo + *Frailocracia* | **Tributo/Cédula**, **Polo** (40$\to$15 araw), **Bandala**, **Galyon**, **Cádiz (1812)** vs. kawalang-representasyon (1837) |
-| **Amerikano & Hapones** | *Treaty of Paris ($20M)*; Huwad na kalayaan (1943) | **Domestikasyon** (*teaching/home ec*), **Sufragista (1937)**, **Sakdal**, **Moro** (*Bud Bajo/Bagsak*), *Kempeitai* & *Mickey Mouse money* |
+| **Amerikano & Hapones** | *Treaty of Paris (\$20M)*; Huwad na kalayaan (1943) | **Domestikasyon** (*teaching/home ec*), **Sufragista (1937)**, **Sakdal**, **Moro** (*Bud Bajo/Bagsak*), *Kempeitai* & *Mickey Mouse money* |
 | **Propaganda hanggang Malolos** | Reporma vs. Radikal; *Inang Bayan* vs. *Nación* | **Constantino** vs. **Claudio/Quibuyen** (Rizal); **Salazar** vs. **Rafael** (1896–1899); *Tejeros*, *Biak-na-Bato*, *Malolos* |
 | **Kilusang Feminista & Gerilya** | Kababaihan at masa sa paglaban | *Ka Oriang*, **Aktibismong Panuelo (1905)**, **Sufragista (1937)**; **Igorot**, **Hunters-ROTC**, **Huk Amazons**, **Salipada Pendatun** |
 | **Pagsasarili (1946+) & Diktadura** | *Local Elitism*, *Patron–Kliyente*, *Historical Distortion* | *Parity Rights*, kadena ng elite (*datu$\to$principalia$\to$dinastiya*), *utang na loob*, habilin ni **Gregoria de Jesus (1928)** |
