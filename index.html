@@ -6,6 +6,8 @@
   <meta name="theme-color" content="#123c27" />
   <title>The TagSci Student Hub — Grade 11</title>
   <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./assets/tagsci-logo.png" />
+  <link rel="apple-touch-icon" href="./assets/tagsci-logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -15,7 +17,10 @@
   <div class="masthead-wrap">
     <div class="wrap masthead">
       <div>
-        <div class="masthead-meta">Taguig Science HS • SSLG • Grade 11</div>
+        <div class="masthead-meta-row">
+          <span class="masthead-meta">Taguig Science HS • SSLG • Grade 11</span>
+          <span id="status-pill" class="status-pill" aria-live="polite">Syncing…</span>
+        </div>
         <a href="#/bulletin" class="masthead-title">The TagSci Student Hub</a>
       </div>
       <div class="masthead-controls">
@@ -34,13 +39,32 @@
   <div class="tabs-bar">
     <div class="wrap tabs-inner">
       <nav class="tabs" aria-label="Primary Navigation">
-        <button class="tab active" data-tab="bulletin" type="button">Bulletin</button>
-        <button class="tab" data-tab="vault" type="button">Study Vault</button>
-        <button class="tab" data-tab="flashcards" type="button">Active Recall</button>
-        <button class="tab" data-tab="guidebook" type="button">Student Guidebook</button>
-        <button class="tab" data-tab="sslg" type="button">SSLG</button>
+        <button class="tab active" data-tab="bulletin" type="button">
+          <svg class="tab-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+          <span class="tab-label-mobile">Bulletin</span>
+          <span class="tab-label-desktop">Bulletin</span>
+        </button>
+        <button class="tab" data-tab="vault" type="button">
+          <svg class="tab-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          <span class="tab-label-mobile">Vault</span>
+          <span class="tab-label-desktop">Study Vault</span>
+        </button>
+        <button class="tab" data-tab="flashcards" type="button">
+          <svg class="tab-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span class="tab-label-mobile">Tests</span>
+          <span class="tab-label-desktop">Active Recall</span>
+        </button>
+        <button class="tab" data-tab="guidebook" type="button">
+          <svg class="tab-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <span class="tab-label-mobile">Guide</span>
+          <span class="tab-label-desktop">Student Guidebook</span>
+        </button>
+        <button class="tab" data-tab="sslg" type="button">
+          <svg class="tab-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span class="tab-label-mobile">SSLG</span>
+          <span class="tab-label-desktop">SSLG</span>
+        </button>
       </nav>
-      <span id="status-pill" class="status-pill" aria-live="polite">Syncing…</span>
     </div>
   </div>
 
@@ -74,6 +98,27 @@
           <a id="btn-feedback" class="btn-ghost" href="#/sslg">Committees &amp; Feedback</a>
         </div>
         <div id="pin-status" class="muted-xs" style="margin-top: 8px;"></div>
+
+        <div class="pdf-dropbox-wrap">
+          <div class="pdf-dropbox-label">Submit a Reviewer / Handout (.pdf)</div>
+          <div id="pdf-dropbox" class="pdf-dropbox" role="button" tabindex="0" aria-label="Drop PDF here or click to browse">
+            <strong>Drop .pdf here</strong> or click to browse
+            <span class="muted-xs">Max 10 MB • Sent to SSLG for review</span>
+          </div>
+          <input id="pdf-drop-input" type="file" accept="application/pdf,.pdf" hidden />
+
+          <div id="pdf-drop-form" class="pdf-drop-form" hidden>
+            <div class="pdf-drop-file-row">
+              <span id="pdf-drop-filename" class="pdf-drop-filename"></span>
+              <button id="pdf-drop-clear" class="ctrl-btn" type="button" aria-label="Remove selected PDF">&times;</button>
+            </div>
+            <input id="pdf-drop-subject" class="pdf-drop-input" type="text" placeholder="Subject (e.g. General Science)" maxlength="80" />
+            <input id="pdf-drop-sender" class="pdf-drop-input" type="text" placeholder="Your name / section (optional)" maxlength="80" />
+            <input id="pdf-drop-notes" class="pdf-drop-input" type="text" placeholder="Topic or notes (optional)" maxlength="300" />
+            <button id="pdf-drop-submit" class="btn-outline" style="margin-top:0;width:100%;" type="button">Send PDF to Hub Inbox</button>
+          </div>
+          <div id="pdf-drop-status" class="hotline-status" aria-live="polite"></div>
+        </div>
       </div>
     </aside>
   </main>
@@ -89,6 +134,24 @@
       <div id="search-results" class="search-results">
         <p class="muted-sm" style="padding: 16px;">Type to search across Grade 11 reviewers, flashcards, announcements, and guidebook.</p>
       </div>
+    </div>
+  </div>
+
+  <!-- First-Launch PWA Install Popup -->
+  <div id="pwa-popup" class="pwa-popup" role="dialog" aria-label="Install TagSci Student Hub" hidden>
+    <div class="pwa-popup-head">
+      <div>
+        <div class="section-kicker" style="margin-bottom:2px;">Offline Ready</div>
+        <strong class="pwa-popup-title">Install TagSci Student Hub</strong>
+      </div>
+      <button id="pwa-close" class="ctrl-btn" type="button" aria-label="Dismiss">&times;</button>
+    </div>
+    <p id="pwa-desc" class="muted-sm" style="margin:6px 0 12px;">
+      Add to your home screen for instant offline access to Grade 11 reviewers, tests, and campus dates.
+    </p>
+    <div class="pwa-popup-actions">
+      <button id="pwa-install" class="btn-outline" style="margin-top:0;" type="button">Install App</button>
+      <button id="pwa-later" class="btn-ghost" type="button">Not Now</button>
     </div>
   </div>
 

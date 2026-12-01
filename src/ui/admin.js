@@ -281,6 +281,7 @@ export async function openAdminStudio({ sslgData, gradeData, onClose }) {
         dirty: false,
         isNew: false,
       })),
+      inbox: [],
     };
 
     let activeCat = 'vault';
@@ -288,10 +289,36 @@ export async function openAdminStudio({ sslgData, gradeData, onClose }) {
     let viewMode = 'split';
     let searchQuery = '';
     let deletedItems = [];
+    let inboxLoading = false;
 
     const getActive = () => db[activeCat].find((x) => x.id === activeId) || null;
     const getPendingCount = () =>
-      Object.values(db).flat().filter((x) => x.dirty).length + deletedItems.length;
+      ['vault', 'announcements', 'flashcards', 'calendar']
+        .flatMap((k) => db[k])
+        .filter((x) => x.dirty).length + deletedItems.length;
+
+    async function loadInboxSubmissions() {
+      if (exportOnlyMode || !authToken || inboxLoading) return;
+      inboxLoading = true;
+      try {
+        const res = await workerFetch('/api/submissions', { method: 'GET' }, authToken);
+        db.inbox = (res.items || []).map((it) => ({
+          ...it,
+          title: it.filename || it.id,
+          _rawLoaded: true,
+          dirty: false,
+          isNew: false,
+        }));
+        if (activeCat === 'inbox' && !getActive()) {
+          activeId = db.inbox[0]?.id || null;
+        }
+        render();
+      } catch {
+        // Ignore silent background inbox fetch failures
+      } finally {
+        inboxLoading = false;
+      }
+    }
 
     function getRepoPath(cat, item) {
       if (cat === 'vault') return `content/grades/${(item.grade || 'G11').toLowerCase()}/${item.id}.md`;
@@ -397,8 +424,9 @@ export async function openAdminStudio({ sslgData, gradeData, onClose }) {
                 <button type="button" data-cat="announcements" class="admin-cat-btn ${activeCat === 'announcements' ? 'active' : ''}"><span>Bulletins</span><span>${db.announcements.length}</span></button>
                 <button type="button" data-cat="flashcards" class="admin-cat-btn ${activeCat === 'flashcards' ? 'active' : ''}"><span>Tests (MCQ)</span><span>${db.flashcards.length}</span></button>
                 <button type="button" data-cat="calendar" class="admin-cat-btn ${activeCat === 'calendar' ? 'active' : ''}"><span>Calendar</span><span>${db.calendar.length}</span></button>
+                <button type="button" data-cat="inbox" class="admin-cat-btn ${activeCat === 'inbox' ? 'active' : ''}"><span>PDF Inbox</span><span>${db.inbox.length}</span></button>
               </div>
-              <button class="btn-outline" style="margin-top:0;width:100%;" type="button" id="adm-new">+ New Item</button>
+              ${activeCat === 'inbox' ? '<button class="btn-ghost" style="margin-top:0;width:100%;" type="button" id="adm-inbox-refresh">Refresh Inbox</button>' : '<button class="btn-outline" style="margin-top:0;width:100%;" type="button" id="adm-new">+ New Item</button>'}
             </div>
             <div class="admin-item-list">
               ${list
@@ -407,7 +435,7 @@ export async function openAdminStudio({ sslgData, gradeData, onClose }) {
                 <div class="admin-item-card ${it.id === activeId ? 'active' : ''}" data-select="${esc(it.id)}">
                   <div class="admin-item-title">${esc(it.title)}</div>
                   <div class="admin-item-meta">
-                    <span>${esc(it.subjectName || it.category || it.date || '')}</span>
+                    <span>${esc(it.subjectName || it.subject || it.category || it.date || '')}</span>
                     <span>${it.dirty ? '<span class="admin-dirty">● Edited</span>' : ''}</span>
                   </div>
                 </div>`
@@ -618,6 +646,64 @@ export async function openAdminStudio({ sslgData, gradeData, onClose }) {
           <div class="admin-field"><label>Summary</label><input data-bind="summary" value="${esc(item.summary)}" /></div>
           <div class="admin-field"><label>Body (Markdown + LaTeX)</label><textarea id="adm-md-body" class="admin-md-editor" style="border-radius:6px;min-height:140px;">${esc(item.body)}</textarea></div>
         `;
+      } else if (activeCat === 'inbox') {
+        const kb = Math.max(1, Math.round((item.sizeBytes || 0) / 1024));
+        pane.innerHTML = `
+          <div class="admin-section-title">
+            <span>Submitted PDF</span>
+            <button class="btn-ghost" style="color:var(--danger);" type="button" id="adm-inbox-delete">Remove</button>
+          </div>
+          <div class="admin-grid-2">
+            <div class="admin-field"><label>Filename</label><input value="${esc(item.filename)}" readonly /></div>
+            <div class="admin-field"><label>Subject</label><input value="${esc(item.subject)}" readonly /></div>
+          </div>
+          <div class="admin-grid-2">
+            <div class="admin-field"><label>Submitted By</label><input value="${esc(item.sender)}" readonly /></div>
+            <div class="admin-field"><label>Size / Uploaded</label><input value="${kb} KB • ${esc((item.uploadedAt || '').slice(0, 16).replace('T', ' '))}" readonly /></div>
+          </div>
+          <div class="admin-field"><label>Notes</label><textarea style="min-height:80px;" readonly>${esc(item.notes || '—')}</textarea></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+            <button class="btn-outline" style="margin-top:0;" type="button" id="adm-inbox-open">Open / Download PDF</button>
+          </div>
+          <div id="adm-inbox-status" class="muted-xs" style="margin-top:10px;"></div>
+        `;
+        pane.querySelector('#adm-inbox-open')?.addEventListener('click', async () => {
+          const st = pane.querySelector('#adm-inbox-status');
+          if (st) st.textContent = 'Fetching PDF from GitHub…';
+          try {
+            const res = await fetch(`${ADMIN_WORKER_URL}/api/submission-file?path=${encodeURIComponent(item.pdfPath)}`, {
+              headers: { Authorization: `Bearer ${authToken}` },
+            });
+            if (!res.ok) throw new Error(`Failed (${res.status})`);
+            const blob = await res.blob();
+            const url = URL.createObjectURL(blob);
+            window.open(url, '_blank', 'noopener');
+            if (st) st.textContent = 'Opened PDF in a new tab.';
+          } catch (err) {
+            if (st) st.textContent = `Could not open PDF: ${err.message}`;
+          }
+        });
+        pane.querySelector('#adm-inbox-delete')?.addEventListener('click', async () => {
+          const st = pane.querySelector('#adm-inbox-status');
+          if (st) st.textContent = 'Removing submission…';
+          try {
+            await workerFetch('/api/submission', {
+              method: 'DELETE',
+              body: JSON.stringify({
+                pdfPath: item.pdfPath,
+                pdfSha: item.pdfSha,
+                metaPath: item.metaPath,
+                metaSha: item.metaSha,
+              }),
+            }, authToken);
+            db.inbox = db.inbox.filter((x) => x.id !== item.id);
+            activeId = db.inbox[0]?.id || null;
+            render();
+          } catch (err) {
+            if (st) st.textContent = `Delete failed: ${err.message}`;
+          }
+        });
+        return;
       } else {
         pane.innerHTML = `
           <div class="admin-section-title">
@@ -699,6 +785,17 @@ export async function openAdminStudio({ sslgData, gradeData, onClose }) {
           <h1>${esc(item.title)}</h1>
           <p class="lead-body">${esc(item.summary)}</p>
           <div class="prose">${bodyHtml}</div>
+        `;
+      } else if (activeCat === 'inbox') {
+        preview.innerHTML = `
+          <div class="section-kicker">Academic Desk Submission • ${esc(item.subject)}</div>
+          <h1>${esc(item.filename)}</h1>
+          <p class="muted-xs" style="margin-bottom:12px;">Submitted by ${esc(item.sender)}</p>
+          <div class="prose">
+            <p><strong>Repo Path:</strong> <code>${esc(item.pdfPath)}</code></p>
+            ${item.notes ? `<p><strong>Notes:</strong> ${esc(item.notes)}</p>` : ''}
+            <p>Click <strong>Open / Download PDF</strong> to inspect the file, or run <code>git pull</code> locally to process it from <code>inbox/pdfs/</code> and add it to the Study Vault.</p>
+          </div>
         `;
       } else {
         preview.innerHTML = `
@@ -886,7 +983,8 @@ export async function openAdminStudio({ sslgData, gradeData, onClose }) {
           render();
         });
       });
-      root.querySelector('#adm-new').addEventListener('click', () => {
+      root.querySelector('#adm-inbox-refresh')?.addEventListener('click', loadInboxSubmissions);
+      root.querySelector('#adm-new')?.addEventListener('click', () => {
         const id = `new-${activeCat}-${Date.now().toString().slice(-4)}`;
         if (activeCat === 'vault') {
           db.vault.unshift({
@@ -1052,6 +1150,7 @@ export async function openAdminStudio({ sslgData, gradeData, onClose }) {
     }
 
     render();
+    loadInboxSubmissions();
   }
 
   root.innerHTML = '<div class="admin-login-wrap"><div class="admin-login-card"><p class="muted-sm">Checking admin session…</p></div></div>';

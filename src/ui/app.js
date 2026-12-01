@@ -1,5 +1,5 @@
 import { StudentHub, state, router } from '../core/hub.js';
-import { STORAGE_KEYS } from '../core/config.js';
+import { STORAGE_KEYS, ADMIN_WORKER_URL } from '../core/config.js';
 import { renderMathInHtml, parseMathSyntax } from './math_engine.js';
 
 const ACTIVE_GRADE = 'G11';
@@ -1183,20 +1183,61 @@ function renderGuidebook(focusSectionId = null) {
   }
 }
 
+let hotlineCategory = 'Academic';
+
 function renderSSLG() {
   const container = $('#tab-sslg');
   if (!container) return;
 
   const committees = sslgData?.committees || [];
+  const categories = ['Academic', 'Student Wellfare', 'Urgent', 'ETC'];
 
   container.innerHTML = `
-    <div class="lead-story">
-      <div class="section-kicker">Governance &amp; Welfare</div>
-      <h1>SSLG Committees &amp; Desk</h1>
+    <section class="lead-story hotline-card">
+      <div class="section-kicker">Direct Line • Grade 11</div>
+      <h1>Representative Hotline</h1>
       <p class="lead-body">
-        Connect with Supreme Secondary Learner Government committees, submit feedback, or contribute Grade 11 reviewers.
+        Reach your Grade 11 SSLG Representatives for classroom concerns, exam schedules, or student welfare support. Anonymous submissions are supported.
       </p>
-    </div>
+
+      <div class="filter-bar" style="margin-bottom:12px;" role="group" aria-label="Hotline Category">
+        ${categories
+          .map(
+            (cat) =>
+              `<button class="pill ${hotlineCategory === cat ? 'active' : ''}" type="button" data-hl-cat="${esc(cat)}">${esc(cat)}</button>`
+          )
+          .join('')}
+      </div>
+
+      <div class="hotline-anon-row">
+        <label class="hotline-toggle">
+          <input type="checkbox" id="hl-anon" />
+          <span>Send anonymously</span>
+        </label>
+        <span class="muted-xs">Delivered directly to SSLG</span>
+      </div>
+
+      <div class="hotline-grid-2" id="hl-sender-wrap">
+        <div class="hotline-field">
+          <label for="hl-name">Name (optional)</label>
+          <input id="hl-name" type="text" maxlength="80" placeholder="JV Rejuso" />
+        </div>
+        <div class="hotline-field">
+          <label for="hl-section">Section (optional)</label>
+          <input id="hl-section" type="text" maxlength="40" placeholder="11 - Franklin" />
+        </div>
+      </div>
+
+      <div class="hotline-field">
+        <label for="hl-message">Concern / Message</label>
+        <textarea id="hl-message" maxlength="1800" placeholder="How can we help you?"></textarea>
+      </div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <button class="btn-outline" style="margin-top:0;" type="button" id="hl-submit">Send to Hotline</button>
+      </div>
+      <div id="hl-status" class="hotline-status" aria-live="polite"></div>
+    </section>
 
     <div class="section-kicker">Committees &amp; Feedback</div>
     <div class="article-list">
@@ -1223,6 +1264,84 @@ function renderSSLG() {
           : '<p class="muted-sm" style="padding: 16px 0;">No committees listed yet.</p>'
       }
     </div>`;
+
+  container.querySelectorAll('[data-hl-cat]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      hotlineCategory = btn.dataset.hlCat;
+      container.querySelectorAll('[data-hl-cat]').forEach((b) => {
+        b.classList.toggle('active', b.dataset.hlCat === hotlineCategory);
+      });
+    });
+  });
+
+  const anonToggle = $('#hl-anon');
+  const senderWrap = $('#hl-sender-wrap');
+  anonToggle?.addEventListener('change', () => {
+    if (senderWrap) senderWrap.style.display = anonToggle.checked ? 'none' : '';
+  });
+
+  $('#hl-submit')?.addEventListener('click', async () => {
+    const msgEl = $('#hl-message');
+    const nameEl = $('#hl-name');
+    const sectionEl = $('#hl-section');
+    const statusEl = $('#hl-status');
+    const submitBtn = $('#hl-submit');
+    const message = msgEl?.value.trim() || '';
+
+    const cooldownUntil = Number(localStorage.getItem('tsh_hotline_until') || '0');
+    const waitSec = Math.ceil((cooldownUntil - Date.now()) / 1000);
+    if (waitSec > 0) {
+      if (statusEl) {
+        statusEl.className = 'hotline-status error';
+        statusEl.textContent = `Please wait ${waitSec}s before sending another message.`;
+      }
+      return;
+    }
+
+    if (!message) {
+      if (statusEl) {
+        statusEl.className = 'hotline-status error';
+        statusEl.textContent = 'Please write a message first.';
+      }
+      return;
+    }
+
+    if (submitBtn) submitBtn.disabled = true;
+    if (statusEl) {
+      statusEl.className = 'hotline-status';
+      statusEl.textContent = 'Sending to SSLG Hotline…';
+    }
+
+    try {
+      const res = await fetch(`${ADMIN_WORKER_URL}/api/hotline`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          category: hotlineCategory,
+          anonymous: Boolean(anonToggle?.checked),
+          name: nameEl?.value.trim() || '',
+          section: sectionEl?.value.trim() || '',
+          message,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+
+      localStorage.setItem('tsh_hotline_until', String(Date.now() + 60_000));
+      if (msgEl) msgEl.value = '';
+      if (statusEl) {
+        statusEl.className = 'hotline-status ok';
+        statusEl.textContent = 'Sent! Your Grade 11 SSLG Representative has received your message.';
+      }
+    } catch (err) {
+      if (statusEl) {
+        statusEl.className = 'hotline-status error';
+        statusEl.textContent = err.message || 'Could not send message right now.';
+      }
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
+  });
 }
 
 /* -------------------- Search Modal -------------------- */
@@ -1401,6 +1520,124 @@ function setupPwaPrompt() {
   }, 1200);
 }
 
+function setupPdfDropbox() {
+  const dropzone = $('#pdf-dropbox');
+  const fileInput = $('#pdf-drop-input');
+  const formEl = $('#pdf-drop-form');
+  const nameEl = $('#pdf-drop-filename');
+  const clearBtn = $('#pdf-drop-clear');
+  const subjectEl = $('#pdf-drop-subject');
+  const senderEl = $('#pdf-drop-sender');
+  const notesEl = $('#pdf-drop-notes');
+  const submitBtn = $('#pdf-drop-submit');
+  const statusEl = $('#pdf-drop-status');
+  if (!dropzone || !fileInput || !formEl || !submitBtn) return;
+
+  let selectedFile = null;
+  const MAX_BYTES = 10 * 1024 * 1024;
+
+  const setStatus = (msg, kind = '') => {
+    if (!statusEl) return;
+    statusEl.className = kind ? `hotline-status ${kind}` : 'hotline-status';
+    statusEl.textContent = msg;
+  };
+
+  const resetSelection = () => {
+    selectedFile = null;
+    fileInput.value = '';
+    formEl.hidden = true;
+    dropzone.hidden = false;
+  };
+
+  const selectFile = (file) => {
+    if (!file) return;
+    if (!/\.pdf$/i.test(file.name) && file.type !== 'application/pdf') {
+      setStatus('Please choose a .pdf file.', 'error');
+      return;
+    }
+    if (file.size > MAX_BYTES) {
+      setStatus('PDF must be smaller than 10 MB.', 'error');
+      return;
+    }
+    selectedFile = file;
+    nameEl.textContent = `${file.name} (${Math.max(1, Math.round(file.size / 1024))} KB)`;
+    dropzone.hidden = true;
+    formEl.hidden = false;
+    setStatus('');
+  };
+
+  dropzone.addEventListener('click', () => fileInput.click());
+  dropzone.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.code === 'Space') {
+      e.preventDefault();
+      fileInput.click();
+    }
+  });
+  dropzone.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    dropzone.classList.add('dragover');
+  });
+  dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+  dropzone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    dropzone.classList.remove('dragover');
+    selectFile(e.dataTransfer?.files?.[0]);
+  });
+
+  fileInput.addEventListener('change', () => selectFile(fileInput.files?.[0]));
+  clearBtn?.addEventListener('click', () => {
+    resetSelection();
+    setStatus('');
+  });
+
+  submitBtn.addEventListener('click', async () => {
+    if (!selectedFile) return;
+    const cooldownUntil = Number(localStorage.getItem('tsh_pdf_until') || '0');
+    if (Date.now() < cooldownUntil) {
+      const secs = Math.ceil((cooldownUntil - Date.now()) / 1000);
+      setStatus(`Please wait ${secs}s before sending another PDF.`, 'error');
+      return;
+    }
+
+    submitBtn.disabled = true;
+    setStatus('Uploading PDF to SSLG review inbox…');
+    try {
+      const buf = await selectedFile.arrayBuffer();
+      const bytes = new Uint8Array(buf);
+      let bin = '';
+      const chunk = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunk) {
+        bin += String.fromCharCode(...bytes.subarray(i, i + chunk));
+      }
+      const contentBase64 = btoa(bin);
+
+      const res = await fetch(`${ADMIN_WORKER_URL}/api/submit-pdf`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          filename: selectedFile.name,
+          contentBase64,
+          subject: subjectEl?.value.trim() || 'General',
+          sender: senderEl?.value.trim() || 'Anonymous Student',
+          notes: notesEl?.value.trim() || '',
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || `Upload failed (${res.status})`);
+
+      localStorage.setItem('tsh_pdf_until', String(Date.now() + 30_000));
+      resetSelection();
+      if (subjectEl) subjectEl.value = '';
+      if (notesEl) notesEl.value = '';
+      setStatus('Sent! Your PDF is now in the SSLG review inbox.', 'ok');
+    } catch (err) {
+      setStatus(err.message || 'Could not upload PDF right now.', 'error');
+    } finally {
+      submitBtn.disabled = false;
+    }
+  });
+}
+
 async function boot() {
   // Lock persisted grade to Grade 11 while G11-only
   state.setSelectedGrade(ACTIVE_GRADE);
@@ -1455,6 +1692,8 @@ async function boot() {
       if (status) status.textContent = 'Could not cache offline right now.';
     }
   });
+
+  setupPdfDropbox();
 
   // Global keyboard shortcuts
   window.addEventListener('keydown', (e) => {
