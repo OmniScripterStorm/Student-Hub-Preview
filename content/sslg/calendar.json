@@ -1,5 +1,16 @@
 [
   {
+    "id": "new-calendar-0752",
+    "title": "Quarter 2 Term Exams",
+    "date": "2026-12-04",
+    "time": "12:00",
+    "location": "All Classrooms",
+    "type": "event",
+    "grades": [
+      "all"
+    ]
+  },
+  {
     "id": "new-calendar-6954",
     "title": "Year-End Party",
     "date": "2026-12-18",
@@ -13,8 +24,8 @@
   {
     "id": "evt-q2-summative",
     "title": "Quarter 2 Term  Exams",
-    "date": "2026-12-04",
-    "time": "07:30",
+    "date": "2026-12-03",
+    "time": "12:00",
     "location": "All Classrooms",
     "type": "exam",
     "grades": [
