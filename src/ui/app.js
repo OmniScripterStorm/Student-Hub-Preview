@@ -1936,12 +1936,21 @@ function initInAppBrowserBanner() {
   } catch {}
 
   const ua = navigator.userAgent || '';
-  const isMessengerOrFB = /FBAN|FBAV|FB_IAB|FBMD|FBIOS|Messenger|Orca-Android/i.test(ua);
+  const isMessengerOrFB = /FBAN|FBAV|FB_IAB|FB4A|FBMD|FBIOS|FBLite|Messenger|Orca-Android/i.test(ua);
   if (!isMessengerOrFB) return;
 
   const isAndroid = /Android/i.test(ua);
   const currentUrl = window.location.href;
   const intentUrl = `intent://${window.location.host}${window.location.pathname}${window.location.search}${window.location.hash}#Intent;scheme=https;S.browser_fallback_url=${encodeURIComponent(currentUrl)};end`;
+
+  if (isAndroid) {
+    try {
+      if (sessionStorage.getItem('tsh_iab_tried') !== '1') {
+        sessionStorage.setItem('tsh_iab_tried', '1');
+        window.location.href = intentUrl;
+      }
+    } catch {}
+  }
 
   const message = isAndroid
     ? '<strong>Opened in Messenger.</strong> Open in Chrome or your default browser for offline mode &amp; PWA install.'
