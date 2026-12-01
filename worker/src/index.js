@@ -588,6 +588,120 @@ export default {
       }
     }
 
+    if (pathname === '/api/submit-pdf' && request.method === 'POST') {
+      if (!env.DISCORD_WEBHOOK_URL && !env.GITHUB_TOKEN) {
+        return jsonResponse({ error: 'PDF inbox is not configured yet.' }, 503, cors);
+      }
+
+      const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+      const cache = caches.default;
+      const rlKey = new Request(`https://rate-limit.internal/pdf/${encodeURIComponent(ip)}`);
+      const rlHit = await cache.match(rlKey);
+      const count = rlHit ? Number(await rlHit.text()) : 0;
+      if (count >= 5) {
+        return jsonResponse(
+          { error: 'Rate limit reached. Please wait a few minutes before uploading another PDF.' },
+          429,
+          cors
+        );
+      }
+
+      let body;
+      try {
+        body = await request.json();
+      } catch {
+        return jsonResponse({ error: 'Invalid JSON body.' }, 400, cors);
+      }
+
+      const rawName = String(body?.filename || 'submission.pdf').trim();
+      const safeName = rawName.replace(/[^a-zA-Z0-9._-]+/g, '-').replace(/^-+|-+$/g, '') || 'submission.pdf';
+      const finalName = safeName.toLowerCase().endsWith('.pdf') ? safeName : `${safeName}.pdf`;
+      const contentBase64 = String(body?.contentBase64 || '').replace(/\s+/g, '');
+      if (!contentBase64) {
+        return jsonResponse({ error: 'Missing PDF file content.' }, 400, cors);
+      }
+
+      let pdfBytes;
+      try {
+        const bin = atob(contentBase64);
+        if (bin.length > 10 * 1024 * 1024) {
+          return jsonResponse({ error: 'PDF must be smaller than 10 MB.' }, 413, cors);
+        }
+        if (!bin.startsWith('%PDF-')) {
+          return jsonResponse({ error: 'Invalid PDF file.' }, 400, cors);
+        }
+        pdfBytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) pdfBytes[i] = bin.charCodeAt(i);
+      } catch {
+        return jsonResponse({ error: 'Invalid base64 PDF payload.' }, 400, cors);
+      }
+
+      const subject = String(body?.subject || 'General').trim().slice(0, 80) || 'General';
+      const sender = String(body?.sender || 'Anonymous Student').trim().slice(0, 80) || 'Anonymous Student';
+      const notes = String(body?.notes || '').trim().slice(0, 500);
+
+      try {
+        let githubUrl = '';
+        if (env.GITHUB_TOKEN) {
+          const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+          const subPath = `submissions/${stamp}-${finalName}`;
+          const ghRes = await githubFetch(env, `/contents/${subPath}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              message: `submissions: add ${finalName} [skip ci]`,
+              content: contentBase64,
+              branch: env.GITHUB_BRANCH || 'main',
+            }),
+          });
+          if (ghRes.ok) {
+            const ghData = await ghRes.json();
+            githubUrl = ghData?.content?.html_url || '';
+          }
+        }
+
+        if (env.DISCORD_WEBHOOK_URL) {
+          const embed = {
+            title: `SSLG Reviewer Submission • ${subject}`,
+            color: 0x123c27,
+            fields: [
+              { name: 'File', value: finalName, inline: true },
+              { name: 'From', value: sender, inline: true },
+              ...(notes ? [{ name: 'Notes', value: notes }] : []),
+              ...(githubUrl ? [{ name: 'GitHub Inbox', value: githubUrl }] : []),
+            ],
+            timestamp: new Date().toISOString(),
+          };
+
+          const canAttach = pdfBytes.length <= 8 * 1024 * 1024;
+          let hookRes;
+          if (canAttach) {
+            const form = new FormData();
+            form.append('payload_json', JSON.stringify({ embeds: [embed] }));
+            form.append('files[0]', new Blob([pdfBytes], { type: 'application/pdf' }), finalName);
+            hookRes = await fetch(env.DISCORD_WEBHOOK_URL, { method: 'POST', body: form });
+          } else {
+            hookRes = await fetch(env.DISCORD_WEBHOOK_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ embeds: [embed] }),
+            });
+          }
+          if (!hookRes.ok && !githubUrl) {
+            throw new Error(`Webhook HTTP ${hookRes.status}`);
+          }
+        }
+
+        await cache.put(
+          rlKey,
+          new Response(String(count + 1), { headers: { 'Cache-Control': 'max-age=900' } })
+        );
+        return jsonResponse({ ok: true }, 200, cors);
+      } catch (err) {
+        return jsonResponse({ error: `Failed to submit PDF: ${err.message}` }, 502, cors);
+      }
+    }
+
     if (pathname === '/api/login' && request.method === 'POST') {
       if (!env.ADMIN_PASSCODE) {
         return jsonResponse({ error: 'Worker ADMIN_PASSCODE secret is not configured yet.' }, 503, cors);
