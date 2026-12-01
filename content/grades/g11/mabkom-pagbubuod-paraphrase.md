@@ -3,92 +3,94 @@ id: mabkom-pagbubuod-paraphrase
 grade: G11
 subject: mabisang-komunikasyon
 subjectName: Mabisang Komunikasyon
-title: Pagbubuod at Pagpaparapreys ng Akademikong Teksto
+title: Komunikasyong Akademiko, Pagbubuod, at Kolaboratibong Presentasyon
 type: module
 term: T2
 author: JV Rejuso
-tags: module, mabisang-komunikasyon, pagbubuod, paraphrase, buod, lagom, abstrak, akademikong-teksto
+tags: module, mabisang-komunikasyon, komunikasyong-akademiko, lagom, buod, ingklusibong-wika, diplomasya, akademikong-talakayan, kolaboratibong-presentasyon
 ---
 
 ## Mga Layunin sa Pagkatuto
 Sa pagtatapos ng modyul na ito, inaasahang magagawa mong:
-- Maipaliwanag ang pagkakaiba ng **pagbubuod (*summarizing*)**, **pagpaparapreys (*paraphrasing*)**, at **direktang sipi**.
-- Makilala ang iba't ibang anyo ng buod sa akademikong konteksto (**buod, lagom, sinopsis, abstrak, at balangkas**).
-- Makabuo ng malinaw, obhetibo, at tumpak na buod at parapreys mula sa tekstong akademiko nang may wastong pagsipi upang maiwasan ang *plagiarism*.
+- Maipaliwanag ang katangian ng **Komunikasyong Akademiko** gamit ang **layunin**, **konteksto**, at **awdyens**.
+- Matukoy ang pagkakaiba ng **Lagom** at **Buod**, at maisagawa ang **5-hakbang na proseso ng pagbubuod**.
+- Maisabuhay ang **Ingklusibong Wika**, **Diplomasya sa Wika**, at ang **4 na pamantayan ng Akademikong Talakayan** (kabilang ang pag-iwas sa *ad hominem*).
+- Maorganisa ang isang **Kolaboratibong Presentasyon** gamit ang malinaw na proseso at hati ng mga papel (*Leader, Researcher, Visual Designer, Speaker*).
 
-## 1. Pagkakaiba ng Direktang Sipi, Pagpaparapreys, at Pagbubuod
+## 1. Komunikasyong Akademiko
 
-Sa akademikong komunikasyon, mahalagang maisama ang ideya ng ibang mananaliksik nang hindi kinokopya nang basta-basta ang kanilang teksto. May tatlong pangunahing paraan upang gawin ito:
+Ang **Komunikasyong Akademiko** ay pormal, organisado, at obhetibong pakikipag-ugnayan na may malinaw na layunin—karaniwang ginagamit sa paaralan, pananaliksik, at mga pormal na talakayan.
 
-![Paghahambing ng Direktang Sipi, Pagpaparapreys, at Pagbubuod](./assets/diagrams/mabkom-pagbubuod-vs-paraphrase.svg)
+Upang maging mabisa ang pagpapahayag, laging isinasaalang-alang ang tatlong elemento:
 
-| Katangian | Direktang Sipi (*Direct Quote*) | Pagpaparapreys (*Paraphrase / Hawig*) | Pagbubuod (*Summary / Buod*) |
-| :--- | :--- | :--- | :--- |
-| **Haba** | Kapareho ng orihinal na bahagi | Halos kasinghaba ng orihinal na talata | Higit na **mas maikli** kaysa sa orihinal |
-| **Wika at Estruktura** | Eksaktong salita (nakapaloob sa panipi `" "`) | **Sariling pananalita** at **bagong estruktura** ng pangungusap | **Sariling pananalita**; pinagsasama ang mga susing punto |
-| **Saklaw ng Detalye** | Tiyak na pahayag o depinisyon | Isinasama ang lahat ng pangunahing detalye ng bahaging binasa | **Pangunahing ideya** lamang; tinatanggal ang mga halimbawa |
-| **Wastong Pagsipi** | Kailangan (may pahina) | Kailangan | Kailangan |
+| Elemento | Gabay na Tanong | Paliwanag |
+| :--- | :--- | :--- |
+| **Layunin** | *Bakit* nakikipagkomunikasyon? | Nagtatakda kung ang pakay ay magpaliwanag, manghikayat, mag-ulat, o magsuri |
+| **Konteksto** | *Ano* ang sitwasyon o kalagayan? | Nagdidikta ng antas ng pormalidad (hal., pormal na ulat sa klase vs. kaswal na usapan) |
+| **Awdyens** | *Sino* ang nakatatanggap? | Tumutulong pumili ng tamang bokabularyo, lalim ng detalye, at tono ng pagsasalita |
 
-> **Mahalagang Paalala:** Hindi sapat ang pagpapalit lamang ng ilang salita ng kasingkahulugan (*word-swapping*) sa pagpaparapreys. Dapat baguhin ang **estruktura ng pangungusap** at ipahayag ang ideya sa iyong sariling tinig—at **laging ilagay ang sanggunian**.
+## 2. Lagom, Buod, at Proseso ng Pagbubuod
 
-## 2. Mga Anyo ng Pagbubuod sa Akademikong Konteksto
+Sa pagbabasa at pagsusuri ng akademikong teksto, mahalagang maiba ang **Lagom** at **Buod**:
+- **Lagom:** Pinaikling paglalahad ng teksto upang ipakita ang **pinakasentro o pinakamahalagang bahagi** nito.
+- **Buod:** Ang kaisipan ng awtor ay **muling ipinapahayag sa sariling salita** ng bumabasa nang hindi binabago ang orihinal na diwa.
 
-Sa *Mabisang Komunikasyon*, ginagamit ang iba't ibang uri ng buod depende sa layunin at disiplina:
-- **Buod (*Summary*):** Pinaikling bersiyon ng isang talata, sanaysay, o artikulo na nakatuon lamang sa pinakamahalagang diwa at obhetibong tono.
-- **Lagom (*Synthesis / Precis*):** Mas masinsing pag-uugnay ng mga pangunahing ideya mula sa isa o higit pang sanggunian upang makabuo ng malinaw na pangkalahatang larawan.
-- **Sinopsis:** Maikling buod ng banghay o daloy ng isang naratibo, pelikula, o kuwento na hindi nagbibigay ng sariling opinyon.
-- **Abstrak:** Maikling lagom ng isang buong papel-pananaliksik (karaniwang 150–250 salita) na naglalaman ng layunin, metodolohiya, resulta, at kongklusyon.
-- **Balangkas (*Outline*):** Sistematikong pagkakaayos ng mga pangunahing paksa at pansuportang detalye bago o pagkatapos bumasa ng teksto.
+![Paghahambing ng Pagbubuod at Paraphrase](./assets/diagrams/mabkom-pagbubuod-vs-paraphrase.svg)
 
-## 3. Hakbang-hakbang na Paraan
+### Limang (5) Hakbang na Proseso sa Pagbubuod
+1. **Pagbabasa:** Basahin nang buo at unawain ang pangunahing diwa ng teksto.
+2. **Pagkuha ng Susing Salita:** Piliin ang mahahalagang termino, pangalan, at ideyang nagdadala ng kahulugan.
+3. **Balangkas (*Order ng mga Ideya*):** Isaayos ang mga susing ideya mula sa pinakamahalaga o ayon sa lohikal na daloy.
+4. **Burador (*Draft*):** Isulat ang unang bersiyon gamit ang iyong **sariling salita** at obhetibong tono.
+5. **Pinal na Sulatin:** Basahing muli, iwasto ang gramatika at linaw, at tiyaking wasto ang pagsipi.
 
-### Paano Magparapreys nang Epektibo (5 Hakbang)
-1. **Basahin nang mabuti** ang orihinal na talata hanggang sa lubos na maunawaan ang kahulugan nito.
-2. **Itabi muna ang teksto** at itala ang mga susing konsepto gamit ang maikling parirala.
-3. **Isulat muli** ang ideya sa iyong sariling pananalita at ibang ayos ng pangungusap (hal., gawing aktibo ang pasibo, o pag-isahin ang dalawang maikling pangungusap).
-4. **Ihambing sa orihinal** upang matiyak na napanatili ang eksaktong kahulugan at walang nakopyang parirala.
-5. **Ilagay ang wastong pagsipi** (hal., *Ayon kay Santos (2024)...*).
+> **Paalala:** Sa parehong lagom at buod, iwasan ang pagdaragdag ng personal na opinyong wala sa orihinal na akda.
 
-### Paano Magbuod nang Epektibo (4 Hakbang)
-1. **Tukuyin ang paksang pangungusap** o pangunahing tesis ng teksto.
-2. **Alisin ang mga labis na detalye** (paulit-ulit na halimbawa, palamuting salita, at anekdota).
-3. **Pagdugtungin ang mga susing ideya** gamit ang sariling pangungusap at mga panandang diskurso (*una, bukod dito, sa kabuuan*).
-4. **Panatilihin ang obhetibong tono:** Huwag magdagdag ng sariling opinyon o interpretasyong wala sa orihinal na teksto.
+## 3. Wika, Tono, at Akademikong Talakayan
 
-## 4. Pinatnubayang Halimbawa
+Sa mga talakayan sa klase, dapat pahalagahan na **angkop ang paraan ng pagpapahayag**:
 
-**Orihinal na Teksto:**
-> *"Ang labis na paggamit ng social media sa hatinggabi ay nakaaapekto sa kalidad ng tulog ng mga mag-aaral sa senior high school dahil pinipigilan ng asul na liwanag ng screen ang paggawa ng melatonin, na nagdudulot ng pagkapuyat at pagbaba ng konsentrasyon sa klase kinabukasan."* (Dela Cruz, 2025)
+### Ingklusibong Wika at Diplomasya sa Wika
+- **Ingklusibong Wika:** Paggalang, pagiging patas, at pagtanggap sa lahat ng tao. Maging maingat sa pagpili ng salita upang **maiwasan ang diskriminasyon** at mapanatili ang positibo at magalang na espasyo.
+- **Diplomasya sa Wika:** Magalang, mahinahon, at maingat na pananalita; paggamit ng tamang paraan ng pagpapahayag kahit may hindi pagkakasundo sa ideya.
 
-- **Mahinang Parapreys (Maling Halimbawa — *Word-Swapping*):**  
-  *Ang sobrang paggamit ng social media sa gabi ay nakasisira sa kalidad ng tulog ng mga estudyante sa SHS dahil hinahadlangan ng blue light ng screen ang produksyon ng melatonin, na nagreresulta sa pagod at mababang pokus sa klase.* *(Halos pareho ang estruktura—maaaring ituring na plagiarism.)*
-- **Mahusay na Parapreys:**  
-  *Ayon kay Dela Cruz (2025), bumababa ang pokus at nagiging puyat ang mga mag-aaral sa senior high school kapag nagpupuyat sila sa social media, sapagkat naaantala ng liwanag mula sa kanilang mga gadget ang paglabas ng melatonin na kailangan para sa mahimbing na tulog.*
-- **Mahusay na Buod:**  
-  *Natuklasan ni Dela Cruz (2025) na nakaaapekto sa tulog at konsentrasyon ng mga mag-aaral ang paggamit ng social media bago matulog dahil sa epekto ng liwanag ng screen sa melatonin.*
+### Apat (4) na Pamantayan ng Akademikong Talakayan
+Ang **Akademikong Talakayan** ay isang organisadong **pagpapalitan ng kuro-kuro (ideya)**:
+1. **Aktibong Pakikinig:** Nakikinig nang buo upang maunawaan ang punto ng kausap, hindi lamang upang makasagot agad.
+2. **Paghihintay ng Pagkakataon:** Hindi sumasabad; iginagalang ang daloy ng usapan at pagkakataon ng iba.
+3. **Ebidensiya:** Sinusuportahan ang bawat pahayag ng datos, batis, o kongkretong katibayan—hindi haka-haka.
+4. **Pag-iwas sa *Ad Hominem*:** Tinutuligsa o sinusuri ang **ideya at argumento**, hindi ang pagkatao o personalidad ng nagsasalita.
+
+## 4. Kolaboratibong Presentasyon
+
+Ang **Kolaboratibong Presentasyon** ay isang pangkatang gawain kung saan ang mga kasapi ay:
+1. **Nagpaplano** nang magkakasama,
+2. **Naghahati ng gawain** nang patas,
+3. **Nakikipag-koordinasyon** sa bawat yugto, at
+4. **Naghahanda ng presentasyon** para sa awdyens.
+
+### Mga Hakbang at Pangunahing Papel (*Roles*)
+- **Mga Unang Hakbang:** Magsagawa muna ng **Brainstorming** (paglikom ng ideya) bago ang **Paghahati ng papel** (*roles*) at pagsasanay.
+- **Apat (4) na Pangunahing Papel sa Pangkat:**
+  - **Leader:** Nangunguna sa pagpaplano, pagtatakda ng iskedyul, at koordinasyon ng grupo.
+  - **Researcher:** Nangangalap, nagsusuri, at nagpapatunay ng mga impormasyon at ebidensiya.
+  - **Visual Designer:** Nagdidisenyo ng slides, tsart, at biswal na madaling maunawaan ng awdyens.
+  - **Speaker:** Naglalahad ng mensahe nang malinaw, may tamang tono, at handa sa talakayan.
 
 ## 5. Karaniwang Pagkakamali
-
-- **Pagkakamali:** Pagdaragdag ng sariling opinyon (hal., *"Kaya dapat ipagbawal ang cellphone"* ) sa loob ng buod.  
-  **Solusyon:** Iulat lamang ang sinabi ng may-akda nang walang dagdag na personal na komento.
-- **Pagkakamali:** Pagsasama ng maliliit na halimbawa o estatistika sa isang maikling buod.  
-  **Solusyon:** Itira lamang ang pangkalahatang natuklasan o pangunahing argumento.
+- **Pagkakamali:** Pag-atake sa kaklase (*"Hindi ka kasi nagbabasa"*) sa gitna ng debate.  
+  **Solusyon:** Isa itong *ad hominem*. Ituon ang sagot sa **ebidensiya** at gamitin ang **diplomasya sa wika**.
+- **Pagkakamali:** Direktang paglipat sa *slides* ng buong talata nang hindi dumaraan sa susing salita at balangkas.  
+  **Solusyon:** Sundin ang 5-hakbang na proseso ng pagbubuod upang malinaw at maikli ang presentasyon.
 
 ## 6. Pagsasanay (Mastery Check)
 
-**Basahin ang talata:**
-> *"Sa Pilipinas, malaking hamon sa mga pampublikong paaralan ang kakulangan ng mabilis na internet, lalo na sa mga liblib na lalawigan. Bagama't may mga programang pangkonektibidad ang pamahalaan, nananatiling limitado ang akses ng maraming guro at mag-aaral sa mga digital na sanggunian."* (Reyes, 2024)
-
-1. Sumulat ng isang **isang-pangungusap na buod** ng talata.
-2. Tukuyin kung alin sa dalawa ang **parapreys** at alin ang **buod**:
-   - **A:** *Ipinapakita ni Reyes (2024) na nananatiling hadlang sa pagkatuto sa mga liblib na pampublikong paaralan ang mabagal o kulang na internet kahit may mga proyekto nang nakalaan para rito.*
-   - **B:** *Binanggit ni Reyes (2024) ang patuloy na kakulangan ng mabilis na internet sa mga pampublikong paaralan sa Pilipinas.*
+1. Sa anong elemento ng komunikasyong akademiko nakapaloob ang tanong na *"Sino ang nakatatanggap ng mensahe?"* at *"Bakit ka nakikipagkomunikasyon?"*?
+2. Isaayos ang tamang pagkakasunod-sunod ng proseso ng pagbubuod: *Burador, Pagbabasa, Pinal na Sulatin, Balangkas, Pagkuha ng Susing Salita*.
+3. Sa isang pangkatang pag-uulat tungkol sa polusyon sa plastik, may kaklaseng sumagot ng *"Hindi kapani-paniwala ang punto mo dahil lagi ka namang huli sa klase."* Anong pamantayan ng akademikong talakayan ang nilabag, at anong tungkulin ng **Researcher** ang dapat makatulong sa pagtugon?
 
 :::spoiler Mga Mungkahing Sagot
-1. **Buod:**  
-   *Binigyang-diin ni Reyes (2024) na patuloy na nililimitahan ng kakulangan sa mabilis na internet ang paggamit ng digital na sanggunian sa mga liblib na pampublikong paaralan sa Pilipinas.*
-
-2. **Pagkilala:**  
-   - **A ay Parapreys:** Taglay nito ang lahat ng pangunahing detalye (mga liblib na paaralan, kakulangan sa internet, at pagkakaroon ng mga programa) gamit ang bagong estruktura at sariling pananalita.  
-   - **B ay Buod:** Pinaikli nito ang teksto sa pinakapangkalahatang diwa lamang.
+1. **Awdyens** (*Sino ang nakatatanggap*) at **Layunin** (*Bakit nakikipagkomunikasyon*).
+2. **Pagbabasa $\to$ Pagkuha ng Susing Salita $\to$ Balangkas $\to$ Burador $\to$ Pinal na Sulatin.**
+3. Nilabag ang **Pag-iwas sa *Ad Hominem*** (atake sa personalidad sa halip na sa ideya) at **Diplomasya sa Wika**. Dapat tumugon gamit ang mga datos at batis na inihanda ng **Researcher** (**Ebidensiya**).
 :::
