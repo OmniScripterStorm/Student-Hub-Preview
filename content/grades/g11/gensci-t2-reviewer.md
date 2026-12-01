@@ -7,78 +7,84 @@ title: General Science — Term 2 Exam Reviewer
 type: reviewer
 term: T2
 author: JV Rejuso
-tags: reviewer, general-science, term-2, chemistry, biology, homeostasis, ecosystems
+tags: reviewer, general-science, term-2, unifying-themes, cells, organ-systems, homeostasis, vaccines, philippine-ecosystems, climate-change
 formulas:
-  - Synthesis & Decomposition | A + B \to AB \quad / \quad AB \to A + B
-  - Single & Double Replacement | A + BC \to AC + B \quad / \quad AB + CD \to AD + CB
-  - Hydrocarbon Combustion | \text{Fuel} + O_2 \to CO_2 + H_2O + \text{Energy}
-  - Acid + Metal / Carbonate | \text{Acid} + \text{Metal} \to \text{Salt} + H_2\uparrow \quad / \quad \text{Acid} + \text{Carbonate} \to \text{Salt} + H_2O + CO_2\uparrow
-  - Photosynthesis | 6CO_2 + 6H_2O + \text{Light} \to C_6H_{12}O_6 + 6O_2
-  - Cellular Respiration | C_6H_{12}O_6 + 6O_2 \to 6CO_2 + 6H_2O + \text{ATP}
+  - Photosynthesis (Plants / Chloroplasts) | 6CO_2 + 6H_2O + \text{Light} \to C_6H_{12}O_6 + 6O_2
+  - Cellular Respiration (Mitochondria / ATP) | C_6H_{12}O_6 + 6O_2 \to 6CO_2 + 6H_2O + \text{ATP}
 ---
 
-## 1. Exam Scope & Big Picture
+## 1. Official Term 2 Exam Scope (Pointers 1–8)
 
-> **Core Takeaway:** Term 2 General Science connects **matter and chemical safety** (reactions, balancing, household labels) with **living systems** (germ theory, cellular energy, homeostasis, organ-system teamwork, and Philippine ecosystems).
+> **Core Takeaway:** The Term 2 General Science exam focuses strictly on **Life Science & Biology**—from **unifying themes and cells** up to **organ system interdependence, thermoregulation, vaccines, Philippine ecosystems, and climate change**.
 
-| Topic | Key Idea | Must-Know Rule / Trap |
+| Pointer | Topic | Must-Know Focus |
 | :--- | :--- | :--- |
-| **Chemical Reactions** | Atoms rearrange into **new substances** (6 signs) | Boiling is **physical**; Acid+Metal $\to H_2$ (*pop*), Acid+Carbonate $\to CO_2$ (*milky limewater*) |
-| **Balancing Equations** | Conservation of mass: reactants = products | Change **coefficients only**—never subscripts; double odd $O$ in combustion |
-| **Product Labels** | Active vs. inactive ingredients + hazard signals | Never mix bleach ($NaOCl$) with acids/ammonia; **DTI** (labels), **FDA** (safety), **DENR** (waste) |
-| **Germ Theory** | Pathogens—not bad air or spontaneous generation—cause disease | Upright swan-neck let **air** in but trapped dust; pasteurization ($60\text{–}72^\circ\text{C}$) is not full sterilization |
-| **Organization & Energy** | Chemical $\to$ Cell $\to$ Tissue $\to$ Organ $\to$ System $\to$ Organism $\to$ Ecosystem | Structure fits function; chloroplasts make glucose, mitochondria make **ATP** |
-| **Homeostasis** | Stimulus $\to$ Receptor $\to$ Control Center $\to$ Effector $\to$ Response | **Negative** reverses change ($37^\circ\text{C}$, insulin/glucagon); **Positive** amplifies until end event (birth, clotting) |
-| **Organ Systems** | Plant transport + human system interdependence | **Xylem** (water up) vs. **Phloem** (sugar both ways); ACL, asthma, vaccines |
-| **PH Ecosystems** | Megadiversity & ridge-to-reef connections | **Mitigation** cuts emissions; **Adaptation** builds resilience (mangroves, MPAs) |
+| **1** | **Unifying Themes of Life Science** | Emergent properties, cell theory, structure–function, energy & matter, homeostasis, evolution/adaptation, interdependence |
+| **2** | **Importance of Cells** | Smallest living unit; specialized shapes (RBCs, villi, alveoli, stomata); **ATP** via photosynthesis & cellular respiration |
+| **3** | **Organ Systems Working Together** | Plant **root + shoot** systems (**xylem** vs. **phloem**); coordination across human systems |
+| **4** | **Damaged Part Case Studies** | **Torn ACL** (Skeletal + Muscular) and **Asthma Attack** (Respiratory + Circulatory) |
+| **5** | **Thermoregulation** | **Nervous + Endocrine** systems around **$37^\circ\text{C}$** (hypothalamus, sweating/vasodilation vs. shivering/vasoconstriction/thyroid) |
+| **6** | **How Vaccines Work** | **Immune + Lymphatic** systems (antigen, lymph nodes, B-cells, antibodies, memory cells) |
+| **7** | **Philippine Ecosystems** | Megadiversity, endemism, Rainforest, Mangrove, Seagrass, Coral Reef, Freshwater, and **ridge-to-reef** links |
+| **8** | **Biological Systems & Climate Change** | Coral bleaching (*zooxanthellae*), typhoons, saltwater intrusion, **mitigation** vs. **adaptation** (mangroves, MPAs, RA 11038) |
 
-## 2. High-Yield Concepts & Decision Rules
+## 2. High-Yield Concepts by Pointer
 
-### Chemistry: Reactions, Balancing & Labels
-- **Reaction Identification:**
-  - $1$ product from $2+$ reactants $\to$ **Synthesis**; $1$ reactant breaking apart $\to$ **Decomposition**.
-  - Free element + compound $\to$ **Single Replacement**; two compounds swapping partners $\to$ **Double Replacement**; fuel + $O_2 \to CO_2 + H_2O$ $\to$ **Combustion**.
-- **Balancing Order:** Metals/non-metals first $\to$ **polyatomic ions** ($SO_4^{2-}, NO_3^-$) as single units $\to$ $H$ and $O$ last.
-- **Label Safety & Agencies:**
-  - Inactive ingredients are ordered **highest to lowest by weight** (usually water first).
-  - Signal words from most to least severe: **DANGER $>$ WARNING $>$ CAUTION**.
-  - **DTI:** truthful labels & PS/ICC marks | **FDA:** cosmetic/chemical safety & registration | **DENR:** wastewater & hazardous waste disposal.
+### Pointer 1: Unifying Themes of Life Science
+- **Cellular Basis of Life:** All living organisms are made of one or more cells.
+- **Biological Organization & Emergent Properties:** Atoms/molecules $\to$ **Cell** $\to$ **Tissue** $\to$ **Organ** $\to$ **Organ System** $\to$ **Organism** $\to$ **Population** $\to$ **Community** $\to$ **Ecosystem** $\to$ **Biosphere**. Higher levels gain new functions (*emergent properties*) that individual parts lack alone.
+- **Structure–Function Relationship:** Form fits function (e.g., thin **alveoli** for rapid gas diffusion vs. thick **left ventricle** muscle for pumping blood).
+- **Energy & Matter Flow:** Organisms capture energy (**photosynthesis**) and convert it to **ATP** (**cellular respiration**) to power life processes.
+- **Regulation (Homeostasis):** Organisms maintain internal stability despite external changes.
+- **Interaction & Adaptation:** Organisms depend on one another and adapt to environmental pressures over time.
 
-### Microbiology, Cell Energy & Homeostasis
-- **Pasteur's Breakthroughs:** **Pasteurization** (kills pathogens in milk/juice without boiling), **antiseptic technique** (Lister), **attenuated vaccines** (anthrax, rabies).
-- **Thermoregulation ($37^\circ\text{C}$, Hypothalamus):**
-  - **Too Hot:** Sweating + **vasodilation** $\to$ heat lost.
-  - **Too Cold:** Shivering + **vasoconstriction** + thyroid hormones $\to$ heat conserved/generated.
-- **Blood Glucose (Pancreas):** High sugar $\to$ **insulin** (cells absorb glucose); low sugar $\to$ **glucagon** (liver releases glucose).
-- **Positive Feedback:** **Oxytocin** during childbirth (ends at delivery) and **platelet cascade** (ends when clot seals wound).
+### Pointer 2: Importance of Cells in Living Things
+- **Why Cells Matter:** A **cell** is the smallest unit capable of metabolism, growth, response to stimuli, and reproduction.
+- **Specialized Cell Examples:**
+  - **Red Blood Cells:** Biconcave disc maximizes surface area for $O_2$ transport.
+  - **Small Intestine Villi:** Finger-like folds maximize nutrient absorption.
+  - **Lung Alveoli:** One-cell-thick moist sacs allow fast $O_2 / CO_2$ exchange.
+  - **Plant Stomata:** Guard cells open/close to balance $CO_2$ intake and water loss.
 
-### Organ Systems & Philippine Ecosystems
-- **System Teamwork:**
-  - **Torn ACL:** **Skeletal** (ligament) injury forces **muscular** system to overcompensate.
-  - **Asthma Attack:** Narrowed **respiratory** airways force **circulatory** system (heart) to beat faster.
-  - **Vaccination:** **Immune** + **lymphatic** systems build antibodies and memory cells.
-- **Ridge-to-Reef & Climate Action:**
-  - Upland deforestation $\to$ soil erosion/siltation $\to$ smothers seagrass & coral reefs; warmer oceans $\to$ **coral bleaching** (loss of *zooxanthellae*).
-  - **Laws:** **RA 11038** (ENIPAS protected areas), **RA 9275** (Clean Water Act), **RA 9003** (Solid Waste Management).
+### Pointers 3–4: Organ Systems & Damaged-Part Case Studies
+- **Plant Transport:** **Xylem** carries water & minerals **upward** (one-way); **Phloem** transports sugars **both up and down** (two-way).
+- **Case 1 — Torn ACL (Skeletal + Muscular):** Tearing the anterior cruciate ligament (**skeletal**) removes knee joint stability, forcing thigh and hamstring muscles (**muscular**) to tighten and overcompensate—causing pain, swelling, and limited motion.
+- **Case 2 — Asthma Attack (Respiratory + Circulatory):** Inflamed, narrowed bronchioles (**respiratory**) reduce $O_2$ entering the alveoli, forcing the heart (**circulatory**) to beat faster to deliver scarce oxygen to the brain and tissues.
+
+### Pointer 5: Thermoregulation (Nervous + Endocrine Systems)
+- **Feedback Loop Components:** **Stimulus** $\to$ **Receptor** (skin/hypothalamus thermoreceptors) $\to$ **Control Center** (**hypothalamus**) $\to$ **Effector** $\to$ **Response**.
+- **Too Hot ($> 37^\circ\text{C}$):** Hypothalamus sends **nerve signals** $\to$ **sweating** (evaporative cooling) + **vasodilation** (blood vessels widen to release heat at skin) $\to$ temperature drops.
+- **Too Cold ($< 37^\circ\text{C}$):** Hypothalamus triggers **nerve signals** (**shivering**, **vasoconstriction** to keep heat in core) + **endocrine thyroid hormones** (boost metabolic heat) $\to$ temperature rises.
+- **Negative vs. Positive Feedback:** Thermoregulation is **negative feedback** (reverses change to restore $37^\circ\text{C}$); **positive feedback** amplifies until an end event (e.g., oxytocin in childbirth, blood clotting).
+
+### Pointer 6: How Vaccines Work (Immune + Lymphatic Systems)
+1. A vaccine introduces a harmless, weakened, or dead **antigen** (or mRNA instruction).
+2. **Macrophages & lymphocytes** inside **lymphatic organs** (lymph nodes, spleen) detect the antigen.
+3. **B-cells** produce targeted **antibodies**, while **memory cells** remain in circulation for rapid, strong defense if the real pathogen enters later.
+
+### Pointers 7–8: Philippine Ecosystems & Climate Change
+- **Megadiverse Hotspot:** One of 18 megadiverse countries; over $7{,}600$ islands drive high **endemism** (Philippine Eagle, Tamaraw).
+- **Ridge-to-Reef Interdependence:** Upland **rainforests** prevent erosion $\to$ **mangroves** (*bakawan*) buffer storm surges and trap silt $\to$ **seagrass beds** filter water $\to$ **coral reefs** shelter $>25\%$ of marine life. Cutting upland forests causes **sedimentation** that smothers reefs.
+- **Climate Change & Biological Responses:**
+  - **Coral Bleaching:** Warmer seas cause corals to expel symbiotic *zooxanthellae* algae.
+  - **Super Typhoons & Sea-Level Rise:** Destroy habitats and cause saltwater intrusion into freshwater wells.
+  - **Mitigation** (cutting emissions, "blue carbon" sinks) vs. **Adaptation** (mangrove reforestation, Marine Protected Areas, **RA 11038** ENIPAS).
 
 ## 3. Quick-Recall Drills
 
-- **Q1:** Which gas turns clear limewater milky when an acid reacts with baking soda? Answer: ||Carbon dioxide ($CO_2$)||
-- **Q2:** Which Philippine agency regulates phosphate detergent runoff into rivers? Answer: ||DENR (Department of Environment and Natural Resources)||
-- **Q3:** In Pasteur's swan-neck flask, why did the upright broth stay sterile even though air could enter? Answer: ||Dust and airborne microbes were trapped in the S-shaped curve||
-- **Q4:** Which hormone lowers blood glucose after a meal? Answer: ||Insulin (from the pancreas)||
-- **Q5:** Which plant vascular tissue transports sugars in both upward and downward directions? Answer: ||Phloem||
-- **Q6:** Is planting mangrove belts to buffer typhoon storm surges an example of climate mitigation or adaptation? Answer: ||Climate adaptation (building resilience to impacts)||
+- **Q1:** Which unifying theme explains why a beating heart pumps blood even though a single heart muscle cell cannot? Answer: ||Emergent properties across levels of biological organization||
+- **Q2:** Which two human systems are directly involved when a torn ACL forces thigh muscles to tighten and overcompensate? Answer: ||Skeletal system and Muscular system||
+- **Q3:** Which two systems coordinate body temperature around $37^\circ\text{C}$ via nerve impulses and thyroid hormones? Answer: ||Nervous system and Endocrine system||
+- **Q4:** Which two systems collaborate in lymph nodes to create antibodies and memory cells after vaccination? Answer: ||Immune system and Lymphatic system||
+- **Q5:** What causes coral bleaching when ocean temperatures rise? Answer: ||Corals expel their symbiotic algae (zooxanthellae)||
 
-:::spoiler Mini Practice Check
-1. **Balance:** $Fe + O_2 \to Fe_2O_3$.  
-   **Answer:** $4Fe + 3O_2 \to 2Fe_2O_3$ *(balance odd/even O using LCM 6, then balance Fe)*.
-2. **Safety:** Why should household bleach ($NaOCl$) never be mixed with an acidic toilet bowl cleaner ($HCl$)?  
-   **Answer:** It releases **toxic chlorine gas ($Cl_2$)** that damages eyes and lungs.
-3. **Homeostasis:** Identify the receptor, control center, and effector when shivering in a cold room.  
-   **Answer:** **Receptor:** skin thermoreceptors; **Control Center:** hypothalamus; **Effector:** skeletal muscles (shivering) and blood vessels (vasoconstriction).
-4. **Systems:** Why does heart rate rise during an asthma attack?  
-   **Answer:** Narrowed bronchioles reduce $O_2$ intake, so the **circulatory system** pumps faster to deliver scarce oxygen.
-5. **Ecology:** Explain why upland logging threatens coastal coral reefs.  
-   **Answer:** Eroded soil washes downstream as **sedimentation**, blocking sunlight and smothering corals.
+:::spoiler Mini Practice Check (Exam-Style Synthesis)
+1. **Pointer 4:** Explain why an asthma attack in the lungs causes a person's heart rate to rise.  
+   **Answer:** Narrowed bronchioles limit $O_2$ uptake in the **respiratory system**, so the **circulatory system** pumps faster to circulate limited oxygen to vital organs.
+2. **Pointer 5:** Identify the nervous and endocrine responses when you step into freezing cold air.  
+   **Answer:** **Nervous:** hypothalamus triggers shivering and vasoconstriction; **Endocrine:** thyroid hormones increase cellular metabolism to generate heat.
+3. **Pointer 6:** Why does a vaccinated person recover faster (or avoid illness) upon future exposure?  
+   **Answer:** **Memory cells** formed in the **immune and lymphatic systems** recognize the antigen immediately and trigger rapid antibody production.
+4. **Pointer 8:** How does upland deforestation harm coastal fisheries kilometers away?  
+   **Answer:** Without tree roots, rain washes soil downstream; **siltation/sedimentation** blocks sunlight and smothers seagrass beds and coral reefs.
 :::
