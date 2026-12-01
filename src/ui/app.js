@@ -1886,106 +1886,10 @@ async function boot() {
       if (Ctx) {
         if (!audioCtx) audioCtx = new Ctx();
         if (audioCtx.state === 'running') {
-          sfx.function initInAppBrowserBanner() {
-  const banner = $('#iab-banner');
-  if (!banner) return;
-  try {
-    if (sessionStorage.getItem('tsh_iab_dismissed') === '1') return;
-  } catch {}
-
-  const ua = navigator.userAgent || '';
-  const isMessengerOrFB = /FBAN|FBAV|FB_IAB|FBMD|FBIOS|Messenger|Orca-Android/i.test(ua);
-  if (!isMessengerOrFB) return;
-
-  const isAndroid = /Android/i.test(ua);
-  const currentUrl = window.location.href;
-  const intentUrl = `intent://${window.location.host}${window.location.pathname}${window.location.search}${window.location.hash}#Intent;scheme=https;S.browser_fallback_url=${encodeURIComponent(currentUrl)};end`;
-
-  const message = isAndroid
-    ? '<strong>Opened in Messenger.</strong> Open in Chrome or your default browser for offline mode &amp; PWA install.'
-    : '<strong>Opened in Messenger.</strong> Tap <strong>&ctdot;</strong> &rarr; <strong>Open in External Browser</strong> (Safari) to install &amp; save offline.';
-
-  banner.innerHTML = `
-    <div class="wrap iab-banner-inner">
-      <div class="iab-banner-text">${message}</div>
-      <div class="iab-banner-actions">
-        ${isAndroid ? `<a class="btn-outline" style="margin-top:0;" href="${esc(intentUrl)}">Open in Browser</a>` : ''}
-        <button class="btn-ghost" type="button" id="iab-copy-link">Copy Link</button>
-        <button class="ctrl-btn iab-close" type="button" id="iab-dismiss" aria-label="Dismiss">&times;</button>
-      </div>
-    </div>`;
-  banner.hidden = false;
-
-  $('#iab-copy-link')?.addEventListener('click', async () => {
-    const btn = $('#iab-copy-link');
-    try {
-      await navigator.clipboard.writeText(currentUrl);
-      if (btn) btn.textContent = 'Copied!';
-    } catch {
-      if (btn) btn.textContent = 'Copy failed';
-    }
-  });
-
-  $('#iab-dismiss')?.addEventListener('click', () => {
-    banner.hidden = true;
-    try {
-      sessionStorage.setItem('tsh_iab_dismissed', '1');
-    } catch {}
-  });
-}
-
-boot();
+          sfx.boot();
         } else {
           audioCtx.resume().then(() => {
-            if (audioCtx.state === 'running' && $('#app-loader')) sfx.function initInAppBrowserBanner() {
-  const banner = $('#iab-banner');
-  if (!banner) return;
-  try {
-    if (sessionStorage.getItem('tsh_iab_dismissed') === '1') return;
-  } catch {}
-
-  const ua = navigator.userAgent || '';
-  const isMessengerOrFB = /FBAN|FBAV|FB_IAB|FBMD|FBIOS|Messenger|Orca-Android/i.test(ua);
-  if (!isMessengerOrFB) return;
-
-  const isAndroid = /Android/i.test(ua);
-  const currentUrl = window.location.href;
-  const intentUrl = `intent://${window.location.host}${window.location.pathname}${window.location.search}${window.location.hash}#Intent;scheme=https;S.browser_fallback_url=${encodeURIComponent(currentUrl)};end`;
-
-  const message = isAndroid
-    ? '<strong>Opened in Messenger.</strong> Open in Chrome or your default browser for offline mode &amp; PWA install.'
-    : '<strong>Opened in Messenger.</strong> Tap <strong>&ctdot;</strong> &rarr; <strong>Open in External Browser</strong> (Safari) to install &amp; save offline.';
-
-  banner.innerHTML = `
-    <div class="wrap iab-banner-inner">
-      <div class="iab-banner-text">${message}</div>
-      <div class="iab-banner-actions">
-        ${isAndroid ? `<a class="btn-outline" style="margin-top:0;" href="${esc(intentUrl)}">Open in Browser</a>` : ''}
-        <button class="btn-ghost" type="button" id="iab-copy-link">Copy Link</button>
-        <button class="ctrl-btn iab-close" type="button" id="iab-dismiss" aria-label="Dismiss">&times;</button>
-      </div>
-    </div>`;
-  banner.hidden = false;
-
-  $('#iab-copy-link')?.addEventListener('click', async () => {
-    const btn = $('#iab-copy-link');
-    try {
-      await navigator.clipboard.writeText(currentUrl);
-      if (btn) btn.textContent = 'Copied!';
-    } catch {
-      if (btn) btn.textContent = 'Copy failed';
-    }
-  });
-
-  $('#iab-dismiss')?.addEventListener('click', () => {
-    banner.hidden = true;
-    try {
-      sessionStorage.setItem('tsh_iab_dismissed', '1');
-    } catch {}
-  });
-}
-
-boot();
+            if (audioCtx.state === 'running' && $('#app-loader')) sfx.boot();
           }).catch(() => {});
         }
       }
