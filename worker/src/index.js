@@ -1,10 +1,20 @@
 /**
- * TagSci Student Hub — Admin API Worker
+ * TagSci Student Hub — Admin API & KV Content Worker
  *
- * Provides passcode authentication (rate-limited, constant-time verified),
- * HMAC-signed short-lived session tokens, and path-restricted GitHub Contents API
- * read/write/delete operations so no GitHub PAT ever enters the browser.
+ * - Serves /data/* from Cloudflare KV when newer than static ASSETS (instant updates)
+ * - Passcode auth (rate-limited, constant-time verified) + HMAC session tokens
+ * - Single-commit Git Trees API with [skip ci] + immediate KV shard compilation
  */
+
+import {
+  GRADES,
+  compileDeckFromJson,
+  compileGuidebookFromMd,
+  compileReviewerFromMd,
+  markdownToHtml,
+  rebuildSubjects,
+  sha256Prefix,
+} from './compiler.js';
 
 const TOKEN_TTL_SECONDS = 4 * 60 * 60; // 4 hours
 const MAX_LOGIN_ATTEMPTS = 8;
@@ -30,10 +40,6 @@ const ALLOWED_PATH_PATTERNS = [
 function isAllowedPath(path) {
   if (typeof path !== 'string' || path.includes('..') || path.startsWith('/')) return false;
   return ALLOWED_PATH_PATTERNS.some((re) => re.test(path));
-}
-
-function isInboxPdfPath(path) {
-  return typeof path === 'string' && !path.includes('..') && /^inbox\/pdfs\/[a-z0-9][a-z0-9._-]*\.pdf$/.test(path);
 }
 
 function getCorsHeaders(request, env) {
@@ -79,13 +85,6 @@ function fromBase64Url(str) {
   const bytes = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
   return bytes;
-}
-
-function encodeUtf8Base64(text) {
-  const bytes = new TextEncoder().encode(text);
-  let bin = '';
-  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-  return btoa(bin);
 }
 
 function decodeUtf8Base64(b64) {
@@ -171,6 +170,8 @@ async function recordFailedAttempt(rateState) {
   );
 }
 
+/* -------------------- GitHub API Helpers -------------------- */
+
 async function githubFetch(env, apiPath, options = {}) {
   const repo = env.GITHUB_REPO || 'OmniScripterStorm/Student-Hub';
   const url = `https://api.github.com/repos/${repo}${apiPath}`;
@@ -179,7 +180,7 @@ async function githubFetch(env, apiPath, options = {}) {
     headers: {
       Authorization: `Bearer ${env.GITHUB_TOKEN}`,
       Accept: 'application/vnd.github+json',
-      'User-Agent': 'TagSci-Student-Hub-Worker/1.0',
+      'User-Agent': 'TagSci-Student-Hub-Worker/1.1',
       ...(options.headers || {}),
     },
   });
@@ -190,8 +191,7 @@ async function getFileFromGitHub(env, path) {
   const res = await githubFetch(env, `/contents/${path}?ref=${encodeURIComponent(branch)}`);
   if (res.status === 404) return null;
   if (!res.ok) {
-    const errText = await res.text();
-    throw new Error(`GitHub GET ${path} failed (${res.status}): ${errText}`);
+    throw new Error(`GitHub GET ${path} failed (${res.status}): ${await res.text()}`);
   }
   const data = await res.json();
   return {
@@ -201,55 +201,275 @@ async function getFileFromGitHub(env, path) {
   };
 }
 
-async function putFileToGitHub(env, path, content, sha, message, isBase64 = false) {
+/** Commit all updates and deletes in a single Git commit (with [skip ci] when KV handles serving). */
+async function commitBatchToGitHub(env, updates, deletes, message) {
   const branch = env.GITHUB_BRANCH || 'main';
-  let resolvedSha = sha;
-  if (!resolvedSha) {
-    const existing = await getFileFromGitHub(env, path);
-    if (existing) resolvedSha = existing.sha;
-  }
-  const encoded = isBase64 ? content.replace(/\s+/g, '') : encodeUtf8Base64(content);
-  const res = await githubFetch(env, `/contents/${path}`, {
-    method: 'PUT',
+  const refRes = await githubFetch(env, `/git/ref/heads/${encodeURIComponent(branch)}`);
+  if (!refRes.ok) throw new Error(`GitHub ref lookup failed (${refRes.status}): ${await refRes.text()}`);
+  const baseCommitSha = (await refRes.json()).object.sha;
+
+  const commitRes = await githubFetch(env, `/git/commits/${baseCommitSha}`);
+  if (!commitRes.ok) throw new Error(`GitHub commit lookup failed (${commitRes.status})`);
+  const baseTreeSha = (await commitRes.json()).tree.sha;
+
+  const tree = [
+    ...updates.map((u) => ({
+      path: u.path,
+      mode: '100644',
+      type: 'blob',
+      content: u.content,
+    })),
+    ...deletes.map((d) => ({
+      path: d.path,
+      mode: '100644',
+      type: 'blob',
+      sha: null,
+    })),
+  ];
+
+  const treeRes = await githubFetch(env, '/git/trees', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ base_tree: baseTreeSha, tree }),
+  });
+  if (!treeRes.ok) throw new Error(`GitHub create tree failed (${treeRes.status}): ${await treeRes.text()}`);
+  const newTreeSha = (await treeRes.json()).sha;
+
+  const skipSuffix = env.CONTENT_KV ? ' [skip ci]' : '';
+  const commitMsg = message || `content: update ${updates.length + deletes.length} file(s) via Admin Studio${skipSuffix}`;
+
+  const newCommitRes = await githubFetch(env, '/git/commits', {
+    method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      message: message || `content: update ${path} via TagSci Admin Studio`,
-      content: encoded,
-      branch,
-      ...(resolvedSha ? { sha: resolvedSha } : {}),
+      message: commitMsg,
+      tree: newTreeSha,
+      parents: [baseCommitSha],
     }),
   });
-  if (!res.ok) {
-    const errText = await res.text();
-    throw new Error(`GitHub PUT ${path} failed (${res.status}): ${errText}`);
-  }
-  const data = await res.json();
-  return { path, sha: data.content?.sha, commitUrl: data.commit?.html_url };
+  if (!newCommitRes.ok) throw new Error(`GitHub create commit failed (${newCommitRes.status})`);
+  const newCommit = await newCommitRes.json();
+
+  const patchRes = await githubFetch(env, `/git/refs/heads/${encodeURIComponent(branch)}`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ sha: newCommit.sha }),
+  });
+  if (!patchRes.ok) throw new Error(`GitHub update ref failed (${patchRes.status}): ${await patchRes.text()}`);
+
+  return { sha: newCommit.sha, htmlUrl: newCommit.html_url };
 }
 
-async function deleteFileFromGitHub(env, path, sha, message) {
-  const branch = env.GITHUB_BRANCH || 'main';
-  let resolvedSha = sha;
-  if (!resolvedSha) {
-    const existing = await getFileFromGitHub(env, path);
-    if (!existing) return { path, deleted: false, reason: 'Not found' };
-    resolvedSha = existing.sha;
-  }
-  const res = await githubFetch(env, `/contents/${path}`, {
-    method: 'DELETE',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      message: message || `content: delete ${path} via TagSci Admin Studio`,
-      sha: resolvedSha,
-      branch,
-    }),
-  });
-  if (!res.ok) {
-    const errText = await res.text();
-    throw new Error(`GitHub DELETE ${path} failed (${res.status}): ${errText}`);
-  }
-  return { path, deleted: true };
+/* -------------------- KV Data Layer (Newest-Wins vs ASSETS) -------------------- */
+
+async function fetchJsonFromAssets(request, env, assetPath) {
+  if (!env.ASSETS) return null;
+  const assetUrl = new URL(assetPath, request.url);
+  const res = await env.ASSETS.fetch(new Request(assetUrl.toString()));
+  if (!res.ok) return null;
+  return res.json();
 }
+
+async function shouldUseKv(request, env) {
+  if (!env.CONTENT_KV) return false;
+  const [kvManifest, assetManifest] = await Promise.all([
+    env.CONTENT_KV.get('data/manifest.json', 'json'),
+    fetchJsonFromAssets(request, env, '/data/manifest.json'),
+  ]);
+  if (!kvManifest) return false;
+  if (!assetManifest) return true;
+  return (kvManifest.generatedAt || '') >= (assetManifest.generatedAt || '');
+}
+
+async function readActiveJson(request, env, dataPath, preferKv) {
+  if (preferKv && env.CONTENT_KV) {
+    const fromKv = await env.CONTENT_KV.get(dataPath.replace(/^\//, ''), 'json');
+    if (fromKv) return fromKv;
+  }
+  return fetchJsonFromAssets(request, env, dataPath.startsWith('/') ? dataPath : `/${dataPath}`);
+}
+
+function upsertSearchRecord(searchIndex, record) {
+  const idx = searchIndex.findIndex((r) => r.id === record.id && r.type === record.type);
+  if (idx >= 0) searchIndex[idx] = record;
+  else searchIndex.push(record);
+}
+
+async function writeShardToKv(env, kvKey, payload) {
+  const raw = JSON.stringify(payload);
+  await env.CONTENT_KV.put(kvKey, raw);
+  return {
+    hash: await sha256Prefix(raw),
+    bytes: new TextEncoder().encode(raw).length,
+  };
+}
+
+async function syncChangesToKv(request, env, updates, deletes) {
+  if (!env.CONTENT_KV) return null;
+
+  const preferKv = await shouldUseKv(request, env);
+  const manifest = (await readActiveJson(request, env, '/data/manifest.json', preferKv)) || {
+    schemaVersion: 1,
+    generatedAt: '',
+    buildHash: '',
+    shards: { sslg: {}, searchIndex: {}, grades: {} },
+  };
+  let searchIndex = (await readActiveJson(request, env, '/data/search-index.json', preferKv)) || [];
+
+  let sslgDirty = false;
+  let sslg = null;
+  const dirtyGrades = new Map();
+
+  async function ensureSslg() {
+    if (!sslg) {
+      sslg = (await readActiveJson(request, env, '/data/sslg.json', preferKv)) || {
+        schemaVersion: 1,
+        announcements: [],
+        calendar: [],
+        guidebook: { title: 'Student Guidebook', updatedAt: '', sections: [] },
+        committees: [],
+      };
+    }
+    return sslg;
+  }
+
+  async function ensureGrade(grade) {
+    if (!dirtyGrades.has(grade)) {
+      const existing = (await readActiveJson(request, env, `/data/grades/${grade.toLowerCase()}.json`, preferKv)) || {
+        schemaVersion: 1,
+        grade,
+        subjects: [],
+        reviewers: [],
+        flashcardDecks: [],
+      };
+      dirtyGrades.set(grade, existing);
+    }
+    return dirtyGrades.get(grade);
+  }
+
+  for (const u of updates) {
+    const gradeMatch = u.path.match(/^content\/grades\/(g\d+)\/([^/]+)$/);
+    if (gradeMatch) {
+      const grade = gradeMatch[1].toUpperCase();
+      const filename = gradeMatch[2];
+      const shard = await ensureGrade(grade);
+
+      if (filename.endsWith('.md')) {
+        const { reviewer, searchRecord } = compileReviewerFromMd(u.content, u.path);
+        const idx = shard.reviewers.findIndex((r) => r.id === reviewer.id);
+        if (idx >= 0) shard.reviewers[idx] = reviewer;
+        else shard.reviewers.push(reviewer);
+        upsertSearchRecord(searchIndex, searchRecord);
+      } else if (filename.endsWith('.json')) {
+        const { deck, searchRecord } = compileDeckFromJson(u.content, u.path);
+        const idx = shard.flashcardDecks.findIndex((d) => d.id === deck.id);
+        if (idx >= 0) shard.flashcardDecks[idx] = deck;
+        else shard.flashcardDecks.push(deck);
+        upsertSearchRecord(searchIndex, searchRecord);
+      }
+      shard.subjects = rebuildSubjects(shard.reviewers, shard.flashcardDecks);
+      continue;
+    }
+
+    if (u.path === 'content/sslg/announcements.json') {
+      const s = await ensureSslg();
+      const list = JSON.parse(u.content);
+      s.announcements = list.map((item) => ({
+        ...item,
+        bodyHtml: markdownToHtml(item.body || item.summary || ''),
+      }));
+      searchIndex = searchIndex.filter((r) => r.type !== 'announcement');
+      for (const item of s.announcements) {
+        searchIndex.push({
+          id: item.id,
+          type: 'announcement',
+          grade: 'all',
+          subject: item.category || 'SSLG',
+          title: item.title,
+          tags: [String(item.category || 'sslg').toLowerCase()],
+          excerpt: item.summary || '',
+          route: `#/sslg/announcement/${item.id}`,
+        });
+      }
+      sslgDirty = true;
+    } else if (u.path === 'content/sslg/calendar.json') {
+      const s = await ensureSslg();
+      s.calendar = JSON.parse(u.content);
+      searchIndex = searchIndex.filter((r) => r.type !== 'event');
+      for (const evt of s.calendar) {
+        searchIndex.push({
+          id: evt.id,
+          type: 'event',
+          grade: (evt.grades || ['all']).join(','),
+          subject: evt.type || 'event',
+          title: evt.title,
+          tags: [evt.type || 'event', evt.date || ''],
+          excerpt: `${evt.date} • ${evt.location || 'Campus'}`,
+          route: '#/sslg/calendar',
+        });
+      }
+      sslgDirty = true;
+    } else if (u.path === 'content/sslg/committees.json') {
+      const s = await ensureSslg();
+      s.committees = JSON.parse(u.content);
+      sslgDirty = true;
+    } else if (u.path === 'content/sslg/guidebook.md') {
+      const s = await ensureSslg();
+      const { guidebook, searchRecords } = compileGuidebookFromMd(u.content);
+      s.guidebook = guidebook;
+      searchIndex = searchIndex.filter((r) => r.type !== 'guidebook');
+      searchIndex.push(...searchRecords);
+      sslgDirty = true;
+    }
+  }
+
+  for (const d of deletes) {
+    const gradeMatch = d.path.match(/^content\/grades\/(g\d+)\/([^/]+)\.(md|json)$/);
+    if (gradeMatch) {
+      const grade = gradeMatch[1].toUpperCase();
+      const slug = gradeMatch[2];
+      const ext = gradeMatch[3];
+      const shard = await ensureGrade(grade);
+      if (ext === 'md') {
+        shard.reviewers = shard.reviewers.filter((r) => r.id !== slug);
+        searchIndex = searchIndex.filter((r) => !(r.id === slug && (r.type === 'reviewer' || r.type === 'module')));
+      } else {
+        shard.flashcardDecks = shard.flashcardDecks.filter((dk) => dk.id !== slug);
+        searchIndex = searchIndex.filter((r) => !(r.id === slug && r.type === 'deck'));
+      }
+      shard.subjects = rebuildSubjects(shard.reviewers, shard.flashcardDecks);
+    }
+  }
+
+  if (sslgDirty && sslg) {
+    const meta = await writeShardToKv(env, 'data/sslg.json', sslg);
+    manifest.shards.sslg = { path: './data/sslg.json', ...meta };
+  }
+
+  for (const [grade, shard] of dirtyGrades.entries()) {
+    const key = `data/grades/${grade.toLowerCase()}.json`;
+    const meta = await writeShardToKv(env, key, shard);
+    manifest.shards.grades[grade] = {
+      path: `./${key}`,
+      itemCount: shard.reviewers.length + shard.flashcardDecks.length,
+      ...meta,
+    };
+  }
+
+  const searchMeta = await writeShardToKv(env, 'data/search-index.json', searchIndex);
+  manifest.shards.searchIndex = { path: './data/search-index.json', ...searchMeta };
+
+  const combined =
+    `${manifest.shards.sslg.hash || ''}:${searchMeta.hash}:` +
+    GRADES.map((g) => manifest.shards.grades?.[g]?.hash || '').join(':');
+  manifest.buildHash = await sha256Prefix(combined);
+  manifest.generatedAt = new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
+
+  await env.CONTENT_KV.put('data/manifest.json', JSON.stringify(manifest));
+  return manifest;
+}
+
+/* -------------------- Request Router -------------------- */
 
 export default {
   async fetch(request, env) {
@@ -261,6 +481,26 @@ export default {
     const url = new URL(request.url);
     const { pathname } = url;
 
+    // Serve /data/* from KV when newer than static ASSETS
+    if (request.method === 'GET' && pathname.startsWith('/data/')) {
+      if (await shouldUseKv(request, env)) {
+        const kvKey = pathname.replace(/^\//, '');
+        const cachedJson = await env.CONTENT_KV.get(kvKey);
+        if (cachedJson !== null) {
+          const isManifest = pathname === '/data/manifest.json';
+          return new Response(cachedJson, {
+            status: 200,
+            headers: {
+              'Content-Type': 'application/json; charset=utf-8',
+              'Cache-Control': isManifest ? 'no-store' : 'public, max-age=60',
+              'X-Content-Source': 'kv',
+            },
+          });
+        }
+      }
+      if (env.ASSETS) return env.ASSETS.fetch(request);
+    }
+
     if (pathname === '/api/health' && request.method === 'GET') {
       return jsonResponse(
         {
@@ -268,6 +508,7 @@ export default {
           configured: {
             passcode: Boolean(env.ADMIN_PASSCODE),
             github: Boolean(env.GITHUB_TOKEN),
+            kv: Boolean(env.CONTENT_KV),
           },
           repo: env.GITHUB_REPO || 'OmniScripterStorm/Student-Hub',
           branch: env.GITHUB_BRANCH || 'main',
@@ -279,11 +520,7 @@ export default {
 
     if (pathname === '/api/login' && request.method === 'POST') {
       if (!env.ADMIN_PASSCODE) {
-        return jsonResponse(
-          { error: 'Worker ADMIN_PASSCODE secret is not configured yet.' },
-          503,
-          cors
-        );
+        return jsonResponse({ error: 'Worker ADMIN_PASSCODE secret is not configured yet.' }, 503, cors);
       }
 
       const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
@@ -316,465 +553,76 @@ export default {
       return jsonResponse({ token, expiresAt: exp * 1000 }, 200, cors);
     }
 
-    if (pathname === '/api/hotline' && request.method === 'POST') {
-      if (!env.DISCORD_HOTLINE_WEBHOOK) {
-        return jsonResponse(
-          { error: 'Hotline webhook is not configured yet.' },
-          503,
-          cors
-        );
+    // All /api/* routes below require a valid session token
+    if (pathname.startsWith('/api/')) {
+      const session = await requireAuth(request, env);
+      if (!session) {
+        return jsonResponse({ error: 'Unauthorized. Please sign in.' }, 401, cors);
       }
 
-      const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
-      const cache = caches.default;
-      const burstKey = new Request(`https://rate-limit.internal/hotline-burst/${encodeURIComponent(ip)}`);
-      if (await cache.match(burstKey)) {
-        return jsonResponse(
-          { error: 'Please wait 60 seconds between hotline messages.' },
-          429,
-          cors,
-          { 'Retry-After': '60' }
-        );
-      }
-      const rlKey = new Request(`https://rate-limit.internal/hotline/${encodeURIComponent(ip)}`);
-      const hit = await cache.match(rlKey);
-      const count = hit ? Number(await hit.text()) : 0;
-      if (count >= 5) {
-        return jsonResponse(
-          { error: 'Too many hotline submissions. Please wait 15 minutes and try again.' },
-          429,
-          cors,
-          { 'Retry-After': String(LOGIN_WINDOW_SECONDS) }
-        );
+      if (pathname === '/api/me' && request.method === 'GET') {
+        return jsonResponse({ authenticated: true, role: 'admin', expiresAt: session.exp * 1000 }, 200, cors);
       }
 
-      let body;
-      try {
-        body = await request.json();
-      } catch {
-        return jsonResponse({ error: 'Invalid JSON body.' }, 400, cors);
-      }
-
-      const allowedCats = ['Academic', 'Student Wellfare', 'Urgent', 'ETC'];
-      const category = allowedCats.includes(body?.category) ? body.category : 'ETC';
-      const message = typeof body?.message === 'string' ? body.message.trim().slice(0, 1800) : '';
-      const anonymous = Boolean(body?.anonymous);
-      const name = typeof body?.name === 'string' ? body.name.trim().slice(0, 80) : '';
-      const section = typeof body?.section === 'string' ? body.section.trim().slice(0, 40) : '';
-      let sender = 'Unspecified Grade 11 Student';
-      if (anonymous) {
-        sender = 'Anonymous (Grade 11)';
-      } else if (name && section) {
-        sender = `${name} • ${section}`;
-      } else if (name || section) {
-        sender = name || section;
-      } else if (typeof body?.sender === 'string' && body.sender.trim()) {
-        sender = body.sender.trim().slice(0, 120);
-      }
-
-      if (!message) {
-        return jsonResponse({ error: 'Please write a message first.' }, 400, cors);
-      }
-
-      const colorMap = {
-        Urgent: 0xb91c1c,
-        'Student Wellfare': 0xb45309,
-        Academic: 0x123c27,
-        ETC: 0x123c27,
-      };
-
-      const discordRes = await fetch(env.DISCORD_HOTLINE_WEBHOOK, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          embeds: [
-            {
-              title: `SSLG Representative Hotline • ${category}`,
-              description: message,
-              color: colorMap[category] || 0x123c27,
-              fields: [
-                { name: 'From', value: sender, inline: true },
-                { name: 'Category', value: category, inline: true },
-              ],
-              timestamp: new Date().toISOString(),
-            },
-          ],
-        }),
-      });
-
-      if (!discordRes.ok) {
-        return jsonResponse({ error: 'Could not deliver message right now.' }, 502, cors);
-      }
-
-      await Promise.all([
-        cache.put(
-          burstKey,
-          new Response('1', { headers: { 'Cache-Control': 'max-age=60' } })
-        ),
-        cache.put(
-          rlKey,
-          new Response(String(count + 1), {
-            headers: { 'Cache-Control': `max-age=${LOGIN_WINDOW_SECONDS}` },
-          })
-        ),
-      ]);
-
-      return jsonResponse({ ok: true }, 200, cors);
-    }
-
-    if (pathname === '/api/submit-pdf' && request.method === 'POST') {
       if (!env.GITHUB_TOKEN) {
-        return jsonResponse({ error: 'PDF dropbox is not configured yet.' }, 503, cors);
+        return jsonResponse({ error: 'Worker GITHUB_TOKEN secret is not configured yet.' }, 503, cors);
       }
 
-      const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
-      const cache = caches.default;
-      const rlKey = new Request(`https://rate-limit.internal/pdf-submit/${encodeURIComponent(ip)}`);
-      const burstKey = new Request(`https://rate-limit.internal/pdf-burst/${encodeURIComponent(ip)}`);
-      const [rlHit, burstHit] = await Promise.all([cache.match(rlKey), cache.match(burstKey)]);
-      const count = rlHit ? Number(await rlHit.text()) : 0;
-
-      if (burstHit) {
-        return jsonResponse({ error: 'Please wait 30 seconds before sending another PDF.' }, 429, cors);
-      }
-      if (count >= 5) {
-        return jsonResponse({ error: 'Upload limit reached. Please try again in 15 minutes.' }, 429, cors);
-      }
-
-      let body;
-      try {
-        body = await request.json();
-      } catch {
-        return jsonResponse({ error: 'Invalid JSON body.' }, 400, cors);
-      }
-
-      const rawName = String(body?.filename || 'submission.pdf').trim();
-      const subject = String(body?.subject || 'General').trim().slice(0, 80) || 'General';
-      const sender = String(body?.sender || 'Anonymous Student').trim().slice(0, 80) || 'Anonymous Student';
-      const notes = String(body?.notes || '').trim().slice(0, 400);
-      const b64 = String(body?.contentBase64 || '').replace(/^data:application\/pdf;base64,/i, '').replace(/\s+/g, '');
-
-      if (!b64) {
-        return jsonResponse({ error: 'No PDF data received.' }, 400, cors);
-      }
-
-      let bytes;
-      try {
-        const bin = atob(b64);
-        bytes = new Uint8Array(bin.length);
-        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      } catch {
-        return jsonResponse({ error: 'Invalid base64 PDF encoding.' }, 400, cors);
-      }
-
-      const MAX_PDF_BYTES = 10 * 1024 * 1024;
-      if (bytes.length < 16 || bytes.length > MAX_PDF_BYTES) {
-        return jsonResponse({ error: 'PDF must be smaller than 10 MB.' }, 400, cors);
-      }
-      // Verify %PDF- header magic bytes
-      if (bytes[0] !== 0x25 || bytes[1] !== 0x50 || bytes[2] !== 0x44 || bytes[3] !== 0x46 || bytes[4] !== 0x2d) {
-        return jsonResponse({ error: 'File does not appear to be a valid PDF.' }, 400, cors);
-      }
-
-      const baseSlug = rawName
-        .replace(/\.pdf$/i, '')
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/^-+|-+$/g, '')
-        .slice(0, 48) || 'document';
-      const now = new Date();
-      const stamp = now.toISOString().replace(/[-:T]/g, '').slice(0, 14);
-      const id = `${stamp}_${baseSlug}`;
-      const pdfPath = `inbox/pdfs/${id}.pdf`;
-      const metaPath = `inbox/pdfs/${id}.json`;
-
-      const meta = {
-        id,
-        filename: rawName.slice(0, 120),
-        pdfPath,
-        subject,
-        sender,
-        notes,
-        sizeBytes: bytes.length,
-        uploadedAt: now.toISOString(),
-      };
-
-      try {
-        await putFileToGitHub(env, pdfPath, b64, null, `inbox: submit PDF ${meta.filename} (${subject})`, true);
-        await putFileToGitHub(env, metaPath, JSON.stringify(meta, null, 2), null, `inbox: metadata for ${meta.filename}`);
-      } catch (err) {
-        return jsonResponse({ error: err.message }, 502, cors);
-      }
-
-      await Promise.all([
-        cache.put(burstKey, new Response('1', { headers: { 'Cache-Control': 'max-age=30' } })),
-        cache.put(rlKey, new Response(String(count + 1), { headers: { 'Cache-Control': `max-age=${LOGIN_WINDOW_SECONDS}` } })),
-      ]);
-
-      if (env.DISCORD_HOTLINE_WEBHOOK) {
+      if (pathname === '/api/file' && request.method === 'GET') {
+        const path = url.searchParams.get('path') || '';
+        if (!isAllowedPath(path)) return jsonResponse({ error: 'Path not allowed.' }, 403, cors);
         try {
-          await fetch(env.DISCORD_HOTLINE_WEBHOOK, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              embeds: [
-                {
-                  title: `New PDF Dropped in Academic Desk`,
-                  description: `**File:** ${meta.filename} (${Math.round(bytes.length / 1024)} KB)\n${notes ? `**Notes:** ${notes}` : ''}`.trim(),
-                  color: 0x123c27,
-                  fields: [
-                    { name: 'Subject', value: subject, inline: true },
-                    { name: 'From', value: sender, inline: true },
-                  ],
-                  timestamp: meta.uploadedAt,
-                },
-              ],
-            }),
-          });
+          const file = await getFileFromGitHub(env, path);
+          if (!file) return jsonResponse({ error: 'File not found.' }, 404, cors);
+          return jsonResponse(file, 200, cors);
+        } catch (err) {
+          return jsonResponse({ error: err.message }, 502, cors);
+        }
+      }
+
+      if (pathname === '/api/commit-batch' && request.method === 'POST') {
+        let body;
+        try {
+          body = await request.json();
         } catch {
-          // Best-effort notification
+          return jsonResponse({ error: 'Invalid JSON body.' }, 400, cors);
         }
-      }
-
-      return jsonResponse({ ok: true, id, path: pdfPath }, 200, cors);
-    }
-
-    // All routes below require a valid session token
-    const session = await requireAuth(request, env);
-    if (!session) {
-      return jsonResponse({ error: 'Unauthorized. Please sign in.' }, 401, cors);
-    }
-
-    if (pathname === '/api/me' && request.method === 'GET') {
-      return jsonResponse(
-        { authenticated: true, role: 'admin', expiresAt: session.exp * 1000 },
-        200,
-        cors
-      );
-    }
-
-    if (!env.GITHUB_TOKEN) {
-      return jsonResponse(
-        { error: 'Worker GITHUB_TOKEN secret is not configured yet.' },
-        503,
-        cors
-      );
-    }
-
-    if (pathname === '/api/file' && request.method === 'GET') {
-      const path = url.searchParams.get('path') || '';
-      if (!isAllowedPath(path)) {
-        return jsonResponse({ error: 'Path not allowed.' }, 403, cors);
-      }
-      try {
-        const file = await getFileFromGitHub(env, path);
-        if (!file) return jsonResponse({ error: 'File not found.' }, 404, cors);
-        return jsonResponse(file, 200, cors);
-      } catch (err) {
-        return jsonResponse({ error: err.message }, 502, cors);
-      }
-    }
-
-    if (pathname === '/api/file' && request.method === 'PUT') {
-      let body;
-      try {
-        body = await request.json();
-      } catch {
-        return jsonResponse({ error: 'Invalid JSON body.' }, 400, cors);
-      }
-      const { path, content, sha, message } = body || {};
-      if (!isAllowedPath(path) || typeof content !== 'string') {
-        return jsonResponse({ error: 'Invalid path or content.' }, 400, cors);
-      }
-      try {
-        const result = await putFileToGitHub(env, path, content, sha, message);
-        return jsonResponse(result, 200, cors);
-      } catch (err) {
-        return jsonResponse({ error: err.message }, 502, cors);
-      }
-    }
-
-    if (pathname === '/api/file' && request.method === 'DELETE') {
-      let body;
-      try {
-        body = await request.json();
-      } catch {
-        return jsonResponse({ error: 'Invalid JSON body.' }, 400, cors);
-      }
-      const { path, sha, message } = body || {};
-      if (!isAllowedPath(path)) {
-        return jsonResponse({ error: 'Path not allowed.' }, 403, cors);
-      }
-      try {
-        const result = await deleteFileFromGitHub(env, path, sha, message);
-        return jsonResponse(result, 200, cors);
-      } catch (err) {
-        return jsonResponse({ error: err.message }, 502, cors);
-      }
-    }
-
-    if (pathname === '/api/commit-batch' && request.method === 'POST') {
-      let body;
-      try {
-        body = await request.json();
-      } catch {
-        return jsonResponse({ error: 'Invalid JSON body.' }, 400, cors);
-      }
-      const updates = Array.isArray(body?.updates) ? body.updates : [];
-      const deletes = Array.isArray(body?.deletes) ? body.deletes : [];
-      if (!updates.length && !deletes.length) {
-        return jsonResponse({ error: 'Nothing to commit.' }, 400, cors);
-      }
-
-      for (const u of updates) {
-        if (!isAllowedPath(u?.path) || typeof u?.content !== 'string') {
-          return jsonResponse({ error: `Invalid update entry: ${u?.path}` }, 400, cors);
+        const updates = Array.isArray(body?.updates) ? body.updates : [];
+        const deletes = Array.isArray(body?.deletes) ? body.deletes : [];
+        if (!updates.length && !deletes.length) {
+          return jsonResponse({ error: 'Nothing to commit.' }, 400, cors);
         }
-      }
-      for (const d of deletes) {
-        if (!isAllowedPath(d?.path)) {
-          return jsonResponse({ error: `Invalid delete entry: ${d?.path}` }, 400, cors);
-        }
-      }
 
-      const committed = [];
-      try {
         for (const u of updates) {
-          committed.push(await putFileToGitHub(env, u.path, u.content, u.sha, u.message));
+          if (!isAllowedPath(u?.path) || typeof u?.content !== 'string') {
+            return jsonResponse({ error: `Invalid update entry: ${u?.path}` }, 400, cors);
+          }
         }
         for (const d of deletes) {
-          committed.push(await deleteFileFromGitHub(env, d.path, d.sha, d.message));
+          if (!isAllowedPath(d?.path)) {
+            return jsonResponse({ error: `Invalid delete entry: ${d?.path}` }, 400, cors);
+          }
         }
-        return jsonResponse({ committed }, 200, cors);
-      } catch (err) {
-        return jsonResponse({ error: err.message, committed }, 502, cors);
-      }
-    }
 
-    if (pathname === '/api/submissions' && request.method === 'GET') {
-      const branch = env.GITHUB_BRANCH || 'main';
-      try {
-        const res = await githubFetch(env, `/contents/inbox/pdfs?ref=${encodeURIComponent(branch)}`);
-        if (res.status === 404) return jsonResponse({ items: [] }, 200, cors);
-        if (!res.ok) {
-          const errText = await res.text();
-          throw new Error(`GitHub list inbox/pdfs failed (${res.status}): ${errText}`);
-        }
-        const entries = await res.json();
-        const list = Array.isArray(entries) ? entries : [];
-        const metaFiles = list.filter((e) => e.name.endsWith('.json'));
-        const pdfFiles = list.filter((e) => e.name.endsWith('.pdf'));
-
-        const metaMap = new Map();
-        await Promise.all(
-          metaFiles.map(async (m) => {
-            try {
-              const file = await getFileFromGitHub(env, m.path);
-              if (file) metaMap.set(m.name.replace(/\.json$/, '.pdf'), { ...JSON.parse(file.content), metaSha: file.sha, metaPath: m.path });
-            } catch {
-              // Ignore malformed metadata sidecar
-            }
-          })
-        );
-
-        const items = pdfFiles
-          .map((p) => {
-            const meta = metaMap.get(p.name) || {};
-            return {
-              id: meta.id || p.name.replace(/\.pdf$/, ''),
-              filename: meta.filename || p.name,
-              pdfPath: p.path,
-              pdfSha: p.sha,
-              metaPath: meta.metaPath || null,
-              metaSha: meta.metaSha || null,
-              subject: meta.subject || 'General',
-              sender: meta.sender || 'Student',
-              notes: meta.notes || '',
-              sizeBytes: meta.sizeBytes || p.size || 0,
-              uploadedAt: meta.uploadedAt || '',
-            };
-          })
-          .sort((a, b) => (b.id > a.id ? 1 : -1));
-
-        return jsonResponse({ items }, 200, cors);
-      } catch (err) {
-        return jsonResponse({ error: err.message }, 502, cors);
-      }
-    }
-
-    if (pathname === '/api/submission-file' && request.method === 'GET') {
-      const path = url.searchParams.get('path') || '';
-      if (!isInboxPdfPath(path)) {
-        return jsonResponse({ error: 'Invalid submission path.' }, 403, cors);
-      }
-      const branch = env.GITHUB_BRANCH || 'main';
-      try {
-        const res = await githubFetch(env, `/contents/${path}?ref=${encodeURIComponent(branch)}`);
-        if (res.status === 404) return jsonResponse({ error: 'File not found.' }, 404, cors);
-        if (!res.ok) {
-          const errText = await res.text();
-          throw new Error(`GitHub GET ${path} failed (${res.status}): ${errText}`);
-        }
-        const data = await res.json();
-        let bytes;
-        if (data.content) {
-          const clean = data.content.replace(/\s+/g, '');
-          const bin = atob(clean);
-          bytes = new Uint8Array(bin.length);
-          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-        } else if (data.git_url) {
-          const blobRes = await fetch(data.git_url, {
-            headers: {
-              Authorization: `Bearer ${env.GITHUB_TOKEN}`,
-              Accept: 'application/vnd.github+json',
-              'User-Agent': 'TagSci-Student-Hub-Worker/1.0',
+        try {
+          const commit = await commitBatchToGitHub(env, updates, deletes, body?.message);
+          const manifest = await syncChangesToKv(request, env, updates, deletes);
+          return jsonResponse(
+            {
+              committed: [...updates.map((u) => ({ path: u.path })), ...deletes.map((d) => ({ path: d.path }))],
+              commitSha: commit.sha,
+              instantKv: Boolean(manifest),
+              buildHash: manifest?.buildHash || null,
             },
-          });
-          if (!blobRes.ok) throw new Error(`GitHub blob fetch failed (${blobRes.status})`);
-          const blob = await blobRes.json();
-          const clean = (blob.content || '').replace(/\s+/g, '');
-          const bin = atob(clean);
-          bytes = new Uint8Array(bin.length);
-          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-        } else {
-          throw new Error('Empty PDF payload from GitHub.');
+            200,
+            cors
+          );
+        } catch (err) {
+          return jsonResponse({ error: err.message }, 502, cors);
         }
+      }
 
-        const dlName = path.split('/').pop() || 'submission.pdf';
-        return new Response(bytes, {
-          status: 200,
-          headers: {
-            'Content-Type': 'application/pdf',
-            'Content-Disposition': `inline; filename="${dlName}"`,
-            'Cache-Control': 'no-store',
-            ...cors,
-          },
-        });
-      } catch (err) {
-        return jsonResponse({ error: err.message }, 502, cors);
-      }
-    }
-
-    if (pathname === '/api/submission' && request.method === 'DELETE') {
-      let body;
-      try {
-        body = await request.json();
-      } catch {
-        return jsonResponse({ error: 'Invalid JSON body.' }, 400, cors);
-      }
-      const { pdfPath, pdfSha, metaPath, metaSha } = body || {};
-      if (!isInboxPdfPath(pdfPath)) {
-        return jsonResponse({ error: 'Invalid submission path.' }, 403, cors);
-      }
-      try {
-        await deleteFileFromGitHub(env, pdfPath, pdfSha, `inbox: remove reviewed PDF ${pdfPath}`);
-        if (metaPath && /^inbox\/pdfs\/[a-z0-9][a-z0-9._-]*\.json$/.test(metaPath)) {
-          await deleteFileFromGitHub(env, metaPath, metaSha, `inbox: remove metadata ${metaPath}`);
-        }
-        return jsonResponse({ ok: true, deleted: pdfPath }, 200, cors);
-      } catch (err) {
-        return jsonResponse({ error: err.message }, 502, cors);
-      }
+      return jsonResponse({ error: 'Not found.' }, 404, cors);
     }
 
     if (env.ASSETS) {

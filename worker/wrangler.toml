@@ -2,6 +2,10 @@ name = "student-hub"
 main = "src/index.js"
 compatibility_date = "2026-11-29"
 
+[[kv_namespaces]]
+binding = "CONTENT_KV"
+id = "afe253ecd4b341969f6d6ad92d1f9942"
+
 [observability]
 enabled = true
 
@@ -11,9 +15,4 @@ enabled = true
 [vars]
 GITHUB_REPO = "OmniScripterStorm/Student-Hub"
 GITHUB_BRANCH = "main"
-ALLOWED_ORIGINS = "https://omniscripterstorm.github.io,http://localhost:8000,http://127.0.0.1:8000,http://localhost:5500,http://127.0.0.1:5500,http://localhost:3000,http://127.0.0.1:3000"
-
-# Set secrets via Wrangler CLI or Cloudflare Dashboard:
-#   wrangler secret put ADMIN_PASSCODE
-#   wrangler secret put SESSION_SECRET
-#   wrangler secret put GITHUB_TOKEN
+ALLOWED_ORIGINS = "https://omniscripterstorm.github.io,https://student-hub.tagsci.workers.dev,http://localhost:8000,http://127.0.0.1:8000,http://localhost:5500,http://127.0.0.1:5500,http://localhost:3000,http://127.0.0.1:3000"
