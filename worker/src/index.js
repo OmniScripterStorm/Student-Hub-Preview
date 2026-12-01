@@ -509,6 +509,7 @@ export default {
             passcode: Boolean(env.ADMIN_PASSCODE),
             github: Boolean(env.GITHUB_TOKEN),
             kv: Boolean(env.CONTENT_KV),
+            hotline: Boolean(env.DISCORD_WEBHOOK_URL),
           },
           repo: env.GITHUB_REPO || 'OmniScripterStorm/Student-Hub',
           branch: env.GITHUB_BRANCH || 'main',
@@ -516,6 +517,75 @@ export default {
         200,
         cors
       );
+    }
+
+    if (pathname === '/api/hotline' && request.method === 'POST') {
+      if (!env.DISCORD_WEBHOOK_URL) {
+        return jsonResponse({ error: 'Hotline webhook is not configured yet.' }, 503, cors);
+      }
+
+      const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+      const cache = caches.default;
+      const rlKey = new Request(`https://rate-limit.internal/hotline/${encodeURIComponent(ip)}`);
+      const rlHit = await cache.match(rlKey);
+      const count = rlHit ? Number(await rlHit.text()) : 0;
+      if (count >= 5) {
+        return jsonResponse(
+          { error: 'Rate limit reached. Please wait a few minutes before sending another message.' },
+          429,
+          cors
+        );
+      }
+
+      let body;
+      try {
+        body = await request.json();
+      } catch {
+        return jsonResponse({ error: 'Invalid JSON body.' }, 400, cors);
+      }
+
+      const message = String(body?.message || '').trim().slice(0, 1800);
+      if (!message) {
+        return jsonResponse({ error: 'Please write a message first.' }, 400, cors);
+      }
+
+      const category = String(body?.category || 'General').trim().slice(0, 40) || 'General';
+      const anonymous = Boolean(body?.anonymous);
+      const senderName = anonymous ? 'Anonymous' : (String(body?.name || '').trim().slice(0, 80) || 'Not provided');
+      const section = anonymous ? 'Hidden' : (String(body?.section || '').trim().slice(0, 40) || 'Not provided');
+
+      const discordPayload = {
+        embeds: [
+          {
+            title: `SSLG Hotline • ${category}`,
+            description: message,
+            color: category.toLowerCase() === 'urgent' ? 0xdc2626 : 0x123c27,
+            fields: [
+              { name: 'From', value: senderName, inline: true },
+              { name: 'Section', value: section, inline: true },
+            ],
+            timestamp: new Date().toISOString(),
+          },
+        ],
+      };
+
+      try {
+        const hookRes = await fetch(env.DISCORD_WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(discordPayload),
+        });
+        if (!hookRes.ok) {
+          throw new Error(`Webhook HTTP ${hookRes.status}`);
+        }
+        await cache.put(
+          rlKey,
+          new Response(String(count + 1), { headers: { 'Cache-Control': 'max-age=900' } })
+        );
+        return jsonResponse({ ok: true }, 200, cors);
+      } catch (err) {
+        return jsonResponse({ error: `Failed to deliver message: ${err.message}` }, 502, cors);
+      }
     }
 
     if (pathname === '/api/login' && request.method === 'POST') {
