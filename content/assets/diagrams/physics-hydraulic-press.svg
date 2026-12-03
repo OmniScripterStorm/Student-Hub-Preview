@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 310" role="img" aria-labelledby="pas-title pas-desc">
+  <title id="pas-title">Pascal's Principle in a Hydraulic Press</title>
+  <desc id="pas-desc">Engineering cross-section of a hydraulic press showing double-walled cylinders, small input piston A2 with force F2, large output piston A1 lifting a load F1, and the equal-pressure reference line.</desc>
+  <defs>
+    <pattern id="hatch-fluid" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#0f766e" stroke-width="1" opacity="0.22" />
+    </pattern>
+    <pattern id="hatch-wall" width="5" height="5" patternTransform="rotate(-45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="5" stroke="#17211c" stroke-width="1" opacity="0.22" />
+    </pattern>
+    <style>
+      .paper { fill: #faf8f4; }
+      .kicker { font: 700 10px system-ui, -apple-system, sans-serif; letter-spacing: 0.1em; fill: #5c6660; }
+      .fig-title { font: 700 17px Georgia, 'Times New Roman', serif; fill: #17211c; }
+      .lbl { font: 700 12px system-ui, -apple-system, sans-serif; fill: #17211c; text-anchor: middle; }
+      .sub { font: 500 10.5px system-ui, -apple-system, sans-serif; fill: #5c6660; text-anchor: middle; }
+      .eq { font: 700 13px Georgia, 'Times New Roman', serif; fill: #123c27; text-anchor: middle; }
+      .rule { stroke: #d8d1c5; stroke-width: 1; }
+    </style>
+    <marker id="arr-p1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#123c27" />
+    </marker>
+    <marker id="arr-p2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309" />
+    </marker>
+  </defs>
+
+  <rect class="paper" width="680" height="310" rx="6" />
+  <text class="kicker" x="28" y="28">FIG. 2 &#x2022; PASCAL'S PRINCIPLE</text>
+  <text class="fig-title" x="28" y="48">Equal Fluid Pressure Multiplies Force by Area Ratio</text>
+  <line class="rule" x1="28" y1="60" x2="652" y2="60" />
+
+  <!-- Outer U-Tube Wall Shell (hatched structural wall) -->
+  <path d="M 134 128 L 194 128 L 194 202 L 406 202 L 406 128 L 546 128 L 546 252 L 134 252 Z" fill="url(#hatch-wall)" stroke="#17211c" stroke-width="1.6" />
+  <!-- Inner Fluid Cavity -->
+  <path d="M 142 126 L 186 126 L 186 210 L 414 210 L 414 126 L 538 126 L 538 244 L 142 244 Z" fill="#faf8f4" />
+  <path d="M 142 162 L 186 162 L 186 210 L 414 210 L 414 162 L 538 162 L 538 244 L 142 244 Z" fill="url(#hatch-fluid)" />
+  <!-- Crisp Inner Wall Lines -->
+  <polyline points="142,126 142,244 538,244 538,126" fill="none" stroke="#17211c" stroke-width="2" />
+  <polyline points="186,126 186,210 414,210 414,126" fill="none" stroke="#17211c" stroke-width="2" />
+
+  <!-- Small Piston (left) + rod -->
+  <rect x="143" y="150" width="42" height="12" fill="#ebe5d8" stroke="#17211c" stroke-width="1.8" />
+  <line x1="164" y1="150" x2="164" y2="112" stroke="#17211c" stroke-width="2.5" />
+  <line x1="164" y1="96" x2="164" y2="136" stroke="#b45309" stroke-width="2.2" marker-end="url(#arr-p2)" />
+  <text class="lbl" x="164" y="88" style="fill:#b45309;">Input F&#x2082;</text>
+  <text class="sub" x="94" y="160">Small Area A&#x2082;</text>
+
+  <!-- Large Piston (right) + rod & platform -->
+  <rect x="415" y="150" width="122" height="12" fill="#ebe5d8" stroke="#17211c" stroke-width="1.8" />
+  <line x1="476" y1="150" x2="476" y2="122" stroke="#17211c" stroke-width="3" />
+  <rect x="440" y="114" width="72" height="8" fill="#ebe5d8" stroke="#17211c" stroke-width="1.6" />
+  <line x1="476" y1="112" x2="476" y2="94" stroke="#123c27" stroke-width="2.4" marker-end="url(#arr-p1)" />
+  <text class="lbl" x="476" y="86" style="fill:#123c27;">Output F&#x2081;</text>
+  <text class="sub" x="594" y="160">Large Area A&#x2081;</text>
+
+  <!-- Equal Pressure Reference Line with dot anchors -->
+  <line x1="144" y1="190" x2="536" y2="190" stroke="#0f766e" stroke-width="1.4" stroke-dasharray="4 3" />
+  <circle cx="164" cy="190" r="3" fill="#0f766e" />
+  <circle cx="476" cy="190" r="3" fill="#0f766e" />
+  <rect x="218" y="168" width="164" height="18" fill="#faf8f4" />
+  <text class="eq" x="300" y="182">P&#x2081; = P&#x2082;  &#x21D2;  F&#x2081; / A&#x2081; = F&#x2082; / A&#x2082;</text>
+
+  <text class="sub" x="340" y="284">Match pressure along a horizontal line in the same fluid. If one piston sits lower by depth h, add &#x03C1;gh to that side.</text>
+</svg>

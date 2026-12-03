@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 310" role="img" aria-labelledby="eq-title eq-desc">
+  <title id="eq-title">Static Equilibrium and Torque on a Uniform Beam</title>
+  <desc id="eq-desc">Editorial diagram of a uniform beam of length L supported at both ends, showing dimension ticks for L/2 and 3L/4, a suspended load, smart pivot at F1, and CCW vs CW rotation arcs.</desc>
+  <defs>
+    <pattern id="hatch-beam" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#17211c" stroke-width="1" opacity="0.16" />
+    </pattern>
+    <pattern id="hatch-load" width="5" height="5" patternTransform="rotate(-45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="5" stroke="#b45309" stroke-width="1" opacity="0.22" />
+    </pattern>
+    <style>
+      .paper { fill: #faf8f4; }
+      .kicker { font: 700 10px system-ui, -apple-system, sans-serif; letter-spacing: 0.1em; fill: #5c6660; }
+      .fig-title { font: 700 17px Georgia, 'Times New Roman', serif; fill: #17211c; }
+      .lbl { font: 700 11.5px system-ui, -apple-system, sans-serif; fill: #17211c; text-anchor: middle; }
+      .sub { font: 500 10.5px system-ui, -apple-system, sans-serif; fill: #5c6660; text-anchor: middle; }
+      .dim { font: 600 10.5px Georgia, 'Times New Roman', serif; fill: #17211c; text-anchor: middle; }
+      .rule { stroke: #d8d1c5; stroke-width: 1; }
+    </style>
+    <marker id="arr-up" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#123c27" />
+    </marker>
+    <marker id="arr-dn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309" />
+    </marker>
+  </defs>
+
+  <rect class="paper" width="680" height="310" rx="6" />
+  <text class="kicker" x="28" y="28">FIG. 1 &#x2022; STATIC EQUILIBRIUM &amp; TORQUE</text>
+  <text class="fig-title" x="28" y="48">Smart Pivot Placement Eliminates One Unknown</text>
+  <line class="rule" x1="28" y1="60" x2="652" y2="60" />
+
+  <!-- Dimension Ticks above beam (beam A=108 to B=572, span=464; L/2=340; 3L/4=456) -->
+  <!-- Total L bar at y=108 -->
+  <line x1="108" y1="103" x2="108" y2="113" stroke="#5c6660" stroke-width="1" />
+  <line x1="572" y1="103" x2="572" y2="113" stroke="#5c6660" stroke-width="1" />
+  <line x1="108" y1="108" x2="572" y2="108" stroke="#5c6660" stroke-width="1" />
+  <rect x="292" y="99" width="96" height="16" fill="#faf8f4" />
+  <text class="dim" x="340" y="111">Length L</text>
+
+  <!-- L/2 & 3L/4 ticks at y=132 -->
+  <line x1="108" y1="127" x2="108" y2="137" stroke="#5c6660" stroke-width="1" />
+  <line x1="340" y1="127" x2="340" y2="137" stroke="#5c6660" stroke-width="1" />
+  <line x1="456" y1="127" x2="456" y2="137" stroke="#5c6660" stroke-width="1" />
+  <line x1="108" y1="132" x2="456" y2="132" stroke="#5c6660" stroke-width="1" stroke-dasharray="3 2" />
+  <rect x="210" y="123" width="28" height="16" fill="#faf8f4" />
+  <text class="dim" x="224" y="135">L/2</text>
+  <rect x="384" y="123" width="34" height="16" fill="#faf8f4" />
+  <text class="dim" x="401" y="135">3L/4</text>
+
+  <!-- Uniform Beam (x: 100 to 580, y: 152 to 166) -->
+  <rect x="100" y="152" width="480" height="14" fill="url(#hatch-beam)" stroke="#17211c" stroke-width="2" />
+
+  <!-- Left Pivot Support A (x=108) -->
+  <polygon points="108,168 96,190 120,190" fill="#123c27" />
+  <line x1="88" y1="190" x2="128" y2="190" stroke="#17211c" stroke-width="1.5" />
+  <circle cx="108" cy="159" r="3.5" fill="#123c27" />
+  <line x1="108" y1="148" x2="108" y2="96" stroke="#123c27" stroke-width="2.2" marker-end="url(#arr-up)" />
+  <text class="lbl" x="108" y="84" style="fill:#123c27;">F&#x2081; (Pivot A)</text>
+  <text class="sub" x="108" y="208">r = 0 &#x2192; &#x03C4; = 0</text>
+
+  <!-- Center of Gravity Weight at L/2 (x=340) -->
+  <circle cx="340" cy="159" r="3.2" fill="#b45309" />
+  <line x1="340" y1="168" x2="340" y2="216" stroke="#b45309" stroke-width="2.2" marker-end="url(#arr-dn)" />
+  <text class="lbl" x="340" y="234" style="fill:#b45309;">W_beam</text>
+  <text class="sub" x="340" y="249">CW spin (&#x2212;)</text>
+
+  <!-- Suspended Load Block at 3L/4 (x=456) -->
+  <circle cx="456" cy="159" r="3.2" fill="#b45309" />
+  <line x1="456" y1="166" x2="456" y2="184" stroke="#17211c" stroke-width="1.5" />
+  <rect x="442" y="184" width="28" height="22" rx="2" fill="url(#hatch-load)" stroke="#b45309" stroke-width="1.8" />
+  <line x1="456" y1="206" x2="456" y2="222" stroke="#b45309" stroke-width="2.2" marker-end="url(#arr-dn)" />
+  <text class="lbl" x="456" y="240" style="fill:#b45309;">W_load</text>
+  <text class="sub" x="456" y="255">CW spin (&#x2212;)</text>
+
+  <!-- Right Support F2 at L (x=572) + CCW arc -->
+  <polygon points="572,168 560,190 584,190" fill="#123c27" />
+  <line x1="552" y1="190" x2="592" y2="190" stroke="#17211c" stroke-width="1.5" />
+  <line x1="572" y1="148" x2="572" y2="96" stroke="#123c27" stroke-width="2.2" marker-end="url(#arr-up)" />
+  <text class="lbl" x="572" y="84" style="fill:#123c27;">F&#x2082; at L</text>
+  <path d="M 596 146 A 26 26 0 0 0 584 118" fill="none" stroke="#123c27" stroke-width="1.5" marker-end="url(#arr-up)" />
+  <text class="sub" x="572" y="208" style="fill:#123c27;">CCW spin (+)</text>
+
+  <text class="sub" x="340" y="288">Balance vertical forces (F&#x2081; + F&#x2082; = W_beam + W_load) and torques around Pivot A (&#x03A3;&#x03C4;_CCW = &#x03A3;&#x03C4;_CW).</text>
+</svg>
